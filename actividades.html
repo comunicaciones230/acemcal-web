@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actividades | ACEMCAL</title>
-<meta name="description" content="Cronograma de actividades de ACEMCAL.">
+<meta name="description" content="Cronograma y galería de actividades de ACEMCAL.">
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,12 +30,13 @@
   <div class="titulo-pagina">
     <div class="envoltura">
       <h1>Actividades</h1>
-      <p>Cronograma de actividades de ACEMCAL.</p>
+      <p>Cronograma de actividades de ACEMCAL y un recorrido por lo que hemos vivido.</p>
     </div>
   </div>
 
   <section>
     <div class="envoltura">
+      <h2>Próximas actividades</h2>
       <div class="tabla-caja">
         <table>
           <thead>
@@ -49,7 +50,62 @@
       </div>
     </div>
   </section>
+
+  <section class="fondo">
+    <div class="envoltura">
+      <h2>Así hemos vivido ACEMCAL</h2>
+      <div class="galeria">
+
+        <figure class="destacada">
+          <img src="CECIM2026.jpg" alt="Asistentes al CECIM 2026 en Manizales" loading="lazy">
+          <figcaption>
+            <strong>CECIM 2026 · Manizales</strong>
+            Congreso Estudiantil Colombiano de Investigación Médica, que ASCEMCOL realiza cada año. En 2026 tuvo sede en Manizales y fue reconocido por ASCEMCOL como el mejor evento.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="COMITEORGANIZADORCECIM2025.jpg" alt="Comité organizador del CECIM" loading="lazy">
+          <figcaption>
+            <strong>Comité organizador del CECIM</strong>
+            El equipo que hizo posible el congreso.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="CUMIS2025.jpg" alt="Delegación de ACEMCAL en el CUMIS 2025, Jericó" loading="lazy">
+          <figcaption>
+            <strong>CUMIS 2025 · Jericó, Antioquia</strong>
+            Campamento Universitario Multidisciplinar de Investigación y Servicio. Esta fue la delegación de ACEMCAL.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="asambleageneral2025.jpg" alt="Delegación de ACEMCAL en la Asamblea General 2025" loading="lazy">
+          <figcaption>
+            <strong>Asamblea General 2025</strong>
+            Participamos en la asamblea donde se eligieron los cargos.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="ActividadesSM.jpg" alt="Actividad de salud mental para recibir a los primíparos" loading="lazy">
+          <figcaption>
+            <strong>Salud mental · Bienvenida a primíparos</strong>
+            Actividades de salud mental para recibir a quienes inician Medicina.
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
 </main>
+
+<dialog class="visor" id="visor">
+  <img id="visor-img" src="" alt="">
+  <p id="visor-texto"></p>
+  <button type="button" id="visor-cerrar">Cerrar</button>
+</dialog>
 
 <footer>
   <div class="envoltura">
@@ -57,6 +113,20 @@
     <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
   </div>
 </footer>
+
+<script>
+  var visor = document.getElementById('visor');
+  document.querySelectorAll('.galeria img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      document.getElementById('visor-img').src = img.src;
+      document.getElementById('visor-img').alt = img.alt;
+      document.getElementById('visor-texto').textContent = img.alt;
+      visor.showModal();
+    });
+  });
+  document.getElementById('visor-cerrar').addEventListener('click', function () { visor.close(); });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+</script>
 
 </body>
 </html>
