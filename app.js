@@ -144,7 +144,7 @@
 
     if (/^(https?:)?\/\//.test(v) || v.charAt(0) === '/') return v;
 
-    return 'imagenes/' + v;
+    return 'imagenes/' + encodeURI(v);
   }
 
   function enriquecido(contenedor, t) {
@@ -393,18 +393,41 @@
     return { orden: orden, grupos: grupos };
   }
 
-  function foto(src, clase, alt, inicial) {
+  function iniciales(n) {
+    var p = String(n || '').replace(/\*/g, '').trim().split(/\s+/).filter(Boolean);
+    return ((p[0] || '').charAt(0) + (p.length > 1 ? p[p.length - 1].charAt(0) : '')).toUpperCase();
+  }
+
+  function foto(src, clase, alt, nombre) {
     var u = urlImagen(src);
     if (!u) return null;
     var i = document.createElement('img');
-    i.className = clase; i.src = u; i.alt = alt; i.loading = 'lazy';
-    i.onerror = function () { i.remove(); };
+    i.className = clase; i.alt = alt; i.loading = 'lazy';
+    var probado = false;
+    i.onerror = function () {
+      /* si era un archivo local, probar también en la raíz del sitio */
+      if (!probado && u.indexOf('imagenes/') === 0) {
+        probado = true;
+        i.src = u.slice('imagenes/'.length);
+        return;
+      }
+      if (clase === 'persona-foto') {
+        var ph = document.createElement('div');
+        ph.className = 'persona-foto persona-inicial';
+        ph.textContent = iniciales(nombre);
+        if (i.parentNode) i.parentNode.replaceChild(ph, i);
+      } else {
+        i.remove();
+      }
+    };
+    i.src = u;
     return i;
   }
 
   function pintarEquipo(lista) {
     var cont = document.getElementById('equipo');
-    if (!cont || !lista || !lista.length) return;
+    lista = (lista || []).filter(function (x) { return x.nombre; });
+    if (!cont || !lista.length) return;
     cont.textContent = '';
     var g = agrupar(lista);
     g.orden.forEach(function (k) {
@@ -412,7 +435,7 @@
       var fila = document.createElement('div'); fila.className = 'equipo-grid';
       g.grupos[k].forEach(function (p) {
         var c = document.createElement('figure'); c.className = 'persona';
-        var im = foto(p.foto, 'persona-foto', p.nombre || 'Integrante de ACEMCAL');
+        var im = foto(p.foto, 'persona-foto', p.nombre || 'Integrante de ACEMCAL', p.nombre);
         if (im) c.appendChild(im);
         var cap = document.createElement('figcaption');
         var n = document.createElement('h4'); enriquecido(n, p.nombre); cap.appendChild(n);
@@ -425,7 +448,8 @@
 
   function pintarComites(lista) {
     var cont = document.getElementById('comites');
-    if (!cont || !lista || !lista.length) return;
+    lista = (lista || []).filter(function (x) { return x.nombre; });
+    if (!cont || !lista.length) return;
     cont.textContent = '';
     var g = agrupar(lista);
     g.orden.forEach(function (k) {
