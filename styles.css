@@ -744,3 +744,51 @@ details > *:not(summary) {
 .persona .correo { margin: .35rem 0 0; font-size: .88rem; overflow-wrap: anywhere; }
 .persona .correo a { color: var(--suave); text-decoration: underline; }
 .persona .correo a:hover { color: inherit; }
+
+
+/* ========================================
+   TARJETAS INSTITUCIONALES ADMINISTRABLES
+======================================== */
+.tarjetas-subtitulo{margin:2.4rem 0 1rem;font-size:clamp(1.25rem,2.6vw,1.65rem)}
+.tarjetas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin:1rem 0 2rem}
+.tarjeta-contenido{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.45rem;background:#fff;border:1px solid var(--borde);border-radius:18px;box-shadow:var(--sombra);text-decoration:none;color:var(--texto);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);border-color:#b9ddec}
+.tarjeta-icono{display:grid;place-items:center;width:48px;height:48px;margin-bottom:1rem;border-radius:14px;background:var(--bruma);font-size:1.55rem}
+.tarjeta-contenido h3{margin:0 0 .65rem;font-size:1.12rem}
+.tarjeta-contenido p{margin:0;color:var(--suave);font-size:.96rem;line-height:1.65;white-space:pre-line}
+.tarjeta-imagen{width:calc(100% + 2.9rem);max-width:none;height:170px;object-fit:cover;margin:-1.45rem -1.45rem 1.2rem;border-radius:18px 18px 0 0}
+.tarjeta-ir{margin-top:auto;padding-top:1rem;color:var(--marino);font-weight:700;font-size:.9rem}
+.tarjeta-fecha{display:inline-block;margin:0 0 .55rem;color:#268b83;font-weight:700;font-size:.88rem;letter-spacing:.03em}
+.linea-tiempo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2rem}
+.linea-tiempo .tarjeta-contenido{border-top:4px solid var(--cielo)}
+.hero-institucional{padding:clamp(2.6rem,7vw,5rem) 0;background:linear-gradient(125deg,#06064f 0%,#11116d 65%,#087f83 100%);color:#fff}
+.hero-institucional h1{max-width:18ch;color:#fff;font-size:clamp(2.25rem,5vw,3.65rem)}
+.hero-institucional p{max-width:62ch;color:#e5f3fb;font-size:1.08rem}
+.hero-institucional .sobrelinea{display:block;margin-bottom:.8rem;color:#bde8f6;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.historia-intro{max-width:68ch;color:var(--suave)}
+@media(max-width:850px){.tarjetas-grid,.linea-tiempo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tarjetas-grid,.linea-tiempo{grid-template-columns:1fr}.tarjeta-contenido{padding:1.2rem}.tarjeta-imagen{width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem 1rem}}
+
+
+/* ========================================
+   TARJETAS INSTITUCIONALES ADMINISTRABLES
+======================================== */
+.tarjetas-subtitulo{margin:2.4rem 0 1rem;font-size:clamp(1.25rem,2.6vw,1.65rem)}
+.tarjetas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin:1rem 0 2rem}
+.tarjeta-contenido{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.45rem;background:#fff;border:1px solid var(--borde);border-radius:18px;box-shadow:var(--sombra);text-decoration:none;color:var(--texto);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);border-color:#b9ddec}
+.tarjeta-icono{display:grid;place-items:center;width:48px;height:48px;margin-bottom:1rem;border-radius:14px;background:var(--bruma);font-size:1.55rem}
+.tarjeta-contenido h3{margin:0 0 .65rem;font-size:1.12rem}
+.tarjeta-contenido p{margin:0;color:var(--suave);font-size:.96rem;line-height:1.65;white-space:pre-line}
+.tarjeta-imagen{width:calc(100% + 2.9rem);max-width:none;height:170px;object-fit:cover;margin:-1.45rem -1.45rem 1.2rem;border-radius:18px 18px 0 0}
+.tarjeta-ir{margin-top:auto;padding-top:1rem;color:var(--marino);font-weight:700;font-size:.9rem}
+.tarjeta-fecha{display:inline-block;margin:0 0 .55rem;color:#268b83;font-weight:700;font-size:.88rem;letter-spacing:.03em}
+.linea-tiempo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2rem}
+.linea-tiempo .tarjeta-contenido{border-top:4px solid var(--cielo)}
+.hero-institucional{padding:clamp(2.6rem,7vw,5rem) 0;background:linear-gradient(125deg,#06064f 0%,#11116d 65%,#087f83 100%);color:#fff}
+.hero-institucional h1{max-width:18ch;color:#fff;font-size:clamp(2.25rem,5vw,3.65rem)}
+.hero-institucional p{max-width:62ch;color:#e5f3fb;font-size:1.08rem}
+.hero-institucional .sobrelinea{display:block;margin-bottom:.8rem;color:#bde8f6;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.historia-intro{max-width:68ch;color:var(--suave)}
+@media(max-width:850px){.tarjetas-grid,.linea-tiempo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tarjetas-grid,.linea-tiempo{grid-template-columns:1fr}.tarjeta-contenido{padding:1.2rem}.tarjeta-imagen{width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem 1rem}}
