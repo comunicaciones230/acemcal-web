@@ -823,3 +823,8 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 @media(max-width:560px){
   .tarjetas-bloque .tarjetas-grid{grid-template-columns:1fr}
 }
+
+/* Miniatura al lado del nombre de la actividad en el cronograma */
+.celda-actividad{vertical-align:middle}
+.celda-actividad .miniatura-actividad{display:inline-block;vertical-align:middle;width:56px;height:56px;object-fit:cover;border-radius:8px;margin-right:.8rem;border:1px solid #D5DCEA}
+.celda-actividad span{vertical-align:middle}
