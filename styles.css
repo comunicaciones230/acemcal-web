@@ -94,6 +94,8 @@ footer .franja span { flex: 1; }
 .tarjeta-actividad:nth-child(3n+3) { border-top-color: var(--sol); }
 .tarjeta-actividad img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bruma); }
 .tarjeta-actividad figcaption { padding: 1rem 1.1rem 1.2rem; }
-.tarjeta-actividad h3 { font-size: 1.1rem; margin-bottom: .3rem; }
+.tarjeta-actividad h4 { font-size: 1.1rem; margin-bottom: .3rem; }
 .tarjeta-actividad .meta { margin: 0 0 .6rem; color: var(--suave); font-size: .9rem; }
 .tarjeta-actividad .desc { margin: 0; }
+.grupo-titulo { font-family: "Poppins", sans-serif; font-size: 1.3rem; margin: 2.2rem 0 1rem; color: var(--marino); border-left: 6px solid var(--lima); padding-left: .8rem; }
+.grupo-titulo:first-child { margin-top: 0; }

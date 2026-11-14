@@ -2,6 +2,16 @@
    cronograma y galería de actividades, y la lista de siglas.
    Si algo falla, cada página sigue mostrando los textos que ya trae. */
 (function () {
+  function norm(t) {
+    return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+
+  // Una actividad es "próxima" si su Tipo está vacío o empieza por "próxima"
+  function esProxima(a) {
+    var t = norm(a.tipo);
+    return t === '' || t.indexOf('proxim') === 0;
+  }
+
   function texto(selector, valor) {
     if (!valor) return;
     document.querySelectorAll(selector).forEach(function (el) { el.textContent = valor; });
@@ -61,48 +71,67 @@
     tr.appendChild(td);
   }
 
+  function tarjeta(a) {
+    var fig = document.createElement('figure');
+    fig.className = 'tarjeta-actividad';
+    if (a.imagen) {
+      var img = document.createElement('img');
+      img.src = urlImagen(a.imagen);
+      img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
+      img.loading = 'lazy';
+      img.onerror = function () { img.remove(); };
+      fig.appendChild(img);
+    }
+    var cap = document.createElement('figcaption');
+    if (a.actividad) {
+      var h = document.createElement('h4'); h.textContent = a.actividad; cap.appendChild(h);
+    }
+    var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
+    if (meta) {
+      var m = document.createElement('p'); m.className = 'meta'; m.textContent = meta; cap.appendChild(m);
+    }
+    if (a.descripcion) {
+      var p = document.createElement('p'); p.className = 'desc'; p.textContent = a.descripcion; cap.appendChild(p);
+    }
+    fig.appendChild(cap);
+    return fig;
+  }
+
   function pintarActividades(lista) {
     if (!lista || !lista.length) return;
+    var proximas = lista.filter(esProxima);
+    var realizadas = lista.filter(function (a) { return !esProxima(a); });
 
+    // Cronograma: solo lo que viene
     var cuerpo = document.getElementById('cronograma');
-    if (cuerpo) {
+    if (cuerpo && proximas.length) {
       cuerpo.textContent = '';
-      lista.forEach(function (a) {
+      proximas.forEach(function (a) {
         var tr = document.createElement('tr');
         celda(tr, a.fecha); celda(tr, a.actividad); celda(tr, a.lugar);
         cuerpo.appendChild(tr);
       });
     }
 
+    // Eventos, participación y proyección: lo ya realizado, agrupado por su Tipo
     var galeria = document.getElementById('galeria');
-    if (galeria) {
-      var conFoto = lista.filter(function (a) { return a.imagen || a.descripcion; });
-      if (!conFoto.length) return;
+    if (galeria && realizadas.length) {
       galeria.textContent = '';
-      conFoto.forEach(function (a) {
-        var fig = document.createElement('figure');
-        fig.className = 'tarjeta-actividad';
-        if (a.imagen) {
-          var img = document.createElement('img');
-          img.src = urlImagen(a.imagen);
-          img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
-          img.loading = 'lazy';
-          img.onerror = function () { img.remove(); };
-          fig.appendChild(img);
-        }
-        var cap = document.createElement('figcaption');
-        if (a.actividad) {
-          var h = document.createElement('h3'); h.textContent = a.actividad; cap.appendChild(h);
-        }
-        var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
-        if (meta) {
-          var m = document.createElement('p'); m.className = 'meta'; m.textContent = meta; cap.appendChild(m);
-        }
-        if (a.descripcion) {
-          var p = document.createElement('p'); p.className = 'desc'; p.textContent = a.descripcion; cap.appendChild(p);
-        }
-        fig.appendChild(cap);
-        galeria.appendChild(fig);
+      var orden = [], grupos = {};
+      realizadas.forEach(function (a) {
+        var clave = a.tipo.trim();
+        if (!grupos[clave]) { grupos[clave] = []; orden.push(clave); }
+        grupos[clave].push(a);
+      });
+      orden.forEach(function (clave) {
+        var titulo = document.createElement('h3');
+        titulo.className = 'grupo-titulo';
+        titulo.textContent = clave;
+        galeria.appendChild(titulo);
+        var fila = document.createElement('div');
+        fila.className = 'galeria';
+        grupos[clave].forEach(function (a) { fila.appendChild(tarjeta(a)); });
+        galeria.appendChild(fila);
       });
     }
   }
@@ -130,7 +159,6 @@
     var filtro = document.getElementById('filtro-siglas');
     if (!filtro) return;
     var vacio = document.getElementById('sin-resultados-siglas');
-    function norm(t) { return t.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     filtro.addEventListener('input', function () {
       var q = norm(filtro.value.trim()), visibles = 0;
       document.querySelectorAll('#entradas-siglas .termino').forEach(function (e) {
@@ -164,7 +192,7 @@
       texto('[data-dato="direccion"]', d.direccion);
 
       if (document.getElementById('cronograma') || document.getElementById('galeria')) {
-        obtenerLista(d.hojaActividades, d.actividades, ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen'])
+        obtenerLista(d.hojaActividades, d.actividades, ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo'])
           .then(pintarActividades);
       }
       if (document.getElementById('entradas-siglas')) {
