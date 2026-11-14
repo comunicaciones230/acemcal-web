@@ -1,7 +1,12 @@
-/* ACEMCAL | Tarjetas administrables desde Google Sheets
-   Requiere: config.js cargado ANTES (define window.ACEMCAL_API).
-   Uso: un <div data-tarjetas="clave"></div> por cada grupo de tarjetas (clave = columna Pagina del Sheets).
-   El atributo en <body> ya no es necesario. */
+/* ACEMCAL | Contenido administrable desde Google Sheets (pestaña "Tarjetas")
+   Requiere config.js cargado ANTES (define window.ACEMCAL_API).
+
+   Cada fila del Sheets se muestra según su columna "Seccion":
+     - Fondo        -> imagen de fondo de la cabecera de esa página (elemento con data-fondo="pagina")
+     - Banner...    -> franja ancha con foto y texto encima
+     - Galería...   -> mosaico de fotos (con pie de foto opcional)
+     - cualquier otro nombre -> tarjetas agrupadas bajo ese título
+   La columna "Pagina" decide en cuál zona <div data-tarjetas="..."> aparece. */
 (function () {
   'use strict';
 
@@ -10,15 +15,16 @@
     .toLowerCase().trim();
   const clean = s => String(s || '').trim();
 
-  function urlImagen(v) {
+  function urlImagen(v, ancho) {
     v = clean(v);
     if (!v) return '';
     const m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
               v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
-    if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
+    if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w' + (ancho || 1200);
     if (/^(https?:)?\/\//.test(v) || v[0] === '/') return v;
     return '/imagenes/' + encodeURI(v);
   }
+  const cssUrl = u => 'url("' + String(u).replace(/"/g, '%22') + '")';
 
   function make(tag, cls, txt) {
     const e = document.createElement(tag);
@@ -27,8 +33,84 @@
     return e;
   }
 
-  function renderCards(target, rows, kind) {
-    if (!target || !rows || !rows.length) return;
+  function tipoSeccion(nombre) {
+    const n = norm(nombre);
+    if (n === 'fondo') return 'fondo';
+    if (n.startsWith('banner') || n.startsWith('portada')) return 'banner';
+    if (n.startsWith('galeria') || n.startsWith('fotos')) return 'galeria';
+    return 'tarjetas';
+  }
+
+  function esVisible(r) { return norm(r.visible) !== 'no' && norm(r.visible) !== 'false'; }
+
+  /* ---------- Bloques ---------- */
+  function bloqueTarjetas(items, kind) {
+    const grid = make('div', kind === 'historia' ? 'linea-tiempo' : 'tarjetas-grid');
+    items.forEach(r => {
+      const card = make(r.enlace ? 'a' : 'article', 'tarjeta-contenido');
+      if (r.enlace) {
+        card.href = r.enlace;
+        if (/^https?:/i.test(r.enlace)) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
+      }
+      card.appendChild(make('div', 'tarjeta-icono', r.icono || '✦'));
+      if (r.fecha) card.appendChild(make('span', 'tarjeta-fecha', r.fecha));
+      card.appendChild(make('h3', '', r.titulo || 'Contenido'));
+      card.appendChild(make('p', '', r.descripcion || ''));
+      if (r.imagen) {
+        const img = make('img', 'tarjeta-imagen');
+        img.src = urlImagen(r.imagen);
+        img.alt = r.titulo || 'Imagen institucional';
+        img.loading = 'lazy';
+        img.onerror = () => img.remove();
+        card.insertBefore(img, card.firstChild);
+      }
+      if (r.enlace) card.appendChild(make('span', 'tarjeta-ir', 'Explorar espacio →'));
+      grid.appendChild(card);
+    });
+    return grid;
+  }
+
+  function bloqueBanner(r) {
+    const el = make(r.enlace ? 'a' : 'div', 'banner-imagen');
+    if (r.enlace) el.href = r.enlace;
+    if (r.imagen) el.style.setProperty('--img', cssUrl(urlImagen(r.imagen, 1600)));
+    if (r.titulo) el.appendChild(make('h3', '', r.titulo));
+    if (r.descripcion) el.appendChild(make('p', '', r.descripcion));
+    return el;
+  }
+
+  function bloqueGaleria(items) {
+    const grid = make('div', 'galeria-fotos');
+    items.forEach(r => {
+      if (!r.imagen) return;
+      const fig = make('figure', 'foto-item');
+      const img = make('img');
+      img.src = urlImagen(r.imagen, 900);
+      img.alt = r.titulo || 'Fotografía de ACEMCAL';
+      img.loading = 'lazy';
+      img.onerror = () => fig.remove();
+      let marco = fig;
+      if (r.enlace) { marco = make('a'); marco.href = r.enlace; fig.appendChild(marco); }
+      marco.appendChild(img);
+      if (r.titulo || r.descripcion) {
+        const cap = make('figcaption');
+        if (r.titulo) cap.appendChild(make('strong', '', r.titulo));
+        if (r.descripcion) cap.appendChild(make('span', '', r.descripcion));
+        fig.appendChild(cap);
+      }
+      grid.appendChild(fig);
+    });
+    return grid;
+  }
+
+  /* ---------- Zona completa ---------- */
+  function renderZona(target, rows, kind) {
+    rows = rows.filter(r => tipoSeccion(r.seccion) !== 'fondo');
+    if (!target || !rows.length) return false;
+
+    /* La zona se encarga de su propio diseño: quitamos clases de rejilla del contenedor
+       para que no se anide una rejilla dentro de otra (causa de las tarjetas "aplastadas"). */
+    target.classList.remove('tarjetas-grid', 'tarjetas-portal', 'linea-tiempo');
     target.replaceChildren();
 
     const groups = new Map();
@@ -40,79 +122,77 @@
         groups.get(k).push(r);
       });
 
-    groups.forEach((items, group) => {
-      if (kind !== 'historia') {
-        target.appendChild(make('h2', 'tarjetas-subtitulo', group));
+    groups.forEach((items, nombre) => {
+      const tipo = tipoSeccion(nombre);
+      if (tipo === 'banner') {
+        items.forEach(r => target.appendChild(bloqueBanner(r)));
+      } else if (tipo === 'galeria') {
+        target.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
+        target.appendChild(bloqueGaleria(items));
+      } else {
+        if (kind !== 'historia') target.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
+        target.appendChild(bloqueTarjetas(items, kind));
       }
-      const grid = make('div', kind === 'historia' ? 'linea-tiempo' : 'tarjetas-grid');
+    });
+    return true;
+  }
 
-      items.forEach(r => {
-        const card = make(r.enlace ? 'a' : 'article', 'tarjeta-contenido');
-        if (r.enlace) {
-          card.href = r.enlace;
-          if (/^https?:/i.test(r.enlace)) {
-            card.target = '_blank';
-            card.rel = 'noopener noreferrer';
-          }
-        }
-        card.appendChild(make('div', 'tarjeta-icono', r.icono || '✦'));
-        if (r.fecha) card.appendChild(make('span', 'tarjeta-fecha', r.fecha));
-        card.appendChild(make('h3', '', r.titulo || 'Contenido'));
-        card.appendChild(make('p', '', r.descripcion || ''));
-
-        if (r.imagen) {
-          const img = make('img', 'tarjeta-imagen');
-          img.src = urlImagen(r.imagen);
-          img.alt = r.titulo || 'Imagen institucional';
-          img.loading = 'lazy';
-          img.onerror = () => img.remove();
-          card.insertBefore(img, card.firstChild);
-        }
-        if (r.enlace) card.appendChild(make('span', 'tarjeta-ir', 'Explorar espacio →'));
-        grid.appendChild(card);
-      });
-
-      target.appendChild(grid);
+  /* ---------- Fondos de cabecera ---------- */
+  function aplicarFondos(fondos, filas) {
+    fondos.forEach(el => {
+      const clave = norm(el.dataset.fondo);
+      const fila = filas
+        .filter(r => norm(r.pagina) === clave && tipoSeccion(r.seccion) === 'fondo' && r.imagen && esVisible(r))
+        .sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0))[0];
+      if (!fila) return;
+      el.style.setProperty('--fondo', cssUrl(urlImagen(fila.imagen, 1800)));
+      el.classList.add('con-fondo');
     });
   }
 
-  /* Cada contenedor [data-tarjetas] (menos el <body>) se llena con SU propia clave.
-     Así quienes-somos.html puede tener "institucional" e "historia" a la vez. */
+  /* ---------- Arranque ---------- */
   async function init() {
-    const targets = Array.from(document.querySelectorAll('[data-tarjetas]'))
+    const zonas = Array.from(document.querySelectorAll('[data-tarjetas]'))
       .filter(el => el !== document.body);
-    if (!targets.length) return;
+    const fondos = Array.from(document.querySelectorAll('[data-fondo]'));
+    if (!zonas.length && !fondos.length) return;
 
-    const data = await fetch('/datos.json', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : {}))
-      .catch(() => ({}));
+    /* 1) Pintar YA el respaldo de datos.json: la página nunca se queda en "Cargando…" */
+    const data = zonas.length
+      ? await fetch('/datos.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+      : {};
+    const info = new Map();
+    zonas.forEach(target => {
+      const page = clean(target.dataset.tarjetas);
+      const rows = (data.tarjetasRespaldo && data.tarjetasRespaldo[page]) || [];
+      info.set(target, { page, teniaTexto: target.children.length > 0, pintado: renderZona(target, rows, page) });
+    });
 
-    /* Una sola consulta a la API para todos los contenedores de la página */
+    /* 2) Consultar Google Sheets (máx. 10 s) y actualizar */
     let todas = null;
     const api = window.ACEMCAL_API || '';
     if (api && !api.includes('PEGA_AQUI')) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 10000);
       try {
-        const r = await fetch(api + '?hoja=Tarjetas&v=' + Date.now());
+        const r = await fetch(api + '?hoja=Tarjetas&v=' + Date.now(), { signal: ctl.signal });
         if (!r.ok) throw Error('API');
         const j = await r.json();
         if (j.ok && Array.isArray(j.filas)) todas = j.filas;
       } catch (e) {
         console.warn('Se muestran los contenidos de respaldo de ACEMCAL.', e);
+      } finally {
+        clearTimeout(timer);
       }
     }
 
-    targets.forEach(target => {
-      const page = clean(target.dataset.tarjetas);
-      let rows = (data.tarjetasRespaldo && data.tarjetasRespaldo[page]) || [];
-      if (todas) {
-        const live = todas.filter(x =>
-          norm(x.pagina) === norm(page) && norm(x.visible) !== 'no');
-        if (live.length) rows = live;
-      }
-      if (rows.length) {
-        renderCards(target, rows, page);
-      } else {
-        /* Si no hay nada que mostrar, no dejar "Cargando…" para siempre */
+    if (todas) aplicarFondos(fondos, todas);
+
+    zonas.forEach(target => {
+      const s = info.get(target);
+      const live = todas ? todas.filter(x => norm(x.pagina) === norm(s.page) && esVisible(x)) : [];
+      if (renderZona(target, live, s.page)) return;
+      if (!s.pintado && s.teniaTexto) {
         target.replaceChildren(make('p', 'texto', 'Pronto compartiremos más contenido aquí.'));
       }
     });

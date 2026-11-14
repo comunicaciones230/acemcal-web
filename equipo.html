@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261115">
 </head>
 <body>
 
@@ -30,12 +30,20 @@
 </header>
 
 <main>
-  <div class="titulo-pagina">
+  <div class="titulo-pagina" data-fondo="equipo">
     <div class="envoltura">
       <h1>Equipo</h1>
       <p>Las personas que hacen parte de la junta directiva y del consejo directivo de ACEMCAL.</p>
     </div>
   </div>
+
+  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = equipo) -->
+  <section class="seccion-tarjetas">
+    <div class="envoltura">
+      <div data-tarjetas="equipo"></div>
+    </div>
+  </section>
+
 
   <section>
     <div class="envoltura">
@@ -53,6 +61,8 @@
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=20261115" defer></script>
+<script src="config.js?v=20261115" defer></script>
+<script src="tarjetas.js?v=20261115" defer></script>
 </body>
 </html>

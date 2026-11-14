@@ -769,26 +769,31 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 @media(max-width:850px){.tarjetas-grid,.linea-tiempo{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tarjetas-grid,.linea-tiempo{grid-template-columns:1fr}.tarjeta-contenido{padding:1.2rem}.tarjeta-imagen{width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem 1rem}}
 
-
 /* ========================================
-   TARJETAS INSTITUCIONALES ADMINISTRABLES
+   IMÁGENES ADMINISTRABLES (desde Google Sheets)
 ======================================== */
-.tarjetas-subtitulo{margin:2.4rem 0 1rem;font-size:clamp(1.25rem,2.6vw,1.65rem)}
-.tarjetas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin:1rem 0 2rem}
-.tarjeta-contenido{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.45rem;background:#fff;border:1px solid var(--borde);border-radius:18px;box-shadow:var(--sombra);text-decoration:none;color:var(--texto);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover);border-color:#b9ddec}
-.tarjeta-icono{display:grid;place-items:center;width:48px;height:48px;margin-bottom:1rem;border-radius:14px;background:var(--bruma);font-size:1.55rem}
-.tarjeta-contenido h3{margin:0 0 .65rem;font-size:1.12rem}
-.tarjeta-contenido p{margin:0;color:var(--suave);font-size:.96rem;line-height:1.65;white-space:pre-line}
-.tarjeta-imagen{width:calc(100% + 2.9rem);max-width:none;height:170px;object-fit:cover;margin:-1.45rem -1.45rem 1.2rem;border-radius:18px 18px 0 0}
-.tarjeta-ir{margin-top:auto;padding-top:1rem;color:var(--marino);font-weight:700;font-size:.9rem}
-.tarjeta-fecha{display:inline-block;margin:0 0 .55rem;color:#268b83;font-weight:700;font-size:.88rem;letter-spacing:.03em}
-.linea-tiempo{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0 2rem}
-.linea-tiempo .tarjeta-contenido{border-top:4px solid var(--cielo)}
-.hero-institucional{padding:clamp(2.6rem,7vw,5rem) 0;background:linear-gradient(125deg,#06064f 0%,#11116d 65%,#087f83 100%);color:#fff}
-.hero-institucional h1{max-width:18ch;color:#fff;font-size:clamp(2.25rem,5vw,3.65rem)}
-.hero-institucional p{max-width:62ch;color:#e5f3fb;font-size:1.08rem}
-.hero-institucional .sobrelinea{display:block;margin-bottom:.8rem;color:#bde8f6;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.historia-intro{max-width:68ch;color:var(--suave)}
-@media(max-width:850px){.tarjetas-grid,.linea-tiempo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tarjetas-grid,.linea-tiempo{grid-template-columns:1fr}.tarjeta-contenido{padding:1.2rem}.tarjeta-imagen{width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem 1rem}}
+.seccion-tarjetas{padding:0}
+.seccion-tarjetas [data-tarjetas]:not(:empty){padding:clamp(1.5rem,4vw,2.5rem) 0}
+[data-tarjetas] > :first-child.tarjetas-subtitulo{margin-top:0}
+
+/* Banner: franja ancha con foto de fondo y texto encima */
+.banner-imagen{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,38vw,380px);margin:1.2rem 0 2rem;padding:clamp(1.2rem,3vw,2.2rem);border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:#06064f var(--img, none) center/cover no-repeat;box-shadow:0 10px 30px rgba(6,6,79,.16)}
+.banner-imagen::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,79,.85) 0%,rgba(6,6,79,.1) 75%)}
+.banner-imagen > *{position:relative}
+.banner-imagen h3{margin:0 0 .4rem;color:#fff;font-size:clamp(1.3rem,3vw,2rem)}
+.banner-imagen p{margin:0;max-width:60ch;color:#e5f3fb;line-height:1.55}
+
+/* Galería: mosaico de fotos */
+.galeria-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1rem;margin:1rem 0 2rem}
+.foto-item{margin:0;overflow:hidden;border-radius:16px;background:#fff;border:1px solid #dce5ef;box-shadow:0 4px 16px rgba(6,6,79,.07)}
+.foto-item a{display:block}
+.foto-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto-item figcaption{display:flex;flex-direction:column;gap:.15rem;padding:.7rem .9rem;font-size:.9rem;color:#545578}
+.foto-item figcaption strong{color:#06064f}
+
+/* Fondo de cabecera: la foto se pone con la fila "Fondo" del Sheets */
+.con-fondo{position:relative;background:#06064f var(--fondo, none) center/cover no-repeat !important;color:#fff}
+.con-fondo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,6,79,.88) 0%,rgba(6,6,79,.55) 100%)}
+.con-fondo > *{position:relative;z-index:1}
+.con-fondo h1,.con-fondo h2,.con-fondo p,.con-fondo .sobrelinea{color:#fff}
+.con-fondo .etiqueta{background:rgba(255,255,255,.16);color:#fff}
