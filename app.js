@@ -6,8 +6,7 @@
     return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
-  // Convierte una fecha escrita a mano ("15 de febrero de 2027", "Octubre 2026", "2025",
-  // "15/02/2027") en un número comparable. Devuelve 0 si no logra leerla.
+  // Convierte una fecha escrita a mano en un número comparable.
   var MESES = { enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3, abril: 4, abr: 4, mayo: 5, may: 5,
     junio: 6, jun: 6, julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9, setiembre: 9, sept: 9, sep: 9, set: 9,
     octubre: 10, oct: 10, noviembre: 11, nov: 11, diciembre: 12, dic: 12 };
@@ -30,7 +29,7 @@
     return y * 10000 + (mes >= 1 && mes <= 12 ? mes : 0) * 100 + (dia >= 1 && dia <= 31 ? dia : 0);
   }
 
-  // Una actividad es "próxima" si su Tipo está vacío o empieza por "próxima"
+  // Una actividad es "próxima" si su Tipo está vacío o empieza por "próxima".
   function esProxima(a) {
     var t = norm(a.tipo);
     return t === '' || t.indexOf('proxim') === 0;
@@ -59,7 +58,7 @@
     return filas;
   }
 
-  // Lista desde una hoja de Google (si hay enlace); si falla o está vacía, usa el respaldo de datos.json
+  // Lista desde una hoja de Google; si falla o está vacía, usa el respaldo de datos.json.
   function obtenerLista(hoja, respaldo, columnas) {
     respaldo = respaldo || [];
     if (!hoja) return Promise.resolve(respaldo);
@@ -78,7 +77,7 @@
       .catch(function () { return respaldo; });
   }
 
-  // Nombre de archivo (carpeta imagenes/), enlace completo o enlace de Google Drive
+  // Nombre de archivo (carpeta imagenes/), enlace completo o enlace de Google Drive.
   function urlImagen(v) {
     v = (v || '').trim();
     if (!v) return '';
@@ -89,15 +88,19 @@
     return 'imagenes/' + v;
   }
 
-  // Convierte **negrita** y *cursiva* en formato real, de forma segura (sin HTML)
+  // Convierte **negrita** y *cursiva* en formato real, de forma segura.
   function enriquecido(contenedor, t) {
     String(t || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
       if (!p) return;
       var el;
       if (p.length > 4 && p.slice(0, 2) === '**' && p.slice(-2) === '**') {
-        el = document.createElement('strong'); el.textContent = p.slice(2, -2); contenedor.appendChild(el);
+        el = document.createElement('strong');
+        el.textContent = p.slice(2, -2);
+        contenedor.appendChild(el);
       } else if (p.length > 2 && p.charAt(0) === '*' && p.charAt(p.length - 1) === '*') {
-        el = document.createElement('em'); el.textContent = p.slice(1, -1); contenedor.appendChild(el);
+        el = document.createElement('em');
+        el.textContent = p.slice(1, -1);
+        contenedor.appendChild(el);
       } else {
         contenedor.appendChild(document.createTextNode(p));
       }
@@ -106,53 +109,47 @@
 
   function celda(tr, valor) {
     var td = document.createElement('td');
-     if (a.descripcion) {
-  var p = document.createElement('p');
-  p.className = 'desc';
-  enriquecido(p, a.descripcion);
-  cap.appendChild(p);
-}
     td.textContent = valor || '';
     tr.appendChild(td);
   }
 
   function tarjeta(a) {
-  var fig = document.createElement('figure');
-  fig.className = 'tarjeta-actividad';
+    var fig = document.createElement('figure');
+    fig.className = 'tarjeta-actividad';
 
-  if (a.imagen) {
-    var img = document.createElement('img');
-    img.src = urlImagen(a.imagen);
-    img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
-    img.loading = 'lazy';
-    img.onerror = function () {
-      img.remove();
-    };
-    fig.appendChild(img);
+    if (a.imagen) {
+      var img = document.createElement('img');
+      img.src = urlImagen(a.imagen);
+      img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
+      img.loading = 'lazy';
+      img.onerror = function () {
+        img.remove();
+      };
+      fig.appendChild(img);
+    }
+
+    var cap = document.createElement('figcaption');
+
+    if (a.actividad) {
+      var h = document.createElement('h4');
+      enriquecido(h, a.actividad);
+      cap.appendChild(h);
+    }
+
+    var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
+
+    if (meta) {
+      var m = document.createElement('p');
+      m.className = 'meta';
+      m.textContent = meta;
+      cap.appendChild(m);
+    }
+
+    fig.appendChild(cap);
+    return fig;
   }
 
-  var cap = document.createElement('figcaption');
-
-  if (a.actividad) {
-    var h = document.createElement('h4');
-    h.textContent = a.actividad;
-    cap.appendChild(h);
-  }
-
-  var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
-
-  if (meta) {
-    var m = document.createElement('p');
-    m.className = 'meta';
-    m.textContent = meta;
-    cap.appendChild(m);
-  }
-
-  fig.appendChild(cap);
-  return fig;
-}
-
-  // Acepta los nombres de los datos con o sin tilde y con mayúsculas ("descripción", "Imagen", "foto"...)
+  // Acepta nombres de datos con o sin tilde y con mayúsculas.
   function limpiar(a) {
     var o = { fecha: '', actividad: '', lugar: '', descripcion: '', imagen: '', tipo: '' };
     Object.keys(a || {}).forEach(function (k) {
@@ -168,45 +165,57 @@
     if (!lista || !lista.length) return;
     lista = lista.map(limpiar);
     lista.forEach(function (a, i) { a.orden = i; a.clave = claveFecha(a.fecha); });
+
     var proximas = lista.filter(esProxima).sort(function (a, b) {
-      var ka = a.clave || Infinity, kb = b.clave || Infinity;   // sin fecha legible: al final
+      var ka = a.clave || Infinity, kb = b.clave || Infinity;
       return ka === kb ? a.orden - b.orden : ka - kb;
     });
+
     var realizadas = lista.filter(function (a) { return !esProxima(a); }).sort(function (a, b) {
-      return b.clave === a.clave ? b.orden - a.orden : b.clave - a.clave;   // la más reciente primero
+      return b.clave === a.clave ? b.orden - a.orden : b.clave - a.clave;
     });
 
-    // Cronograma: solo lo que viene
+    // Cronograma: solo lo que viene.
     var cuerpo = document.getElementById('cronograma');
     if (cuerpo && proximas.length) {
       cuerpo.textContent = '';
       proximas.forEach(function (a) {
         var tr = document.createElement('tr');
-        celda(tr, a.fecha); celda(tr, a.actividad); celda(tr, a.lugar);
+        celda(tr, a.fecha);
+        celda(tr, a.actividad);
+        celda(tr, a.lugar);
         cuerpo.appendChild(tr);
       });
     }
 
-    // Eventos, participación y proyección: lo ya realizado, agrupado por su Tipo
+    // Eventos, participación y proyección: lo ya realizado, agrupado por su Tipo.
     var galeria = document.getElementById('galeria');
     if (galeria && realizadas.length) {
       galeria.textContent = '';
       var orden = [], grupos = {};
+
       realizadas.forEach(function (a) {
         var clave = a.tipo.trim();
-        if (!grupos[clave]) { grupos[clave] = []; orden.push(clave); }
+        if (!grupos[clave]) {
+          grupos[clave] = [];
+          orden.push(clave);
+        }
         grupos[clave].push(a);
       });
+
       var recientes = {};
       orden.forEach(function (clave) {
         recientes[clave] = Math.max.apply(null, grupos[clave].map(function (a) { return a.clave; }));
       });
+
       orden = orden.slice().sort(function (x, y) { return recientes[y] - recientes[x]; });
+
       orden.forEach(function (clave) {
         var titulo = document.createElement('h3');
         titulo.className = 'grupo-titulo';
         titulo.textContent = clave;
         galeria.appendChild(titulo);
+
         var fila = document.createElement('div');
         fila.className = 'galeria';
         grupos[clave].forEach(function (a) { fila.appendChild(tarjeta(a)); });
@@ -219,32 +228,50 @@
     var cont = document.getElementById('entradas-siglas');
     if (!cont || !lista || !lista.length) return;
     cont.textContent = '';
+
     lista.forEach(function (s) {
-      var div = document.createElement('div'); div.className = 'termino';
+      var div = document.createElement('div');
+      div.className = 'termino';
+
       var h = document.createElement('h3');
       h.textContent = (s.sigla ? s.sigla + ' — ' : '') + (s.nombre || '');
+
       if (s.categoria) {
-        var tag = document.createElement('span'); tag.className = 'estado'; tag.textContent = s.categoria;
-        h.appendChild(document.createTextNode(' ')); h.appendChild(tag);
+        var tag = document.createElement('span');
+        tag.className = 'estado';
+        tag.textContent = s.categoria;
+        h.appendChild(document.createTextNode(' '));
+        h.appendChild(tag);
       }
+
       div.appendChild(h);
-      if (s.descripcion) { var p = document.createElement('p'); enriquecido(p, s.descripcion); div.appendChild(p); }
+
+      if (s.descripcion) {
+        var p = document.createElement('p');
+        enriquecido(p, s.descripcion);
+        div.appendChild(p);
+      }
+
       cont.appendChild(div);
     });
   }
 
-  // Buscador de siglas (ignora mayúsculas y tildes)
+  // Buscador de siglas (ignora mayúsculas y tildes).
   function activarFiltro() {
     var filtro = document.getElementById('filtro-siglas');
     if (!filtro) return;
+
     var vacio = document.getElementById('sin-resultados-siglas');
+
     filtro.addEventListener('input', function () {
       var q = norm(filtro.value.trim()), visibles = 0;
+
       document.querySelectorAll('#entradas-siglas .termino').forEach(function (e) {
         var ok = norm(e.textContent).indexOf(q) !== -1;
         e.hidden = !ok;
         if (ok) visibles++;
       });
+
       if (vacio) vacio.hidden = visibles !== 0;
     });
   }
@@ -256,11 +283,13 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       texto('[data-dato="correo"]', d.correo);
+
       document.querySelectorAll('a[data-dato="correo"]').forEach(function (a) {
         if (d.correo) a.href = 'mailto:' + d.correo;
       });
 
       texto('[data-dato="telefono"]', d.telefono);
+
       document.querySelectorAll('a[data-dato="telefono"]').forEach(function (a) {
         if (!d.telefono) return;
         var num = d.telefono.replace(/\D/g, '');
@@ -274,10 +303,13 @@
         obtenerLista(d.hojaActividades, d.actividades, ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo'])
           .then(pintarActividades);
       }
+
       if (document.getElementById('entradas-siglas')) {
         obtenerLista(d.hojaSiglas, d.siglas, ['sigla', 'nombre', 'descripcion', 'categoria'])
           .then(pintarSiglas);
       }
     })
-    .catch(function () { /* se quedan los textos que ya trae la página */ });
+    .catch(function () {
+      // Se quedan los textos que ya trae la página.
+    });
 })();
