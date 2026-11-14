@@ -322,7 +322,26 @@
         var tr = document.createElement('tr');
 
         celda(tr, a.fecha);
-        celda(tr, a.actividad);
+
+        // Celda de actividad: miniatura (si hay imagen en la hoja) + nombre
+        var tdAct = document.createElement('td');
+        tdAct.className = 'celda-actividad';
+
+        if (a.imagen) {
+          var mini = document.createElement('img');
+          mini.className = 'miniatura-actividad';
+          mini.src = urlImagen(a.imagen);
+          mini.alt = '';
+          mini.loading = 'lazy';
+          mini.onerror = function () { this.remove(); };
+          tdAct.appendChild(mini);
+        }
+
+        var nombreAct = document.createElement('span');
+        nombreAct.textContent = a.actividad || '';
+        tdAct.appendChild(nombreAct);
+        tr.appendChild(tdAct);
+
         celda(tr, a.lugar);
 
         cuerpo.appendChild(tr);
