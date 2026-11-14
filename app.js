@@ -323,26 +323,32 @@
 
         celda(tr, a.fecha);
 
-        // Celda de actividad: miniatura (si hay imagen en la hoja) + nombre
-        var tdAct = document.createElement('td');
-        tdAct.className = 'celda-actividad';
+        celda(tr, a.actividad);
+        celda(tr, a.lugar);
+
+        // Columna de imagen: cuadro del ancho de la celda; al hacer clic se abre completa
+        var tdImg = document.createElement('td');
+        tdImg.className = 'celda-imagen';
 
         if (a.imagen) {
-          var mini = document.createElement('img');
-          mini.className = 'miniatura-actividad';
-          mini.src = urlImagen(a.imagen);
-          mini.alt = '';
-          mini.loading = 'lazy';
-          mini.onerror = function () { this.remove(); };
-          tdAct.appendChild(mini);
+          var enlace = document.createElement('a');
+          enlace.href = urlImagen(a.imagen).replace(/&sz=w\d+/, '&sz=w2000');
+          enlace.target = '_blank';
+          enlace.rel = 'noopener';
+          enlace.title = 'Abrir imagen completa';
+
+          var im = document.createElement('img');
+          im.className = 'imagen-actividad';
+          im.src = urlImagen(a.imagen);
+          im.alt = 'Imagen de ' + (a.actividad || 'la actividad');
+          im.loading = 'lazy';
+          im.onerror = function () { enlace.remove(); };
+
+          enlace.appendChild(im);
+          tdImg.appendChild(enlace);
         }
 
-        var nombreAct = document.createElement('span');
-        nombreAct.textContent = a.actividad || '';
-        tdAct.appendChild(nombreAct);
-        tr.appendChild(tdAct);
-
-        celda(tr, a.lugar);
+        tr.appendChild(tdImg);
 
         cuerpo.appendChild(tr);
       });
