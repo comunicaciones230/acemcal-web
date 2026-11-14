@@ -10,6 +10,20 @@
 (function () {
   'use strict';
 
+  /* Ícono de pestaña único en TODAS las páginas (aunque algún HTML conserve el anterior) */
+  (function () {
+    const cab = document.head;
+    cab.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach(l => l.remove());
+    [['icon', '/favicon.ico', 'any', ''], ['icon', '/favicon.png', '', 'image/png'],
+     ['apple-touch-icon', '/apple-touch-icon.png', '', '']].forEach(([rel, href, sizes, type]) => {
+      const l = document.createElement('link');
+      l.rel = rel; l.href = href;
+      if (sizes) l.setAttribute('sizes', sizes);
+      if (type) l.type = type;
+      cab.appendChild(l);
+    });
+  })();
+
   const norm = s => String(s || '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().trim();

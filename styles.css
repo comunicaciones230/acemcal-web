@@ -838,3 +838,25 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 /* Negritas con la misma tipografía de los títulos */
 strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
 
+/* ========================================
+   CABECERA IGUAL EN TODAS LAS PÁGINAS: figuritas arriba + línea azul.
+   (Si la fila "Fondo" del Sheets trae una foto, la foto reemplaza a las figuritas.)
+======================================== */
+.portada,
+.hero-institucional{
+  background-color:#fff;
+  background-image:url("fondo-iconos.png");
+  background-size:600px 600px;
+}
+.hero-institucional:not(.con-fondo){color:var(--texto);border-bottom:6px solid var(--cielo)}
+.hero-institucional:not(.con-fondo) h1{color:var(--marino)}
+.hero-institucional:not(.con-fondo) p{color:var(--suave)}
+.hero-institucional:not(.con-fondo) .sobrelinea{color:#0b7aa3}
+/* Logo de la portada: tarjeta blanca de esquinas redondeadas, con sombra suave */
+.portada .logo-normal{
+  background:#fff;
+  border-radius:32px;
+  border:1px solid #dcebf5;
+  box-shadow:0 16px 40px rgba(6,6,79,.14), 0 2px 6px rgba(6,6,79,.06);
+}
+
