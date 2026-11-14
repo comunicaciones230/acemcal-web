@@ -487,6 +487,7 @@ footer .franja span {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 1.4rem;
+  align-items: start; /* cada tarjeta crece sola, sin estirar a las vecinas */
 }
 
 .galeria > .texto {
@@ -529,6 +530,7 @@ footer .franja span {
 
 .tarjeta-actividad figcaption {
   padding: 1rem 1.1rem 1.2rem;
+  text-align: center;
 }
 
 .tarjeta-actividad h4 {
@@ -544,6 +546,8 @@ footer .franja span {
 
 .tarjeta-actividad .desc {
   margin: 0;
+  padding: 0 1.1rem 1.2rem;
+  text-align: center;
   white-space: pre-line;
 }
 
