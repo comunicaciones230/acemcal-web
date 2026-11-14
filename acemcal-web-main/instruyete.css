@@ -1,0 +1,41 @@
+/* Estilos complementarios para Instrúyete con ACEMCAL.
+   Se apoya en styles.css para conservar la identidad visual institucional. */
+:root { --ia-borde: #DCE5EF; --ia-sombra: 0 5px 18px rgba(6,6,79,.08); }
+.portal-intro { display:grid; grid-template-columns:1.25fr .75fr; gap:2rem; align-items:center; }
+.portal-intro .intro-arte { background:var(--bruma); border-radius:12px; padding:1.5rem; text-align:center; }
+.portal-intro .intro-arte .simbolo { font-size:5rem; line-height:1.2; }
+.etiqueta { display:inline-block; color:var(--marino); background:#E7F5FC; border-radius:999px; padding:.28rem .75rem; font-size:.82rem; font-weight:600; letter-spacing:.02em; }
+.tarjetas-portal { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:1.2rem; margin-top:1.6rem; }
+.tarjeta-portal { display:flex; flex-direction:column; align-items:flex-start; min-height:220px; padding:1.35rem; border:1px solid var(--ia-borde); border-top:5px solid var(--cielo); border-radius:8px; background:#fff; box-shadow:var(--ia-sombra); text-decoration:none; transition:transform .2s,box-shadow .2s; }
+.tarjeta-portal:nth-child(3n+2) { border-top-color:var(--lima); }
+.tarjeta-portal:nth-child(3n+3) { border-top-color:var(--sol); }
+.tarjeta-portal:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(6,6,79,.13); }
+.tarjeta-portal .icono { font-size:2rem; margin-bottom:.7rem; }
+.tarjeta-portal h2,.tarjeta-portal h3 { font-size:1.2rem; margin-bottom:.55rem; }
+.tarjeta-portal p { margin:0 0 1rem; color:var(--suave); font-size:.96rem; }
+.tarjeta-portal .ir { margin-top:auto; color:var(--marino); font-weight:600; text-decoration:underline; text-decoration-color:var(--lima); text-underline-offset:4px; }
+.subnav { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.3rem 0 0; }
+.subnav a { display:inline-block; padding:.45rem .8rem; border:1px solid var(--ia-borde); border-radius:5px; color:var(--marino); text-decoration:none; font-size:.9rem; }
+.subnav a:hover,.subnav a[aria-current="page"] { background:var(--bruma); border-color:var(--cielo); }
+.panel-info { padding:1.2rem 1.4rem; background:var(--bruma); border-left:6px solid var(--lima); border-radius:5px; margin:1.2rem 0; }
+.panel-info p:last-child { margin-bottom:0; }
+.lista-recursos { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin-top:1.2rem; }
+.recurso { border:1px solid var(--ia-borde); border-radius:7px; padding:1rem; background:#fff; }
+.recurso h3 { font-size:1.05rem; margin-bottom:.45rem; }
+.recurso p { color:var(--suave); margin:0 0 .6rem; font-size:.95rem; }
+.recurso a { color:var(--marino); font-weight:600; text-underline-offset:3px; }
+.estado { display:inline-block; font-size:.78rem; color:#545578; background:#F0F1F6; border-radius:4px; padding:.2rem .5rem; }
+.busqueda { width:100%; max-width:620px; padding:.85rem 1rem; border:1px solid #BFCBDD; border-radius:5px; font:inherit; margin:.5rem 0 1.2rem; }
+.busqueda:focus { outline:3px solid #BDE8FA; border-color:var(--cielo); }
+.termino { padding:1rem 0; border-bottom:1px solid var(--ia-borde); }
+.termino h3 { font-size:1.08rem; margin-bottom:.3rem; }
+.termino p { margin:0; }
+.pasos { counter-reset:paso; display:grid; gap:1rem; }
+.paso { position:relative; padding:1rem 1rem 1rem 3.5rem; background:var(--bruma); border-radius:6px; }
+.paso::before { counter-increment:paso; content:counter(paso); position:absolute; left:1rem; top:1rem; display:grid; place-items:center; width:1.7rem; height:1.7rem; background:var(--marino); color:#fff; border-radius:50%; font-weight:700; }
+.paso h3 { font-size:1.05rem; margin-bottom:.3rem; }
+.paso p { margin:0; color:var(--suave); }
+@media(max-width:760px){.portal-intro{grid-template-columns:1fr}.portal-intro .intro-arte{order:-1}.subnav{gap:.35rem}.subnav a{font-size:.85rem}}
+
+.termino .estado { margin-left: .5rem; vertical-align: middle; }
+.termino p { white-space: pre-line; }

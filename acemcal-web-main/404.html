@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada | ACEMCAL</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  (function () {
+    var p = location.pathname;
+    if (/\.html$/.test(p)) {
+      p = p.replace(/index\.html$/, '').replace(/\.html$/, '/');
+      location.replace((p || '/') + location.search + location.hash);
+    }
+  })();
+</script>
+</head>
+<body>
+<main>
+  <div class="titulo-pagina">
+    <div class="envoltura">
+      <h1>Página no encontrada</h1>
+      <p>La dirección que buscas no existe o cambió de lugar.</p>
+    </div>
+  </div>
+  <section>
+    <div class="envoltura">
+      <p><a href="/">Volver al inicio</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

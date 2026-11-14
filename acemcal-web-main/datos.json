@@ -1,0 +1,57 @@
+{
+  "correo": "acemcal@ucaldas.edu.co",
+  "telefono": "305 428 1946",
+  "ubicacion": "Facultad de Ciencias para la Salud, Universidad de Caldas, segundo piso.",
+  "direccion": "Carrera 25 # 48-57, Manizales, Caldas, Colombia.",
+  "hojaActividades": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=0&single=true&output=csv",
+  "actividades": [],
+  "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1808552499&single=true&output=csv",
+  "equipo": [],
+  "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
+  "comites": [],
+  "hojaSiglas": "",
+  "siglas": [
+    {
+      "sigla": "ACEMCAL",
+      "nombre": "Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas",
+      "descripcion": "Nuestra asociación. Reúne a los estudiantes de Medicina de la Universidad de Caldas en torno a la ciencia, la formación y el servicio.",
+      "categoria": "Organizaciones"
+    },
+    {
+      "sigla": "ASCEMCOL",
+      "nombre": "Asociación de Sociedades Científicas de Estudiantes de Medicina de Colombia",
+      "descripcion": "Organización nacional de estudiantes de Medicina. ACEMCAL es miembro fundador.",
+      "categoria": "Organizaciones"
+    },
+    {
+      "sigla": "IFMSA",
+      "nombre": "International Federation of Medical Students' Associations",
+      "descripcion": "Federación internacional de estudiantes de Medicina. Con ella se gestionan los intercambios.",
+      "categoria": "Organizaciones"
+    },
+    {
+      "sigla": "STB",
+      "nombre": "Salud en tu Barrio",
+      "descripcion": "Brigada de proyección social de ACEMCAL.",
+      "categoria": "Brigadas"
+    },
+    {
+      "sigla": "CAS",
+      "nombre": "Campamento de Acción en Salud",
+      "descripcion": "Brigada de proyección social de ACEMCAL.",
+      "categoria": "Brigadas"
+    },
+    {
+      "sigla": "CUMIS",
+      "nombre": "Campamento Universitario Multidisciplinario de Investigación y Servicio",
+      "descripcion": "Evento de ASCEMCOL en el que ACEMCAL participa y representa a los estudiantes de Caldas.",
+      "categoria": "Eventos"
+    },
+    {
+      "sigla": "CAMPIS",
+      "nombre": "Campamento Multidisciplinar con Proyección en Investigación y Servicio",
+      "descripcion": "Evento de ASCEMCOL en el que ACEMCAL participa y representa a los estudiantes de Caldas.",
+      "categoria": "Eventos"
+    }
+  ]
+}
