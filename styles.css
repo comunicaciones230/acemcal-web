@@ -797,3 +797,12 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 .con-fondo > *{position:relative;z-index:1}
 .con-fondo h1,.con-fondo h2,.con-fondo p,.con-fondo .sobrelinea{color:#fff}
 .con-fondo .etiqueta{background:rgba(255,255,255,.16);color:#fff}
+
+/* Logo en negativo y botones cuando la cabecera tiene foto de fondo */
+.portada .logo-negativo{display:none}
+.portada.con-fondo .logo-negativo{display:block}
+.portada.con-fondo:has(.logo-negativo) .logo-normal{display:none}
+.con-fondo .boton{background:#fff;color:var(--marino)}
+.con-fondo .boton:hover{background:#e7f5fc}
+.con-fondo .boton.claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.con-fondo .boton.claro:hover{background:rgba(255,255,255,.16)}
