@@ -120,6 +120,7 @@
     /* La zona se encarga de su propio diseño: quitamos clases de rejilla del contenedor
        para que no se anide una rejilla dentro de otra (causa de las tarjetas "aplastadas"). */
     target.classList.remove('tarjetas-grid', 'tarjetas-portal', 'linea-tiempo');
+    target.classList.add('tarjetas-zona');
     target.replaceChildren();
 
     const groups = new Map();
@@ -139,8 +140,15 @@
         target.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
         target.appendChild(bloqueGaleria(items));
       } else {
-        if (kind !== 'historia') target.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
-        target.appendChild(bloqueTarjetas(items, kind));
+        /* Cada grupo es un bloque: los grupos de 1 tarjeta (Identidad, Misión, Visión...)
+           quedan lado a lado en la misma fila; los de varias tarjetas ocupan todo el ancho. */
+        const n = items.length;
+        const bloque = make('div', 'tarjetas-bloque' + (n > 1 ? ' ancho' : ''));
+        if (kind !== 'historia') bloque.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
+        const grid = bloqueTarjetas(items, kind);
+        grid.style.setProperty('--cols', n === 1 ? 1 : n === 2 ? 2 : n === 4 ? 4 : 3);
+        bloque.appendChild(grid);
+        target.appendChild(bloque);
       }
     });
     return true;
