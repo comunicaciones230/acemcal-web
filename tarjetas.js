@@ -165,7 +165,7 @@
     zonas.forEach(target => {
       const page = clean(target.dataset.tarjetas);
       const rows = (data.tarjetasRespaldo && data.tarjetasRespaldo[page]) || [];
-      info.set(target, { page, teniaTexto: target.children.length > 0, pintado: renderZona(target, rows, page) });
+      info.set(target, { page, rows, teniaTexto: target.children.length > 0, pintado: renderZona(target, rows, page) });
     });
 
     /* 2) Consultar Google Sheets (máx. 10 s) y actualizar */
@@ -191,7 +191,12 @@
     zonas.forEach(target => {
       const s = info.get(target);
       const live = todas ? todas.filter(x => norm(x.pagina) === norm(s.page) && esVisible(x)) : [];
-      if (renderZona(target, live, s.page)) return;
+      /* Fotos (Banner/Galería) del Sheets SIEMPRE se suman.
+         Tarjetas de texto: si el Sheets trae, reemplazan a las del respaldo; si no, se conservan. */
+      const tarjetasSheets = live.filter(r => tipoSeccion(r.seccion) === 'tarjetas');
+      const fotosSheets = live.filter(r => ['banner', 'galeria'].includes(tipoSeccion(r.seccion)));
+      const filas = (tarjetasSheets.length ? tarjetasSheets : s.rows).concat(fotosSheets);
+      if (renderZona(target, filas, s.page)) return;
       if (!s.pintado && s.teniaTexto) {
         target.replaceChildren(make('p', 'texto', 'Pronto compartiremos más contenido aquí.'));
       }
