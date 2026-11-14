@@ -24,6 +24,15 @@
     if (/^(https?:)?\/\//.test(v) || v[0] === '/') return v;
     return '/imagenes/' + encodeURI(v);
   }
+
+  /* Enlaces internos: "/biblioteca/" o "biblioteca" se convierten en "/biblioteca.html"
+     (las páginas son archivos .html, no carpetas). Los enlaces externos no se tocan. */
+  function enlace(v) {
+    v = clean(v);
+    if (!v || /^(https?:|mailto:|tel:|#)/i.test(v)) return v;
+    const m = v.match(/^\/?([a-z0-9-]+)\/?$/i);
+    return m ? '/' + m[1] + '.html' : v;
+  }
   const cssUrl = u => 'url("' + String(u).replace(/"/g, '%22') + '")';
 
   function make(tag, cls, txt) {
@@ -49,7 +58,7 @@
     items.forEach(r => {
       const card = make(r.enlace ? 'a' : 'article', 'tarjeta-contenido');
       if (r.enlace) {
-        card.href = r.enlace;
+        card.href = enlace(r.enlace);
         if (/^https?:/i.test(r.enlace)) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
       }
       card.appendChild(make('div', 'tarjeta-icono', r.icono || '✦'));
@@ -72,7 +81,7 @@
 
   function bloqueBanner(r) {
     const el = make(r.enlace ? 'a' : 'div', 'banner-imagen');
-    if (r.enlace) el.href = r.enlace;
+    if (r.enlace) el.href = enlace(r.enlace);
     if (r.imagen) el.style.setProperty('--img', cssUrl(urlImagen(r.imagen, 1600)));
     if (r.titulo) el.appendChild(make('h3', '', r.titulo));
     if (r.descripcion) el.appendChild(make('p', '', r.descripcion));
@@ -90,7 +99,7 @@
       img.loading = 'lazy';
       img.onerror = () => fig.remove();
       let marco = fig;
-      if (r.enlace) { marco = make('a'); marco.href = r.enlace; fig.appendChild(marco); }
+      if (r.enlace) { marco = make('a'); marco.href = enlace(r.enlace); fig.appendChild(marco); }
       marco.appendChild(img);
       if (r.titulo || r.descripcion) {
         const cap = make('figcaption');
