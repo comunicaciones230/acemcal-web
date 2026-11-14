@@ -10,11 +10,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script src="config.js"></script>
-<script src="site.js" defer></script>
 </head>
 <body>
-<header class="barra" id="cabecera"></header>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="que-hacemos.html">Qué hacemos</a>
+      <a href="afiliaciones.html">Afiliaciones</a>
+      <a href="actividades.html" aria-current="page">Actividades</a>
+      <a href="instruyete.html">Instrúyete</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+
 <main>
   <div class="titulo-pagina">
     <div class="envoltura">
@@ -30,21 +42,31 @@
           <thead>
             <tr><th>Fecha</th><th>Actividad</th><th>Lugar</th></tr>
           </thead>
-          <tbody id="filas-actividades">
+          <tbody id="cronograma">
             <tr><td>Por definir</td><td>Pronto publicaremos aquí el cronograma.</td><td>Por definir</td></tr>
-            <!-- Las actividades se administran en la hoja 'Actividades' de Google Sheets (ver LEEME.md). -->
           </tbody>
         </table>
       </div>
     </div>
   </section>
-  <section class="fondo" hidden>
+
+  <section class="fondo">
     <div class="envoltura">
-      <h2>Galería</h2>
-      <div class="galeria" data-galeria></div>
+      <h2>Galería de actividades</h2>
+      <div class="galeria" id="galeria">
+        <p class="texto">Muy pronto compartiremos aquí fotos y descripciones de nuestras actividades.</p>
+      </div>
     </div>
   </section>
 </main>
-<footer id="pie"></footer>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
 </body>
 </html>
