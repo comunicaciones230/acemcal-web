@@ -106,6 +106,12 @@
 
   function celda(tr, valor) {
     var td = document.createElement('td');
+     if (a.descripcion) {
+  var p = document.createElement('p');
+  p.className = 'desc';
+  enriquecido(p, a.descripcion);
+  cap.appendChild(p);
+}
     td.textContent = valor || '';
     tr.appendChild(td);
   }
