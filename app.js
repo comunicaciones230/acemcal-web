@@ -342,7 +342,21 @@
           im.src = urlImagen(a.imagen);
           im.alt = 'Imagen de ' + (a.actividad || 'la actividad');
           im.loading = 'lazy';
-          im.onerror = function () { enlace.remove(); };
+          im.onerror = function () {
+            // 1.º reintenta sin la carpeta imagenes/ (por si el archivo está en la raíz)
+            var u = this.getAttribute('src') || '';
+            if (!this.dataset.reintento && u.indexOf('imagenes/') === 0) {
+              this.dataset.reintento = '1';
+              this.src = u.slice('imagenes/'.length);
+              enlace.href = this.src;
+              return;
+            }
+            // 2.º muestra aviso visible con la ruta que no se encontró
+            var aviso = document.createElement('small');
+            aviso.textContent = 'Imagen no encontrada: ' + a.imagen;
+            aviso.style.color = '#b00020';
+            enlace.replaceWith(aviso);
+          };
 
           enlace.appendChild(im);
           tdImg.appendChild(enlace);
