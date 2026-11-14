@@ -65,7 +65,7 @@
       card.appendChild(make('div', 'tarjeta-icono', r.icono || '✦'));
       if (r.fecha) card.appendChild(make('span', 'tarjeta-fecha', r.fecha));
       card.appendChild(make('h3', '', r.titulo || 'Contenido'));
-      card.appendChild(make('p', '', r.descripcion || ''));
+      const desc = make('p'); textoEnriquecido(desc, r.descripcion); card.appendChild(desc);
       if (r.imagen) {
         const img = make('img', 'tarjeta-imagen');
         img.src = urlImagen(r.imagen);
@@ -80,20 +80,26 @@
     return grid;
   }
 
-  /* Texto con **negrita** y [texto](enlace) dentro de una celda del Sheets */
+  /* Texto de una celda del Sheets: **negrita**, *cursiva*, [texto](enlace);
+     "||" o Alt+Enter = salto de línea (igual que en las demás hojas del sitio). */
   function textoEnriquecido(padre, texto) {
-    texto.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).forEach(parte => {
-      let m;
-      if ((m = parte.match(/^\*\*([^*]+)\*\*$/))) {
-        padre.appendChild(make('strong', '', m[1]));
-      } else if ((m = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/))) {
-        const a = make('a', '', m[1]);
-        a.href = enlace(m[2]);
-        if (/^https?:/i.test(m[2])) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        padre.appendChild(a);
-      } else if (parte) {
-        padre.appendChild(document.createTextNode(parte));
-      }
+    String(texto || '').split(/\s*\|\|\s*|\r?\n/).forEach((linea, i) => {
+      if (i > 0) padre.appendChild(document.createElement('br'));
+      linea.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g).forEach(parte => {
+        let m;
+        if ((m = parte.match(/^\*\*([^*]+)\*\*$/))) {
+          padre.appendChild(make('strong', '', m[1]));
+        } else if ((m = parte.match(/^\*([^*]+)\*$/))) {
+          padre.appendChild(make('em', '', m[1]));
+        } else if ((m = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/))) {
+          const a = make('a', '', m[1]);
+          a.href = enlace(m[2]);
+          if (/^https?:/i.test(m[2])) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          padre.appendChild(a);
+        } else if (parte) {
+          padre.appendChild(document.createTextNode(parte));
+        }
+      });
     });
   }
 
@@ -125,7 +131,7 @@
     if (r.enlace) el.href = enlace(r.enlace);
     if (r.imagen) el.style.setProperty('--img', cssUrl(urlImagen(r.imagen, 1600)));
     if (r.titulo) el.appendChild(make('h3', '', r.titulo));
-    if (r.descripcion) el.appendChild(make('p', '', r.descripcion));
+    if (r.descripcion) { const p = make('p'); textoEnriquecido(p, r.descripcion); el.appendChild(p); }
     return el;
   }
 
@@ -145,7 +151,7 @@
       if (r.titulo || r.descripcion) {
         const cap = make('figcaption');
         if (r.titulo) cap.appendChild(make('strong', '', r.titulo));
-        if (r.descripcion) cap.appendChild(make('span', '', r.descripcion));
+        if (r.descripcion) { const s = make('span'); textoEnriquecido(s, r.descripcion); cap.appendChild(s); }
         fig.appendChild(cap);
       }
       grid.appendChild(fig);
