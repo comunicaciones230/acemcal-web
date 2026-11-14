@@ -38,3 +38,4 @@
 @media(max-width:760px){.portal-intro{grid-template-columns:1fr}.portal-intro .intro-arte{order:-1}.subnav{gap:.35rem}.subnav a{font-size:.85rem}}
 
 .termino .estado { margin-left: .5rem; vertical-align: middle; }
+.termino p { white-space: pre-line; }
