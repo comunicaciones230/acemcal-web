@@ -3,19 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>ACEMCAL | Asociación Científica de Estudiantes de Medicina de Caldas</title>
+
 <meta name="description" content="ACEMCAL: ciencia médica con calidad humana. Estudiantes de Medicina de la Universidad de Caldas, Manizales.">
+
 <link rel="icon" href="logo.png" type="image/png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+
+<body data-tarjetas="inicio">
 
 <header class="barra">
   <div class="envoltura">
-    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+
+    <a class="marca" href="index.html">
+      <img src="logo.png" alt="Logo de ACEMCAL">
+      ACEMCAL
+    </a>
+
     <nav aria-label="Principal">
       <a href="quienes-somos.html">Quiénes somos</a>
       <a href="equipo.html">Equipo</a>
@@ -26,20 +38,37 @@
       <a href="instruyete.html">Instrúyete</a>
       <a href="contacto.html">Contacto</a>
     </nav>
+
   </div>
 </header>
 
 <main>
+
+  <!-- PORTADA PRINCIPAL -->
   <div class="portada">
     <div class="envoltura">
+
       <div>
         <h1>Ciencia médica con calidad humana.</h1>
-        <p>Somos la Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas, en Manizales.</p>
-        <a class="boton" href="quienes-somos.html">Conoce quiénes somos</a>
-        <a class="boton claro" href="contacto.html">Contáctanos</a>
+
+        <p>
+          Somos la Asociación Científica de Estudiantes de Medicina
+          de la Universidad de Caldas, en Manizales.
+        </p>
+
+        <a class="boton" href="quienes-somos.html">
+          Conoce quiénes somos
+        </a>
+
+        <a class="boton claro" href="contacto.html">
+          Contáctanos
+        </a>
       </div>
+
       <img src="logo.png" alt="Logo de ACEMCAL, con el mapa de Caldas">
+
     </div>
+
     <svg class="pulso" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="colores" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">
@@ -50,45 +79,85 @@
           <stop offset="1" stop-color="#F4D03A"/>
         </linearGradient>
       </defs>
+
       <path d="M0 55 H330 L360 55 L378 20 L402 80 L424 4 L446 70 L462 55 H700 L730 55 L748 28 L770 74 L792 10 L814 66 L830 55 H1200"/>
     </svg>
+
   </div>
 
+  <!-- TARJETAS ADMINISTRABLES DESDE GOOGLE SHEETS -->
   <section class="seccion-tarjetas">
-  <div class="envoltura">
-    <div data-tarjetas="inicio"></div>
-  </div>
-</section>
-      <h2>Lo que hacemos</h2>
-      <dl class="acciones">
-        <div>
-          <dt>Formación</dt>
-          <dd>Científica, médica y humanística. <a href="que-hacemos.html#formacion">Ver más</a></dd>
-        </div>
-        <div>
-          <dt>Investigación</dt>
-          <dd>Acompañamos a quienes quieren investigar. <a href="que-hacemos.html#investigacion">Ver más</a></dd>
-        </div>
-        <div>
-          <dt>Proyección social</dt>
-          <dd>Brigadas como Salud en tu Barrio y el Campamento de Acción en Salud. <a href="que-hacemos.html#proyeccion">Ver más</a></dd>
-        </div>
-        <div>
-          <dt>Representación estudiantil</dt>
-          <dd>Miembro fundador de ASCEMCOL y parte de IFMSA. <a href="afiliaciones.html">Ver más</a></dd>
-        </div>
-      </dl>
+    <div class="envoltura">
+      <div data-tarjetas="inicio"></div>
     </div>
   </section>
+
+  <!-- LO QUE HACEMOS -->
+  <section>
+    <div class="envoltura">
+
+      <h2>Lo que hacemos</h2>
+
+      <dl class="acciones">
+
+        <div>
+          <dt>Formación</dt>
+          <dd>
+            Científica, médica y humanística.
+            <a href="que-hacemos.html#formacion">Ver más</a>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Investigación</dt>
+          <dd>
+            Acompañamos a quienes quieren investigar.
+            <a href="que-hacemos.html#investigacion">Ver más</a>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Proyección social</dt>
+          <dd>
+            Brigadas como Salud en tu Barrio y el Campamento de Acción en Salud.
+            <a href="que-hacemos.html#proyeccion">Ver más</a>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Representación estudiantil</dt>
+          <dd>
+            Miembro fundador de ASCEMCOL y parte de IFMSA.
+            <a href="afiliaciones.html">Ver más</a>
+          </dd>
+        </div>
+
+      </dl>
+
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="envoltura">
-    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
-    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+
+    <p>
+      © <span data-dato="anio">2026</span> ACEMCAL,
+      Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas.
+      Ciencia médica con calidad humana.
+    </p>
+
+    <div class="franja" aria-hidden="true">
+      <span style="background:#4BB9E8"></span>
+      <span style="background:#99CC0B"></span>
+      <span style="background:#F4D03A"></span>
+    </div>
+
   </div>
 </footer>
 
 <script src="app.js" defer></script>
-<body data-tarjetas="inicio">
+
+</body>
 </html>
