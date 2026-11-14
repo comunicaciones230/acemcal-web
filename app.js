@@ -117,30 +117,40 @@
   }
 
   function tarjeta(a) {
-    var fig = document.createElement('figure');
-    fig.className = 'tarjeta-actividad';
-    if (a.imagen) {
-      var img = document.createElement('img');
-      img.src = urlImagen(a.imagen);
-      img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
-      img.loading = 'lazy';
-      img.onerror = function () { img.remove(); };
-      fig.appendChild(img);
-    }
-    var cap = document.createElement('figcaption');
-    if (a.actividad) {
-      var h = document.createElement('h4'); h.textContent = a.actividad; cap.appendChild(h);
-    }
-    var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
-    if (meta) {
-      var m = document.createElement('p'); m.className = 'meta'; m.textContent = meta; cap.appendChild(m);
-    }
-    if (a.descripcion) {
-      var p = document.createElement('p'); p.className = 'desc'; enriquecido(p, a.descripcion); cap.appendChild(p);
-    }
-    fig.appendChild(cap);
-    return fig;
+  var fig = document.createElement('figure');
+  fig.className = 'tarjeta-actividad';
+
+  if (a.imagen) {
+    var img = document.createElement('img');
+    img.src = urlImagen(a.imagen);
+    img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
+    img.loading = 'lazy';
+    img.onerror = function () {
+      img.remove();
+    };
+    fig.appendChild(img);
   }
+
+  var cap = document.createElement('figcaption');
+
+  if (a.actividad) {
+    var h = document.createElement('h4');
+    h.textContent = a.actividad;
+    cap.appendChild(h);
+  }
+
+  var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
+
+  if (meta) {
+    var m = document.createElement('p');
+    m.className = 'meta';
+    m.textContent = meta;
+    cap.appendChild(m);
+  }
+
+  fig.appendChild(cap);
+  return fig;
+}
 
   // Acepta los nombres de los datos con o sin tilde y con mayúsculas ("descripción", "Imagen", "foto"...)
   function limpiar(a) {
