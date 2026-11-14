@@ -4,9 +4,11 @@
   "ubicacion": "Facultad de Ciencias para la Salud, Universidad de Caldas, segundo piso.",
   "direccion": "Carrera 25 # 48-57, Manizales, Caldas, Colombia.",
   "hojaActividades": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=0&single=true&output=csv",
-  "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?output=csv",
-  "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?output=csv",
   "actividades": [],
+  "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=PEGA_AQUI_GID_EQUIPO&single=true&output=csv",
+  "equipo": [],
+  "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=PEGA_AQUI_GID_COMITES&single=true&output=csv",
+  "comites": [],
   "hojaSiglas": "",
   "siglas": [
     {
@@ -51,9 +53,5 @@
       "descripcion": "Evento de ASCEMCOL en el que ACEMCAL participa y representa a los estudiantes de Caldas.",
       "categoria": "Eventos"
     }
-  ],
-  "hojaEquipo": "",
-  "equipo": [],
-  "hojaComites": "",
-  "comites": []
+  ]
 }
