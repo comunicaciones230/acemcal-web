@@ -1,6 +1,7 @@
 /* ACEMCAL | Tarjetas administrables desde Google Sheets
    Requiere: config.js cargado ANTES (define window.ACEMCAL_API).
-   Uso en cada página: <body data-tarjetas="inicio"> y un <div data-tarjetas="inicio"></div> */
+   Uso: un <div data-tarjetas="clave"></div> por cada grupo de tarjetas (clave = columna Pagina del Sheets).
+   El atributo en <body> ya no es necesario. */
 (function () {
   'use strict';
 
@@ -75,38 +76,46 @@
     });
   }
 
+  /* Cada contenedor [data-tarjetas] (menos el <body>) se llena con SU propia clave.
+     Así quienes-somos.html puede tener "institucional" e "historia" a la vez. */
   async function init() {
-    const page = document.body.dataset.tarjetas;
-    if (!page) return;
-
-    /* CORRECCIÓN: excluir el <body>, que también tiene data-tarjetas.
-       Antes se tomaba el body y replaceChildren() borraba toda la página. */
-    const target = document.querySelector('[data-tarjetas]:not(body)');
-    if (!target || target === document.body) return;
+    const targets = Array.from(document.querySelectorAll('[data-tarjetas]'))
+      .filter(el => el !== document.body);
+    if (!targets.length) return;
 
     const data = await fetch('/datos.json', { cache: 'no-store' })
       .then(r => (r.ok ? r.json() : {}))
       .catch(() => ({}));
 
-    let rows = (data.tarjetasRespaldo && data.tarjetasRespaldo[page]) || [];
-
+    /* Una sola consulta a la API para todos los contenedores de la página */
+    let todas = null;
     const api = window.ACEMCAL_API || '';
     if (api && !api.includes('PEGA_AQUI')) {
       try {
         const r = await fetch(api + '?hoja=Tarjetas&v=' + Date.now());
         if (!r.ok) throw Error('API');
         const j = await r.json();
-        if (j.ok && Array.isArray(j.filas)) {
-          const live = j.filas.filter(x =>
-            norm(x.pagina) === norm(page) && norm(x.visible) !== 'no');
-          if (live.length) rows = live;
-        }
+        if (j.ok && Array.isArray(j.filas)) todas = j.filas;
       } catch (e) {
         console.warn('Se muestran los contenidos de respaldo de ACEMCAL.', e);
       }
     }
 
-    renderCards(target, rows, page);
+    targets.forEach(target => {
+      const page = clean(target.dataset.tarjetas);
+      let rows = (data.tarjetasRespaldo && data.tarjetasRespaldo[page]) || [];
+      if (todas) {
+        const live = todas.filter(x =>
+          norm(x.pagina) === norm(page) && norm(x.visible) !== 'no');
+        if (live.length) rows = live;
+      }
+      if (rows.length) {
+        renderCards(target, rows, page);
+      } else {
+        /* Si no hay nada que mostrar, no dejar "Cargando…" para siempre */
+        target.replaceChildren(make('p', 'texto', 'Pronto compartiremos más contenido aquí.'));
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
