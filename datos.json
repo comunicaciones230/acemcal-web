@@ -9,7 +9,7 @@
   "equipo": [],
   "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
   "comites": [],
-  "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
+  "hojaSiglas": "",
   "siglas": [
     {
       "sigla": "ACEMCAL",
@@ -174,7 +174,7 @@
         "titulo": "Biblioteca académica",
         "descripcion": "Libros, apuntes, guías, artículos científicos y materiales de apoyo.",
         "icono": "📚",
-        "enlace": "/biblioteca/",
+        "enlace": "/biblioteca.html",
         "visible": "SI"
       },
       {
@@ -184,7 +184,7 @@
         "titulo": "Diccionario médico",
         "descripcion": "Siglas, abreviaturas, conceptos y términos de la formación médica.",
         "icono": "🔎",
-        "enlace": "/diccionario/",
+        "enlace": "/diccionario.html",
         "visible": "SI"
       },
       {
@@ -194,7 +194,7 @@
         "titulo": "Conoce ACEMCAL y ASCEMCOL",
         "descripcion": "Recursos para comprender nuestra asociación y el movimiento científico estudiantil.",
         "icono": "🧭",
-        "enlace": "/conoce/",
+        "enlace": "/conoce.html",
         "visible": "SI"
       },
       {
@@ -204,7 +204,7 @@
         "titulo": "Pon a prueba tus conocimientos",
         "descripcion": "Bancos de preguntas, cuestionarios y casos para fortalecer el razonamiento.",
         "icono": "🧠",
-        "enlace": "/preguntas/",
+        "enlace": "/preguntas.html",
         "visible": "SI"
       },
       {
@@ -214,7 +214,7 @@
         "titulo": "Investiga con ACEMCAL",
         "descripcion": "Proyectos, semilleros, convocatorias y oportunidades de investigación.",
         "icono": "🔬",
-        "enlace": "/investiga/",
+        "enlace": "/investiga.html",
         "visible": "SI"
       },
       {
@@ -224,7 +224,7 @@
         "titulo": "Aprende en la práctica",
         "descripcion": "Materiales para conectar las ciencias básicas con la clínica.",
         "icono": "🩺",
-        "enlace": "/practica/",
+        "enlace": "/practica.html",
         "visible": "SI"
       },
       {
@@ -234,7 +234,7 @@
         "titulo": "Oportunidades académicas",
         "descripcion": "Cursos, congresos, becas y convocatorias de interés.",
         "icono": "🌱",
-        "enlace": "/oportunidades/",
+        "enlace": "/oportunidades.html",
         "visible": "SI"
       }
     ],
