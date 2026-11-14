@@ -47,6 +47,7 @@
     if (n === 'fondo') return 'fondo';
     if (n.startsWith('banner') || n.startsWith('portada')) return 'banner';
     if (n.startsWith('galeria') || n.startsWith('fotos')) return 'galeria';
+    if (n.startsWith('bloque') || n.startsWith('texto')) return 'bloque';
     return 'tarjetas';
   }
 
@@ -77,6 +78,46 @@
       grid.appendChild(card);
     });
     return grid;
+  }
+
+  /* Texto con **negrita** y [texto](enlace) dentro de una celda del Sheets */
+  function textoEnriquecido(padre, texto) {
+    texto.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).forEach(parte => {
+      let m;
+      if ((m = parte.match(/^\*\*([^*]+)\*\*$/))) {
+        padre.appendChild(make('strong', '', m[1]));
+      } else if ((m = parte.match(/^\[([^\]]+)\]\(([^)]+)\)$/))) {
+        const a = make('a', '', m[1]);
+        a.href = enlace(m[2]);
+        if (/^https?:/i.test(m[2])) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        padre.appendChild(a);
+      } else if (parte) {
+        padre.appendChild(document.createTextNode(parte));
+      }
+    });
+  }
+
+  /* Bloque de texto (como "Qué hacemos"): título + párrafos y listas con "- " */
+  function bloqueTexto(r, i) {
+    const colores = ['cielo', 'lima', 'sol'];
+    const el = make('div', 'bloque ' + colores[i % 3]);
+    const titulo = clean(r.titulo);
+    if (titulo) {
+      el.id = norm(titulo.split(/\s+/)[0]).replace(/[^a-z0-9]/g, '');   /* "Proyección social" -> #proyeccion */
+      el.appendChild(make('h2', '', titulo));
+    }
+    let lista = null;
+    String(r.descripcion || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(linea => {
+      const item = linea.match(/^[-•]\s+(.*)$/);
+      if (item) {
+        if (!lista) { lista = make('ul'); el.appendChild(lista); }
+        const li = make('li'); textoEnriquecido(li, item[1]); lista.appendChild(li);
+      } else {
+        lista = null;
+        const p = make('p'); textoEnriquecido(p, linea); el.appendChild(p);
+      }
+    });
+    return el;
   }
 
   function bloqueBanner(r) {
@@ -134,7 +175,9 @@
 
     groups.forEach((items, nombre) => {
       const tipo = tipoSeccion(nombre);
-      if (tipo === 'banner') {
+      if (tipo === 'bloque') {
+        items.forEach((r, i) => target.appendChild(bloqueTexto(r, i)));
+      } else if (tipo === 'banner') {
         items.forEach(r => target.appendChild(bloqueBanner(r)));
       } else if (tipo === 'galeria') {
         target.appendChild(make('h2', 'tarjetas-subtitulo', nombre));
@@ -154,52 +197,15 @@
     return true;
   }
 
-  /* ---------- Cabeceras administrables (texto + fondo) ----------
-     Fila de la hoja Tarjetas con Seccion = Fondo y Pagina = nombre de la página:
-       Etiqueta    -> línea pequeña superior
-       Titulo      -> título grande (h1)
-       Descripcion -> párrafo
-       Imagen      -> imagen de fondo
-       Posicion    -> dónde se ancla la imagen: arriba, abajo, centro, izquierda, derecha
-                      (combinables: "arriba derecha") o porcentajes "50% 20%"
-       Oscuridad   -> 0 a 100: intensidad del velo oscuro sobre la imagen (por defecto 88) */
-  const POS = { arriba: 'top', abajo: 'bottom', centro: 'center', izquierda: 'left', derecha: 'right' };
-
-  function posicionCss(v) {
-    const partes = norm(v).split(/[\s,]+/).filter(Boolean)
-      .map(p => POS[p] || (/^-?\d+(\.\d+)?%?$/.test(p) ? (p.endsWith('%') ? p : p + '%') : ''))
-      .filter(Boolean);
-    return partes.length ? partes.slice(0, 2).join(' ') : '';
-  }
-
+  /* ---------- Fondos de cabecera ---------- */
   function aplicarFondos(fondos, filas) {
     fondos.forEach(el => {
       const clave = norm(el.dataset.fondo);
       const fila = filas
-        .filter(r => norm(r.pagina) === clave && tipoSeccion(r.seccion) === 'fondo' && esVisible(r))
+        .filter(r => norm(r.pagina) === clave && tipoSeccion(r.seccion) === 'fondo' && r.imagen && esVisible(r))
         .sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0))[0];
       if (!fila) return;
-
-      /* Textos */
-      const poner = (selector, valor) => {
-        const nodo = el.querySelector(selector);
-        if (nodo && clean(valor)) nodo.textContent = clean(valor);
-      };
-      poner('.sobrelinea', fila.etiqueta);
-      poner('h1', fila.titulo);
-      poner('p', fila.descripcion);
-
-      /* Imagen de fondo */
-      if (!clean(fila.imagen)) return;
       el.style.setProperty('--fondo', cssUrl(urlImagen(fila.imagen, 1800)));
-      const pos = posicionCss(fila.posicion);
-      if (pos) el.style.setProperty('--fondo-pos', pos);
-      const osc = parseFloat(String(fila.oscuridad || '').replace(',', '.'));
-      if (!isNaN(osc)) {
-        const a = Math.min(Math.max(osc, 0), 100) / 100;
-        el.style.setProperty('--velo-a', a.toFixed(2));
-        el.style.setProperty('--velo-b', Math.max(a - 0.33, 0).toFixed(2));
-      }
       el.classList.add('con-fondo');
     });
   }
@@ -242,19 +248,25 @@
 
     if (todas) aplicarFondos(fondos, todas);
 
+    let dibujado = false;
     zonas.forEach(target => {
       const s = info.get(target);
       const live = todas ? todas.filter(x => norm(x.pagina) === norm(s.page) && esVisible(x)) : [];
       /* Fotos (Banner/Galería) del Sheets SIEMPRE se suman.
          Tarjetas de texto: si el Sheets trae, reemplazan a las del respaldo; si no, se conservan. */
-      const tarjetasSheets = live.filter(r => tipoSeccion(r.seccion) === 'tarjetas');
+      const tarjetasSheets = live.filter(r => ['tarjetas', 'bloque'].includes(tipoSeccion(r.seccion)));
       const fotosSheets = live.filter(r => ['banner', 'galeria'].includes(tipoSeccion(r.seccion)));
       const filas = (tarjetasSheets.length ? tarjetasSheets : s.rows).concat(fotosSheets);
-      if (renderZona(target, filas, s.page)) return;
-      if (!s.pintado && s.teniaTexto) {
+      if (renderZona(target, filas, s.page)) { dibujado = true; return; }
+      if (!s.pintado && s.teniaTexto && !target.hasAttribute('data-contenido-fijo')) {
         target.replaceChildren(make('p', 'texto', 'Pronto compartiremos más contenido aquí.'));
       }
     });
+
+    if (dibujado && location.hash.length > 1) {
+      const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (destino) destino.scrollIntoView();
+    }
   }
 
   if (document.readyState === 'loading') {
