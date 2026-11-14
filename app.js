@@ -6,7 +6,6 @@
     return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
-  // Convierte una fecha escrita a mano en un número comparable.
   var MESES = { enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3, abril: 4, abr: 4, mayo: 5, may: 5,
     junio: 6, jun: 6, julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9, setiembre: 9, sept: 9, sep: 9, set: 9,
     octubre: 10, oct: 10, noviembre: 11, nov: 11, diciembre: 12, dic: 12 };
@@ -29,7 +28,6 @@
     return y * 10000 + (mes >= 1 && mes <= 12 ? mes : 0) * 100 + (dia >= 1 && dia <= 31 ? dia : 0);
   }
 
-  // Una actividad es "próxima" si su Tipo está vacío o empieza por "próxima".
   function esProxima(a) {
     var t = norm(a.tipo);
     return t === '' || t.indexOf('proxim') === 0;
@@ -58,7 +56,6 @@
     return filas;
   }
 
-  // Lista desde una hoja de Google; si falla o está vacía, usa el respaldo de datos.json.
   function obtenerLista(hoja, respaldo, columnas) {
     respaldo = respaldo || [];
     if (!hoja) return Promise.resolve(respaldo);
@@ -77,7 +74,6 @@
       .catch(function () { return respaldo; });
   }
 
-  // Nombre de archivo (carpeta imagenes/), enlace completo o enlace de Google Drive.
   function urlImagen(v) {
     v = (v || '').trim();
     if (!v) return '';
@@ -88,7 +84,6 @@
     return 'imagenes/' + v;
   }
 
-  // Convierte **negrita** y *cursiva* en formato real, de forma segura.
   function enriquecido(contenedor, t) {
     String(t || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
       if (!p) return;
@@ -113,9 +108,12 @@
     tr.appendChild(td);
   }
 
+  // Tarjeta: al pulsar la imagen se despliega u oculta la descripción.
   function tarjeta(a) {
     var fig = document.createElement('figure');
     fig.className = 'tarjeta-actividad';
+
+    var descripcion = null;
 
     if (a.imagen) {
       var img = document.createElement('img');
@@ -125,6 +123,30 @@
       img.onerror = function () {
         img.remove();
       };
+
+      if (a.descripcion) {
+        img.setAttribute('role', 'button');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('aria-expanded', 'false');
+        img.setAttribute('aria-label', 'Mostrar descripción de ' + (a.actividad || 'la actividad'));
+        img.style.cursor = 'pointer';
+
+        function alternarDescripcion() {
+          var abierta = descripcion.style.display !== 'none';
+          descripcion.style.display = abierta ? 'none' : 'block';
+          img.setAttribute('aria-expanded', abierta ? 'false' : 'true');
+          img.setAttribute('aria-label', (abierta ? 'Mostrar' : 'Ocultar') + ' descripción de ' + (a.actividad || 'la actividad'));
+        }
+
+        img.addEventListener('click', alternarDescripcion);
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            alternarDescripcion();
+          }
+        });
+      }
+
       fig.appendChild(img);
     }
 
@@ -146,10 +168,19 @@
     }
 
     fig.appendChild(cap);
+
+    if (a.descripcion) {
+      descripcion = document.createElement('div');
+      descripcion.className = 'desc';
+      descripcion.style.display = 'none';
+      descripcion.style.whiteSpace = 'pre-line';
+      enriquecido(descripcion, a.descripcion);
+      fig.appendChild(descripcion);
+    }
+
     return fig;
   }
 
-  // Acepta nombres de datos con o sin tilde y con mayúsculas.
   function limpiar(a) {
     var o = { fecha: '', actividad: '', lugar: '', descripcion: '', imagen: '', tipo: '' };
     Object.keys(a || {}).forEach(function (k) {
@@ -175,7 +206,6 @@
       return b.clave === a.clave ? b.orden - a.orden : b.clave - a.clave;
     });
 
-    // Cronograma: solo lo que viene.
     var cuerpo = document.getElementById('cronograma');
     if (cuerpo && proximas.length) {
       cuerpo.textContent = '';
@@ -188,7 +218,6 @@
       });
     }
 
-    // Eventos, participación y proyección: lo ya realizado, agrupado por su Tipo.
     var galeria = document.getElementById('galeria');
     if (galeria && realizadas.length) {
       galeria.textContent = '';
@@ -256,7 +285,6 @@
     });
   }
 
-  // Buscador de siglas (ignora mayúsculas y tildes).
   function activarFiltro() {
     var filtro = document.getElementById('filtro-siglas');
     if (!filtro) return;
