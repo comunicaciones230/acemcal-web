@@ -440,6 +440,11 @@
         var cap = document.createElement('figcaption');
         var n = document.createElement('h4'); enriquecido(n, p.nombre); cap.appendChild(n);
         if (p.cargo) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, p.cargo); cap.appendChild(r); }
+        if (p.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.correo)) {
+          var m = document.createElement('p'); m.className = 'correo';
+          var al = document.createElement('a'); al.href = 'mailto:' + p.correo; al.textContent = p.correo;
+          m.appendChild(al); cap.appendChild(m);
+        }
         c.appendChild(cap); fila.appendChild(c);
       });
       cont.appendChild(fila);
@@ -565,7 +570,7 @@
       }
 
       if (document.getElementById('equipo')) {
-        obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto']).then(pintarEquipo);
+        obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo']).then(pintarEquipo);
       }
 
       if (document.getElementById('comites')) {
