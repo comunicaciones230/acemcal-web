@@ -9,7 +9,7 @@
   "equipo": [],
   "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
   "comites": [],
-  "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?output=csv",
+  "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1022602125&single=true&output=csv",
   "siglas": [
     {
       "sigla": "ACEMCAL",
@@ -26,7 +26,7 @@
     {
       "sigla": "IFMSA",
       "nombre": "International Federation of Medical Students' Associations",
-      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. La relación institucional vigente de ACEMCAL debe describirse según los canales de afiliación oficialmente reconocidos.",
+      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. ACEMCAL mantiene su afiliación a la IFMSA.",
       "categoria": "Organizaciones"
     },
     {
@@ -62,9 +62,9 @@
       "categoria": "Nacional"
     },
     {
-      "sigla": "FMCI",
-      "nombre": "FMCI",
-      "descripcion": "ACEMCAL mantiene su afiliación a la FMCI.",
+      "sigla": "IFMSA",
+      "nombre": "IFMSA",
+      "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA.",
       "categoria": "Internacional"
     }
   ],
@@ -252,8 +252,8 @@
         "pagina": "afiliaciones",
         "seccion": "Vínculos institucionales",
         "orden": "2",
-        "titulo": "FMCI",
-        "descripcion": "ACEMCAL mantiene su afiliación a la FMCI.",
+        "titulo": "IFMSA",
+        "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA.",
         "icono": "🌎",
         "visible": "SI"
       }
