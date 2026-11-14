@@ -104,7 +104,7 @@
     respaldo = respaldo || [];
     if (!hoja) return Promise.resolve(respaldo);
 
-    return fetch(hoja)
+    return fetch(hoja + (hoja.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('No se pudo leer la hoja de cálculo');
         return r.text();
