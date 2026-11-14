@@ -6,6 +6,30 @@
     return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
+  // Convierte una fecha escrita a mano ("15 de febrero de 2027", "Octubre 2026", "2025",
+  // "15/02/2027") en un número comparable. Devuelve 0 si no logra leerla.
+  var MESES = { enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3, abril: 4, abr: 4, mayo: 5, may: 5,
+    junio: 6, jun: 6, julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9, setiembre: 9, sept: 9, sep: 9, set: 9,
+    octubre: 10, oct: 10, noviembre: 11, nov: 11, diciembre: 12, dic: 12 };
+
+  function claveFecha(texto) {
+    var t = norm(texto), m, y = 0, mes = 0, dia = 0;
+    if ((m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +m[1]; mes = +m[2]; dia = +m[3]; }
+    else if ((m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) { dia = +m[1]; mes = +m[2]; y = +m[3]; }
+    else {
+      m = t.match(/\b(19|20)\d{2}\b/);
+      if (m) { y = +m[0]; t = t.replace(m[0], ' '); }
+      var palabras = t.split(/[^a-z0-9]+/);
+      for (var i = 0; i < palabras.length; i++) {
+        if (MESES[palabras[i]]) { mes = MESES[palabras[i]]; break; }
+      }
+      m = t.match(/\b([0-3]?\d)\b/);
+      if (m && +m[1] >= 1 && +m[1] <= 31) dia = +m[1];
+    }
+    if (!y) return 0;
+    return y * 10000 + (mes >= 1 && mes <= 12 ? mes : 0) * 100 + (dia >= 1 && dia <= 31 ? dia : 0);
+  }
+
   // Una actividad es "próxima" si su Tipo está vacío o empieza por "próxima"
   function esProxima(a) {
     var t = norm(a.tipo);
@@ -65,6 +89,21 @@
     return 'imagenes/' + v;
   }
 
+  // Convierte **negrita** y *cursiva* en formato real, de forma segura (sin HTML)
+  function enriquecido(contenedor, t) {
+    String(t || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
+      if (!p) return;
+      var el;
+      if (p.length > 4 && p.slice(0, 2) === '**' && p.slice(-2) === '**') {
+        el = document.createElement('strong'); el.textContent = p.slice(2, -2); contenedor.appendChild(el);
+      } else if (p.length > 2 && p.charAt(0) === '*' && p.charAt(p.length - 1) === '*') {
+        el = document.createElement('em'); el.textContent = p.slice(1, -1); contenedor.appendChild(el);
+      } else {
+        contenedor.appendChild(document.createTextNode(p));
+      }
+    });
+  }
+
   function celda(tr, valor) {
     var td = document.createElement('td');
     td.textContent = valor || '';
@@ -91,16 +130,35 @@
       var m = document.createElement('p'); m.className = 'meta'; m.textContent = meta; cap.appendChild(m);
     }
     if (a.descripcion) {
-      var p = document.createElement('p'); p.className = 'desc'; p.textContent = a.descripcion; cap.appendChild(p);
+      var p = document.createElement('p'); p.className = 'desc'; enriquecido(p, a.descripcion); cap.appendChild(p);
     }
     fig.appendChild(cap);
     return fig;
   }
 
+  // Acepta los nombres de los datos con o sin tilde y con mayúsculas ("descripción", "Imagen", "foto"...)
+  function limpiar(a) {
+    var o = { fecha: '', actividad: '', lugar: '', descripcion: '', imagen: '', tipo: '' };
+    Object.keys(a || {}).forEach(function (k) {
+      var c = norm(k);
+      if (c === 'foto') c = 'imagen';
+      if (c in o) o[c] = String(a[k] == null ? '' : a[k]).trim();
+    });
+    o.descripcion = o.descripcion.replace(/\r\n?/g, '\n').replace(/\|\|/g, '\n');
+    return o;
+  }
+
   function pintarActividades(lista) {
     if (!lista || !lista.length) return;
-    var proximas = lista.filter(esProxima);
-    var realizadas = lista.filter(function (a) { return !esProxima(a); });
+    lista = lista.map(limpiar);
+    lista.forEach(function (a, i) { a.orden = i; a.clave = claveFecha(a.fecha); });
+    var proximas = lista.filter(esProxima).sort(function (a, b) {
+      var ka = a.clave || Infinity, kb = b.clave || Infinity;   // sin fecha legible: al final
+      return ka === kb ? a.orden - b.orden : ka - kb;
+    });
+    var realizadas = lista.filter(function (a) { return !esProxima(a); }).sort(function (a, b) {
+      return b.clave === a.clave ? b.orden - a.orden : b.clave - a.clave;   // la más reciente primero
+    });
 
     // Cronograma: solo lo que viene
     var cuerpo = document.getElementById('cronograma');
@@ -123,6 +181,11 @@
         if (!grupos[clave]) { grupos[clave] = []; orden.push(clave); }
         grupos[clave].push(a);
       });
+      var recientes = {};
+      orden.forEach(function (clave) {
+        recientes[clave] = Math.max.apply(null, grupos[clave].map(function (a) { return a.clave; }));
+      });
+      orden = orden.slice().sort(function (x, y) { return recientes[y] - recientes[x]; });
       orden.forEach(function (clave) {
         var titulo = document.createElement('h3');
         titulo.className = 'grupo-titulo';
@@ -149,7 +212,7 @@
         h.appendChild(document.createTextNode(' ')); h.appendChild(tag);
       }
       div.appendChild(h);
-      if (s.descripcion) { var p = document.createElement('p'); p.textContent = s.descripcion; div.appendChild(p); }
+      if (s.descripcion) { var p = document.createElement('p'); enriquecido(p, s.descripcion); div.appendChild(p); }
       cont.appendChild(div);
     });
   }
