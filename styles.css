@@ -792,8 +792,8 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 .foto-item figcaption strong{color:#06064f}
 
 /* Fondo de cabecera: la foto se pone con la fila "Fondo" del Sheets */
-.con-fondo{position:relative;background:#06064f var(--fondo, none) center/cover no-repeat !important;color:#fff}
-.con-fondo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,6,79,.88) 0%,rgba(6,6,79,.55) 100%)}
+.con-fondo{position:relative;background:#06064f var(--fondo, none) var(--fondo-pos, center) / cover no-repeat !important;color:#fff}
+.con-fondo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,6,79,var(--velo-a,.88)) 0%,rgba(6,6,79,var(--velo-b,.55)) 100%)}
 .con-fondo > *{position:relative;z-index:1}
 .con-fondo h1,.con-fondo h2,.con-fondo p,.con-fondo .sobrelinea{color:#fff}
 .con-fondo .etiqueta{background:rgba(255,255,255,.16);color:#fff}
