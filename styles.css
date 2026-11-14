@@ -27,7 +27,7 @@ body {
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--texto);
-  background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22 viewBox=%220 0 480 480%22%3E%3Cg fill=%22none%22 stroke=%22%234BB9E8%22 stroke-opacity=%220.28%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cg transform=%22translate(4 6) rotate(-12 29 29) scale(.95)%22%3E%3Cpath d=%22M14 8v16a14 14 0 0 0 28 0V8%22/%3E%3Ccircle cx=%2214%22 cy=%226%22 r=%222%22/%3E%3Ccircle cx=%2242%22 cy=%226%22 r=%222%22/%3E%3Cpath d=%22M28 38v10a10 10 0 0 0 20 0v-7%22/%3E%3Ccircle cx=%2248%22 cy=%2236%22 r=%225%22/%3E%3C/g%3E%3Cg transform=%22translate(124 6) rotate(8 29 29) scale(.95)%22%3E%3Cpath d=%22M32 6a16 16 0 0 0-9 29v7h18v-7A16 16 0 0 0 32 6z%22/%3E%3Cpath d=%22M25 48h14M28 54h8%22/%3E%3C/g%3E%3Cg transform=%22translate(244 6) rotate(-6 29 29) scale(.95)%22%3E%3Cg transform=%22rotate(-40 32 32)%22%3E%3Crect x=%2214%22 y=%2225%22 width=%2230%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22M44 32h14M14 32H4M4 25v14M38 21v22M24 25v14M30 25v14%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(364 6) rotate(14 29 29) scale(.95)%22%3E%3Cpath d=%22M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z%22/%3E%3C/g%3E%3Cg transform=%22translate(54 126) rotate(-16 29 29) scale(.95)%22%3E%3Cpath d=%22M24 8l10-3 8 20-10 3z%22/%3E%3Cpath d=%22M26 34l4 10%22/%3E%3Cpath d=%22M16 46h24%22/%3E%3Cpath d=%22M40 28c10 6 8 20-4 24H20%22/%3E%3Cpath d=%22M10 56h40%22/%3E%3C/g%3E%3Cg transform=%22translate(174 126) rotate(4 29 29) scale(.95)%22%3E%3Cg transform=%22rotate(-35 32 32)%22%3E%3Crect x=%226%22 y=%2221%22 width=%2252%22 height=%2222%22 rx=%2211%22/%3E%3Cpath d=%22M32 21v22%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(294 126) rotate(10 29 29) scale(.95)%22%3E%3Ccircle cx=%2226%22 cy=%2224%22 r=%2216%22/%3E%3Cpath d=%22M26 24l8-8M14 24h3M26 12v3M38 24h-3%22/%3E%3Cpath d=%22M26 40c0 12 16 6 16 16%22/%3E%3Cellipse cx=%2244%22 cy=%2258%22 rx=%226%22 ry=%224%22/%3E%3C/g%3E%3Cg transform=%22translate(414 126) rotate(-8 29 29) scale(.95)%22%3E%3Cpath d=%22M4 34h14l6-16 10 30 8-22 4 8h14%22/%3E%3C/g%3E%3Cg transform=%22translate(4 246) rotate(-12 29 29) scale(.95)%22%3E%3Cpath d=%22M24 8h16M26 8v10l-6 8v26a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V26l-6-8V8%22/%3E%3Cpath d=%22M20 38h24M20 46h24%22/%3E%3C/g%3E%3Cg transform=%22translate(124 246) rotate(8 29 29) scale(.95)%22%3E%3Cpath d=%22M26 12h12v14h14v12H38v14H26V38H12V26h14z%22/%3E%3C/g%3E%3Cg transform=%22translate(244 246) rotate(-6 29 29) scale(.95)%22%3E%3Cpath d=%22M14 8v16a14 14 0 0 0 28 0V8%22/%3E%3Ccircle cx=%2214%22 cy=%226%22 r=%222%22/%3E%3Ccircle cx=%2242%22 cy=%226%22 r=%222%22/%3E%3Cpath d=%22M28 38v10a10 10 0 0 0 20 0v-7%22/%3E%3Ccircle cx=%2248%22 cy=%2236%22 r=%225%22/%3E%3C/g%3E%3Cg transform=%22translate(364 246) rotate(14 29 29) scale(.95)%22%3E%3Cpath d=%22M32 6a16 16 0 0 0-9 29v7h18v-7A16 16 0 0 0 32 6z%22/%3E%3Cpath d=%22M25 48h14M28 54h8%22/%3E%3C/g%3E%3Cg transform=%22translate(54 366) rotate(-16 29 29) scale(.95)%22%3E%3Cg transform=%22rotate(-40 32 32)%22%3E%3Crect x=%2214%22 y=%2225%22 width=%2230%22 height=%2214%22 rx=%222%22/%3E%3Cpath d=%22M44 32h14M14 32H4M4 25v14M38 21v22M24 25v14M30 25v14%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate(174 366) rotate(4 29 29) scale(.95)%22%3E%3Cpath d=%22M32 54S8 40 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 16-24 30-24 30z%22/%3E%3C/g%3E%3Cg transform=%22translate(294 366) rotate(10 29 29) scale(.95)%22%3E%3Cpath d=%22M24 8l10-3 8 20-10 3z%22/%3E%3Cpath d=%22M26 34l4 10%22/%3E%3Cpath d=%22M16 46h24%22/%3E%3Cpath d=%22M40 28c10 6 8 20-4 24H20%22/%3E%3Cpath d=%22M10 56h40%22/%3E%3C/g%3E%3Cg transform=%22translate(414 366) rotate(-8 29 29) scale(.95)%22%3E%3Cg transform=%22rotate(-35 32 32)%22%3E%3Crect x=%226%22 y=%2221%22 width=%2252%22 height=%2222%22 rx=%2211%22/%3E%3Cpath d=%22M32 21v22%22/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top left / 480px 480px repeat;
+  background: var(--blanco);
   overflow-wrap: break-word;
 }
 
@@ -792,8 +792,8 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 .foto-item figcaption strong{color:#06064f}
 
 /* Fondo de cabecera: la foto se pone con la fila "Fondo" del Sheets */
-.con-fondo{position:relative;background:#06064f var(--fondo, none) var(--fondo-pos, center) / cover no-repeat !important;color:#fff}
-.con-fondo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,6,79,var(--velo-a,.88)) 0%,rgba(6,6,79,var(--velo-b,.55)) 100%)}
+.con-fondo{position:relative;background:#06064f var(--fondo, none) center/cover no-repeat !important;color:#fff}
+.con-fondo::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,6,79,.88) 0%,rgba(6,6,79,.55) 100%)}
 .con-fondo > *{position:relative;z-index:1}
 .con-fondo h1,.con-fondo h2,.con-fondo p,.con-fondo .sobrelinea{color:#fff}
 .con-fondo .etiqueta{background:rgba(255,255,255,.16);color:#fff}
@@ -823,8 +823,4 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
 @media(max-width:560px){
   .tarjetas-bloque .tarjetas-grid{grid-template-columns:1fr}
 }
-
-/* Imagen de la actividad: cuadro después del lugar, clic para abrir completa */
-.celda-imagen{width:190px;vertical-align:middle}
-.celda-imagen a{display:block}
-.celda-imagen .imagen-actividad{display:block;width:100%;max-width:190px;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #D5DCEA;border-radius:8px;cursor:zoom-in}
+.tarjetas-zona > .bloque{grid-column:1/-1}
