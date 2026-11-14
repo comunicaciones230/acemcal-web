@@ -1,491 +1,718 @@
-/* Lee datos.json y actualiza: correo, teléfono, ubicación, año del pie,
-   cronograma y galería de actividades, y la lista de siglas.
-   Si algo falla, cada página sigue mostrando los textos que ya trae. */
-(function () {
-  function norm(t) {
-    return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+:root {
+  --marino: #06064F;
+  --cielo: #4BB9E8;
+  --lima: #99CC0B;
+  --sol: #F4D03A;
+  --blanco: #FFFFFF;
+  --bruma: #EEF7FC;
+  --texto: #1B1B3A;
+  --suave: #545578;
+  --borde: #E3EAF2;
+  --sombra: 0 5px 18px rgba(6, 6, 79, 0.07);
+  --sombra-hover: 0 10px 25px rgba(6, 6, 79, 0.12);
+  --radio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--texto);
+  background: var(--blanco);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-family: "Poppins", system-ui, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--marino);
+}
+
+h4 {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--marino);
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+.boton:focus-visible {
+  outline: 3px solid var(--cielo);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+.envoltura {
+  width: min(1040px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* ========================================
+   ENCABEZADO Y NAVEGACIÓN
+======================================== */
+
+header.barra {
+  padding: 1rem 0;
+  border-bottom: 1px solid #E3E6F0;
+  background: var(--blanco);
+}
+
+.barra .envoltura {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--marino);
+  flex-shrink: 0;
+}
+
+.marca img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem 1.2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--suave);
+  font-weight: 500;
+  font-size: .98rem;
+  transition: color .2s ease;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--marino);
+  text-decoration: underline;
+  text-decoration-color: var(--cielo);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* ========================================
+   PORTADA PRINCIPAL
+======================================== */
+
+.portada {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 0;
+}
+
+.portada .envoltura {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.portada h1 {
+  font-size: clamp(2.2rem, 5.6vw, 3.8rem);
+  font-weight: 700;
+  max-width: 14ch;
+}
+
+.portada p {
+  max-width: 46ch;
+  margin: 1.3rem 0 0;
+  color: var(--suave);
+  font-size: 1.15rem;
+}
+
+.portada img {
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+
+.boton {
+  display: inline-block;
+  margin: 1.8rem 1rem 0 0;
+  padding: .85rem 1.6rem;
+  background: var(--marino);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.boton:hover {
+  background: #12127A;
+  transform: translateY(-2px);
+}
+
+.boton.claro {
+  background: transparent;
+  color: var(--marino);
+  box-shadow: inset 0 0 0 2px var(--marino);
+}
+
+.boton.claro:hover {
+  background: var(--bruma);
+}
+
+/* ========================================
+   LÍNEA ELECTROCARDIOGRÁFICA
+======================================== */
+
+.pulso {
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin-top: 2.5rem;
+}
+
+.pulso path {
+  fill: none;
+  stroke: url(#colores);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: trazo 3.2s ease-out .3s forwards;
+}
+
+@keyframes trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ========================================
+   TÍTULOS Y SECCIONES
+======================================== */
+
+.titulo-pagina {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem;
+  border-bottom: 6px solid var(--cielo);
+}
+
+.titulo-pagina h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.titulo-pagina p {
+  margin: .8rem 0 0;
+  color: var(--suave);
+  max-width: 56ch;
+}
+
+section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+section.fondo {
+  background: var(--bruma);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  margin-bottom: 1.2rem;
+}
+
+.texto {
+  max-width: 62ch;
+}
+
+.texto p {
+  margin: 0 0 1rem;
+}
+
+.lema {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  color: var(--marino);
+  border-left: 8px solid var(--lima);
+  padding: .4rem 0 .4rem 1.1rem;
+  margin: 2rem 0 0;
+}
+
+/* ========================================
+   TARJETAS: LO QUE HACEMOS
+======================================== */
+
+dl.acciones {
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+dl.acciones > div {
+  min-width: 0;
+  min-height: 190px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--cielo);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+dl.acciones > div:nth-child(2) {
+  border-top-color: var(--lima);
+}
+
+dl.acciones > div:nth-child(3) {
+  border-top-color: var(--sol);
+}
+
+dl.acciones > div:nth-child(4) {
+  border-top-color: var(--cielo);
+}
+
+dl.acciones > div:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-hover);
+}
+
+dl.acciones dt {
+  width: 100%;
+  margin: 0 0 .8rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--marino);
+  text-align: left;
+}
+
+dl.acciones dd {
+  width: 100%;
+  margin: 0;
+  color: var(--suave);
+  font-size: .98rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+dl.acciones dd a {
+  display: inline-block;
+  margin-top: .5rem;
+  color: var(--marino);
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lima);
+}
+
+/* ========================================
+   BLOQUES DE CONTENIDO
+======================================== */
+
+.bloque {
+  margin-bottom: 2.6rem;
+  max-width: 66ch;
+}
+
+.bloque:last-child {
+  margin-bottom: 0;
+}
+
+.bloque h2 {
+  margin-bottom: .6rem;
+}
+
+.bloque p {
+  margin: 0 0 .8rem;
+  color: var(--texto);
+}
+
+.bloque ul {
+  margin: .4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.bloque li {
+  margin-bottom: .5rem;
+}
+
+.bloque.cielo h2 {
+  border-left: 6px solid var(--cielo);
+  padding-left: .8rem;
+}
+
+.bloque.lima h2 {
+  border-left: 6px solid var(--lima);
+  padding-left: .8rem;
+}
+
+.bloque.sol h2 {
+  border-left: 6px solid var(--sol);
+  padding-left: .8rem;
+}
+
+/* ========================================
+   TABLAS
+======================================== */
+
+.tabla-caja {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: .8rem 1rem;
+  border-bottom: 1px solid #D5DCEA;
+}
+
+th {
+  background: var(--marino);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+/* ========================================
+   DATOS Y CONTACTO
+======================================== */
+
+.datos {
+  margin: 0;
+  display: grid;
+  gap: 1.4rem 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.datos dt {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: var(--marino);
+  margin-bottom: .25rem;
+}
+
+.datos dd {
+  margin: 0;
+  color: var(--texto);
+}
+
+.datos a {
+  font-weight: 500;
+  color: var(--marino);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lima);
+  text-decoration-thickness: 3px;
+}
+
+/* ========================================
+   PIE DE PÁGINA
+======================================== */
+
+footer {
+  background: var(--marino);
+  color: #CFD3EE;
+  padding: 2rem 0 1.4rem;
+  font-size: .95rem;
+  border-top: 6px solid var(--cielo);
+}
+
+footer p {
+  margin: 0 0 .8rem;
+}
+
+footer .franja {
+  display: flex;
+  width: 100%;
+  height: 4px;
+}
+
+footer .franja span {
+  flex: 1;
+}
+
+/* ========================================
+   GALERÍA DE ACTIVIDADES
+======================================== */
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.4rem;
+  align-items: start; /* cada tarjeta mide lo suyo: al abrir una, las vecinas no se estiran */
+}
+
+.galeria > .texto {
+  grid-column: 1 / -1;
+}
+
+.tarjeta-actividad {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #DCE5EF;
+  border-top: 5px solid var(--cielo);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tarjeta-actividad:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-actividad:nth-child(3n+2) {
+  border-top-color: var(--lima);
+}
+
+.tarjeta-actividad:nth-child(3n+3) {
+  border-top-color: var(--sol);
+}
+
+.tarjeta-actividad img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bruma);
+}
+
+.tarjeta-actividad figcaption {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.tarjeta-actividad h4 {
+  font-size: 1.1rem;
+  margin: 0 0 .3rem;
+}
+
+.tarjeta-actividad .meta {
+  margin: 0 0 .6rem;
+  color: var(--suave);
+  font-size: .9rem;
+}
+
+.tarjeta-actividad .desc {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.grupo-titulo {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.3rem;
+  margin: 2.2rem 0 1rem;
+  color: var(--marino);
+  border-left: 6px solid var(--lima);
+  padding-left: .8rem;
+}
+
+.grupo-titulo:first-child {
+  margin-top: 0;
+}
+
+/* ========================================
+   ELEMENTOS DESPLEGABLES
+   Compatibilidad visual con details/summary
+======================================== */
+
+details {
+  width: 100%;
+  min-width: 0;
+}
+
+details summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] {
+  min-width: 0;
+}
+
+details > *:not(summary) {
+  max-width: 100%;
+}
+
+/* ========================================
+   RESPONSIVE: TABLETAS
+======================================== */
+
+@media (max-width: 760px) {
+  .barra .envoltura {
+    justify-content: center;
   }
 
-  var MESES = {
-    enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3,
-    abril: 4, abr: 4, mayo: 5, may: 5, junio: 6, jun: 6,
-    julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9,
-    setiembre: 9, sept: 9, sep: 9, set: 9, octubre: 10, oct: 10,
-    noviembre: 11, nov: 11, diciembre: 12, dic: 12
-  };
-
-  function claveFecha(texto) {
-    var t = norm(texto), m, y = 0, mes = 0, dia = 0;
-
-    if ((m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) {
-      y = +m[1]; mes = +m[2]; dia = +m[3];
-    } else if ((m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) {
-      dia = +m[1]; mes = +m[2]; y = +m[3];
-    } else {
-      m = t.match(/\b(19|20)\d{2}\b/);
-      if (m) {
-        y = +m[0];
-        t = t.replace(m[0], ' ');
-      }
-
-      var palabras = t.split(/[^a-z0-9]+/);
-      for (var i = 0; i < palabras.length; i++) {
-        if (MESES[palabras[i]]) {
-          mes = MESES[palabras[i]];
-          break;
-        }
-      }
-
-      m = t.match(/\b([0-3]?\d)\b/);
-      if (m && +m[1] >= 1 && +m[1] <= 31) dia = +m[1];
-    }
-
-    if (!y) return 0;
-
-    return y * 10000 +
-      (mes >= 1 && mes <= 12 ? mes : 0) * 100 +
-      (dia >= 1 && dia <= 31 ? dia : 0);
+  nav {
+    justify-content: center;
   }
 
-  function esProxima(a) {
-    var t = norm(a.tipo);
-    return t === '' || t.indexOf('proxim') === 0;
+  .portada .envoltura {
+    grid-template-columns: 1fr;
   }
 
-  function texto(selector, valor) {
-    if (!valor) return;
-    document.querySelectorAll(selector).forEach(function (el) {
-      el.textContent = valor;
-    });
+  .portada img {
+    max-width: 260px;
+    order: -1;
   }
 
-  function leerCSV(t) {
-    var filas = [], fila = [], actual = '', comillas = false;
-
-    for (var i = 0; i < t.length; i++) {
-      var c = t[i];
-
-      if (comillas) {
-        if (c === '"') {
-          if (t[i + 1] === '"') {
-            actual += '"';
-            i++;
-          } else {
-            comillas = false;
-          }
-        } else {
-          actual += c;
-        }
-      } else if (c === '"') {
-        comillas = true;
-      } else if (c === ',') {
-        fila.push(actual);
-        actual = '';
-      } else if (c === '\n' || c === '\r') {
-        if (c === '\r' && t[i + 1] === '\n') i++;
-        fila.push(actual);
-        filas.push(fila);
-        fila = [];
-        actual = '';
-      } else {
-        actual += c;
-      }
-    }
-
-    if (actual !== '' || fila.length) {
-      fila.push(actual);
-      filas.push(fila);
-    }
-
-    return filas;
+  dl.acciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
-  function obtenerLista(hoja, respaldo, columnas) {
-    respaldo = respaldo || [];
-    if (!hoja) return Promise.resolve(respaldo);
+  dl.acciones > div {
+    padding: 1.3rem;
+    min-height: 180px;
+  }
+}
 
-    return fetch(hoja)
-      .then(function (r) {
-        if (!r.ok) throw new Error('No se pudo leer la hoja de cálculo');
-        return r.text();
-      })
-      .then(function (csv) {
-        var lista = leerCSV(csv).slice(1)
-          .filter(function (f) {
-            return f.some(function (x) {
-              return x.trim() !== '';
-            });
-          })
-          .map(function (f) {
-            var o = {};
-            columnas.forEach(function (c, i) {
-              o[c] = (f[i] || '').trim();
-            });
-            return o;
-          });
+/* ========================================
+   RESPONSIVE: CELULARES
+======================================== */
 
-        return lista.length ? lista : respaldo;
-      })
-      .catch(function () {
-        return respaldo;
-      });
+@media (max-width: 520px) {
+  body {
+    font-size: 1rem;
   }
 
-  function urlImagen(v) {
-    v = (v || '').trim();
-    if (!v) return '';
-
-    var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
-      v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
-
-    if (m) {
-      return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
-    }
-
-    if (/^(https?:)?\/\//.test(v) || v.charAt(0) === '/') return v;
-
-    return 'imagenes/' + v;
+  .envoltura {
+    width: min(100% - 2rem, 1040px);
   }
 
-  function enriquecido(contenedor, t) {
-    String(t || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
-      if (!p) return;
-
-      var el;
-
-      if (p.length > 4 && p.slice(0, 2) === '**' && p.slice(-2) === '**') {
-        el = document.createElement('strong');
-        el.textContent = p.slice(2, -2);
-        contenedor.appendChild(el);
-      } else if (p.length > 2 && p.charAt(0) === '*' && p.charAt(p.length - 1) === '*') {
-        el = document.createElement('em');
-        el.textContent = p.slice(1, -1);
-        contenedor.appendChild(el);
-      } else {
-        contenedor.appendChild(document.createTextNode(p));
-      }
-    });
+  .barra .envoltura {
+    flex-direction: column;
+    align-items: center;
   }
 
-  function celda(tr, valor) {
-    var td = document.createElement('td');
-    td.textContent = valor || '';
-    tr.appendChild(td);
+  nav {
+    width: 100%;
+    justify-content: center;
+    gap: .5rem 1rem;
   }
 
-  /* TARJETAS DE ACTIVIDADES CON DESCRIPCIÓN DESPLEGABLE */
-  function tarjeta(a) {
-    var fig = document.createElement('figure');
-    fig.className = 'tarjeta-actividad';
-
-    var descripcion = null;
-    var img = null;
-
-    if (a.imagen) {
-      img = document.createElement('img');
-      img.src = urlImagen(a.imagen);
-      img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
-      img.loading = 'lazy';
-
-      img.onerror = function () {
-        img.remove();
-      };
-
-      fig.appendChild(img);
-    }
-
-    var cap = document.createElement('figcaption');
-
-    if (a.actividad) {
-      var h = document.createElement('h4');
-      enriquecido(h, a.actividad);
-      cap.appendChild(h);
-    }
-
-    var meta = [a.fecha, a.lugar].filter(Boolean).join(' · ');
-
-    if (meta) {
-      var m = document.createElement('p');
-      m.className = 'meta';
-      m.textContent = meta;
-      cap.appendChild(m);
-    }
-
-    fig.appendChild(cap);
-
-    // La descripción se crea oculta.
-    // Al hacer clic en la imagen aparece; al repetir el clic desaparece.
-    if (a.descripcion && img) {
-      descripcion = document.createElement('div');
-      descripcion.className = 'desc';
-      descripcion.hidden = true;
-      descripcion.style.display = 'none';
-      descripcion.style.whiteSpace = 'pre-line';
-
-      enriquecido(descripcion, a.descripcion);
-      fig.appendChild(descripcion);
-
-      img.style.cursor = 'pointer';
-      img.setAttribute('role', 'button');
-      img.setAttribute('tabindex', '0');
-      img.setAttribute('aria-expanded', 'false');
-      img.setAttribute(
-        'aria-label',
-        'Mostrar descripción de ' + (a.actividad || 'la actividad')
-      );
-
-      function alternarDescripcion() {
-        var mostrar = descripcion.hidden;
-
-        descripcion.hidden = !mostrar;
-        descripcion.style.display = mostrar ? 'block' : 'none';
-
-        img.setAttribute('aria-expanded', mostrar ? 'true' : 'false');
-        img.setAttribute(
-          'aria-label',
-          (mostrar ? 'Ocultar' : 'Mostrar') +
-          ' descripción de ' + (a.actividad || 'la actividad')
-        );
-      }
-
-      img.addEventListener('click', alternarDescripcion);
-
-      img.addEventListener('keydown', function (evento) {
-        if (evento.key === 'Enter' || evento.key === ' ') {
-          evento.preventDefault();
-          alternarDescripcion();
-        }
-      });
-    }
-
-    return fig;
+  nav a {
+    font-size: .9rem;
   }
 
-  function limpiar(a) {
-    var o = {
-      fecha: '',
-      actividad: '',
-      lugar: '',
-      descripcion: '',
-      imagen: '',
-      tipo: ''
-    };
-
-    Object.keys(a || {}).forEach(function (k) {
-      var c = norm(k);
-
-      if (c === 'foto') c = 'imagen';
-
-      if (c in o) {
-        o[c] = String(a[k] == null ? '' : a[k]).trim();
-      }
-    });
-
-    o.descripcion = o.descripcion
-      .replace(/\r\n?/g, '\n')
-      .replace(/\|\|/g, '\n');
-
-    return o;
+  .portada {
+    padding-top: 2rem;
   }
 
-  function pintarActividades(lista) {
-    if (!lista || !lista.length) return;
-
-    lista = lista.map(limpiar);
-
-    lista.forEach(function (a, i) {
-      a.orden = i;
-      a.clave = claveFecha(a.fecha);
-    });
-
-    var proximas = lista.filter(esProxima).sort(function (a, b) {
-      var ka = a.clave || Infinity;
-      var kb = b.clave || Infinity;
-      return ka === kb ? a.orden - b.orden : ka - kb;
-    });
-
-    var realizadas = lista.filter(function (a) {
-      return !esProxima(a);
-    }).sort(function (a, b) {
-      return b.clave === a.clave
-        ? b.orden - a.orden
-        : b.clave - a.clave;
-    });
-
-    // Cronograma: solo actividades próximas.
-    var cuerpo = document.getElementById('cronograma');
-
-    if (cuerpo && proximas.length) {
-      cuerpo.textContent = '';
-
-      proximas.forEach(function (a) {
-        var tr = document.createElement('tr');
-
-        celda(tr, a.fecha);
-        celda(tr, a.actividad);
-        celda(tr, a.lugar);
-
-        cuerpo.appendChild(tr);
-      });
-    }
-
-    // Galería: actividades realizadas.
-    var galeria = document.getElementById('galeria');
-
-    if (galeria && realizadas.length) {
-      galeria.textContent = '';
-
-      var orden = [];
-      var grupos = {};
-
-      realizadas.forEach(function (a) {
-        var clave = a.tipo.trim();
-
-        if (!grupos[clave]) {
-          grupos[clave] = [];
-          orden.push(clave);
-        }
-
-        grupos[clave].push(a);
-      });
-
-      var recientes = {};
-
-      orden.forEach(function (clave) {
-        recientes[clave] = Math.max.apply(
-          null,
-          grupos[clave].map(function (a) {
-            return a.clave;
-          })
-        );
-      });
-
-      orden = orden.slice().sort(function (x, y) {
-        return recientes[y] - recientes[x];
-      });
-
-      orden.forEach(function (clave) {
-        var titulo = document.createElement('h3');
-        titulo.className = 'grupo-titulo';
-        titulo.textContent = clave;
-        galeria.appendChild(titulo);
-
-        var fila = document.createElement('div');
-        fila.className = 'galeria';
-
-        grupos[clave].forEach(function (a) {
-          fila.appendChild(tarjeta(a));
-        });
-
-        galeria.appendChild(fila);
-      });
-    }
+  .portada h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
   }
 
-  function pintarSiglas(lista) {
-    var cont = document.getElementById('entradas-siglas');
-
-    if (!cont || !lista || !lista.length) return;
-
-    cont.textContent = '';
-
-    lista.forEach(function (s) {
-      var div = document.createElement('div');
-      div.className = 'termino';
-
-      var h = document.createElement('h3');
-      h.textContent = (s.sigla ? s.sigla + ' — ' : '') + (s.nombre || '');
-
-      if (s.categoria) {
-        var tag = document.createElement('span');
-        tag.className = 'estado';
-        tag.textContent = s.categoria;
-
-        h.appendChild(document.createTextNode(' '));
-        h.appendChild(tag);
-      }
-
-      div.appendChild(h);
-
-      if (s.descripcion) {
-        var p = document.createElement('p');
-        enriquecido(p, s.descripcion);
-        div.appendChild(p);
-      }
-
-      cont.appendChild(div);
-    });
+  .portada p {
+    font-size: 1.05rem;
   }
 
-  function activarFiltro() {
-    var filtro = document.getElementById('filtro-siglas');
-    if (!filtro) return;
-
-    var vacio = document.getElementById('sin-resultados-siglas');
-
-    filtro.addEventListener('input', function () {
-      var q = norm(filtro.value.trim());
-      var visibles = 0;
-
-      document.querySelectorAll('#entradas-siglas .termino').forEach(function (e) {
-        var ok = norm(e.textContent).indexOf(q) !== -1;
-        e.hidden = !ok;
-        if (ok) visibles++;
-      });
-
-      if (vacio) vacio.hidden = visibles !== 0;
-    });
+  .boton {
+    margin-right: .4rem;
+    padding: .75rem 1rem;
   }
 
-  texto('[data-dato="anio"]', String(new Date().getFullYear()));
-  activarFiltro();
+  .pulso {
+    height: 65px;
+    margin-top: 2rem;
+  }
 
-  fetch('datos.json', { cache: 'no-store' })
-    .then(function (r) {
-      if (!r.ok) throw new Error('No se pudo cargar datos.json');
-      return r.json();
-    })
-    .then(function (d) {
-      texto('[data-dato="correo"]', d.correo);
+  dl.acciones {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
 
-      document.querySelectorAll('a[data-dato="correo"]').forEach(function (a) {
-        if (d.correo) a.href = 'mailto:' + d.correo;
-      });
+  dl.acciones > div {
+    min-height: 150px;
+    padding: 1.4rem;
+  }
 
-      texto('[data-dato="telefono"]', d.telefono);
+  .galeria {
+    grid-template-columns: 1fr;
+  }
 
-      document.querySelectorAll('a[data-dato="telefono"]').forEach(function (a) {
-        if (!d.telefono) return;
+  .datos {
+    grid-template-columns: 1fr;
+  }
 
-        var num = d.telefono.replace(/\D/g, '');
+  th,
+  td {
+    padding: .65rem .8rem;
+  }
+}
 
-        a.href = 'tel:' +
-          (d.telefono.trim().charAt(0) === '+' ? '+' + num : '+57' + num);
-      });
+/* ========================================
+   ACCESIBILIDAD Y MOVIMIENTO
+======================================== */
 
-      texto('[data-dato="ubicacion"]', d.ubicacion);
-      texto('[data-dato="direccion"]', d.direccion);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-      if (
-        document.getElementById('cronograma') ||
-        document.getElementById('galeria')
-      ) {
-        obtenerLista(
-          d.hojaActividades,
-          d.actividades,
-          ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo']
-        ).then(pintarActividades);
-      }
+  .pulso path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 
-      if (document.getElementById('entradas-siglas')) {
-        obtenerLista(
-          d.hojaSiglas,
-          d.siglas,
-          ['sigla', 'nombre', 'descripcion', 'categoria']
-        ).then(pintarSiglas);
-      }
-    })
-    .catch(function (error) {
-      console.error('Error al cargar los datos de ACEMCAL:', error);
-    });
-})();
+  dl.acciones > div,
+  .tarjeta-actividad,
+  .boton {
+    transition: none;
+  }
+}
