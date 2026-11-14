@@ -6,26 +6,45 @@
     return (t || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
-  var MESES = { enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3, abril: 4, abr: 4, mayo: 5, may: 5,
-    junio: 6, jun: 6, julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9, setiembre: 9, sept: 9, sep: 9, set: 9,
-    octubre: 10, oct: 10, noviembre: 11, nov: 11, diciembre: 12, dic: 12 };
+  var MESES = {
+    enero: 1, ene: 1, febrero: 2, feb: 2, marzo: 3, mar: 3,
+    abril: 4, abr: 4, mayo: 5, may: 5, junio: 6, jun: 6,
+    julio: 7, jul: 7, agosto: 8, ago: 8, septiembre: 9,
+    setiembre: 9, sept: 9, sep: 9, set: 9, octubre: 10, oct: 10,
+    noviembre: 11, nov: 11, diciembre: 12, dic: 12
+  };
 
   function claveFecha(texto) {
     var t = norm(texto), m, y = 0, mes = 0, dia = 0;
-    if ((m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) { y = +m[1]; mes = +m[2]; dia = +m[3]; }
-    else if ((m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) { dia = +m[1]; mes = +m[2]; y = +m[3]; }
-    else {
+
+    if ((m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) {
+      y = +m[1]; mes = +m[2]; dia = +m[3];
+    } else if ((m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) {
+      dia = +m[1]; mes = +m[2]; y = +m[3];
+    } else {
       m = t.match(/\b(19|20)\d{2}\b/);
-      if (m) { y = +m[0]; t = t.replace(m[0], ' '); }
+      if (m) {
+        y = +m[0];
+        t = t.replace(m[0], ' ');
+      }
+
       var palabras = t.split(/[^a-z0-9]+/);
       for (var i = 0; i < palabras.length; i++) {
-        if (MESES[palabras[i]]) { mes = MESES[palabras[i]]; break; }
+        if (MESES[palabras[i]]) {
+          mes = MESES[palabras[i]];
+          break;
+        }
       }
+
       m = t.match(/\b([0-3]?\d)\b/);
       if (m && +m[1] >= 1 && +m[1] <= 31) dia = +m[1];
     }
+
     if (!y) return 0;
-    return y * 10000 + (mes >= 1 && mes <= 12 ? mes : 0) * 100 + (dia >= 1 && dia <= 31 ? dia : 0);
+
+    return y * 10000 +
+      (mes >= 1 && mes <= 12 ? mes : 0) * 100 +
+      (dia >= 1 && dia <= 31 ? dia : 0);
   }
 
   function esProxima(a) {
@@ -35,59 +54,105 @@
 
   function texto(selector, valor) {
     if (!valor) return;
-    document.querySelectorAll(selector).forEach(function (el) { el.textContent = valor; });
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.textContent = valor;
+    });
   }
 
   function leerCSV(t) {
     var filas = [], fila = [], actual = '', comillas = false;
+
     for (var i = 0; i < t.length; i++) {
       var c = t[i];
+
       if (comillas) {
-        if (c === '"') { if (t[i + 1] === '"') { actual += '"'; i++; } else { comillas = false; } }
-        else { actual += c; }
-      } else if (c === '"') { comillas = true; }
-      else if (c === ',') { fila.push(actual); actual = ''; }
-      else if (c === '\n' || c === '\r') {
+        if (c === '"') {
+          if (t[i + 1] === '"') {
+            actual += '"';
+            i++;
+          } else {
+            comillas = false;
+          }
+        } else {
+          actual += c;
+        }
+      } else if (c === '"') {
+        comillas = true;
+      } else if (c === ',') {
+        fila.push(actual);
+        actual = '';
+      } else if (c === '\n' || c === '\r') {
         if (c === '\r' && t[i + 1] === '\n') i++;
-        fila.push(actual); filas.push(fila); fila = []; actual = '';
-      } else { actual += c; }
+        fila.push(actual);
+        filas.push(fila);
+        fila = [];
+        actual = '';
+      } else {
+        actual += c;
+      }
     }
-    if (actual !== '' || fila.length) { fila.push(actual); filas.push(fila); }
+
+    if (actual !== '' || fila.length) {
+      fila.push(actual);
+      filas.push(fila);
+    }
+
     return filas;
   }
 
   function obtenerLista(hoja, respaldo, columnas) {
     respaldo = respaldo || [];
     if (!hoja) return Promise.resolve(respaldo);
+
     return fetch(hoja)
-      .then(function (r) { return r.text(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error('No se pudo leer la hoja de cálculo');
+        return r.text();
+      })
       .then(function (csv) {
         var lista = leerCSV(csv).slice(1)
-          .filter(function (f) { return f.some(function (x) { return x.trim() !== ''; }); })
+          .filter(function (f) {
+            return f.some(function (x) {
+              return x.trim() !== '';
+            });
+          })
           .map(function (f) {
             var o = {};
-            columnas.forEach(function (c, i) { o[c] = (f[i] || '').trim(); });
+            columnas.forEach(function (c, i) {
+              o[c] = (f[i] || '').trim();
+            });
             return o;
           });
+
         return lista.length ? lista : respaldo;
       })
-      .catch(function () { return respaldo; });
+      .catch(function () {
+        return respaldo;
+      });
   }
 
   function urlImagen(v) {
     v = (v || '').trim();
     if (!v) return '';
+
     var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
-            v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
-    if (m) return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
+      v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
+
+    if (m) {
+      return 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200';
+    }
+
     if (/^(https?:)?\/\//.test(v) || v.charAt(0) === '/') return v;
+
     return 'imagenes/' + v;
   }
 
   function enriquecido(contenedor, t) {
     String(t || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).forEach(function (p) {
       if (!p) return;
+
       var el;
+
       if (p.length > 4 && p.slice(0, 2) === '**' && p.slice(-2) === '**') {
         el = document.createElement('strong');
         el.textContent = p.slice(2, -2);
@@ -108,44 +173,23 @@
     tr.appendChild(td);
   }
 
-  // Tarjeta: al pulsar la imagen se despliega u oculta la descripción.
+  /* TARJETAS DE ACTIVIDADES CON DESCRIPCIÓN DESPLEGABLE */
   function tarjeta(a) {
     var fig = document.createElement('figure');
     fig.className = 'tarjeta-actividad';
 
     var descripcion = null;
+    var img = null;
 
     if (a.imagen) {
-      var img = document.createElement('img');
+      img = document.createElement('img');
       img.src = urlImagen(a.imagen);
       img.alt = a.actividad || 'Foto de una actividad de ACEMCAL';
       img.loading = 'lazy';
+
       img.onerror = function () {
         img.remove();
       };
-
-      if (a.descripcion) {
-        img.setAttribute('role', 'button');
-        img.setAttribute('tabindex', '0');
-        img.setAttribute('aria-expanded', 'false');
-        img.setAttribute('aria-label', 'Mostrar descripción de ' + (a.actividad || 'la actividad'));
-        img.style.cursor = 'pointer';
-
-        function alternarDescripcion() {
-          var abierta = descripcion.style.display !== 'none';
-          descripcion.style.display = abierta ? 'none' : 'block';
-          img.setAttribute('aria-expanded', abierta ? 'false' : 'true');
-          img.setAttribute('aria-label', (abierta ? 'Mostrar' : 'Ocultar') + ' descripción de ' + (a.actividad || 'la actividad'));
-        }
-
-        img.addEventListener('click', alternarDescripcion);
-        img.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            alternarDescripcion();
-          }
-        });
-      }
 
       fig.appendChild(img);
     }
@@ -169,75 +213,156 @@
 
     fig.appendChild(cap);
 
-    if (a.descripcion) {
+    // La descripción se crea oculta.
+    // Al hacer clic en la imagen aparece; al repetir el clic desaparece.
+    if (a.descripcion && img) {
       descripcion = document.createElement('div');
       descripcion.className = 'desc';
+      descripcion.hidden = true;
       descripcion.style.display = 'none';
       descripcion.style.whiteSpace = 'pre-line';
+
       enriquecido(descripcion, a.descripcion);
       fig.appendChild(descripcion);
+
+      img.style.cursor = 'pointer';
+      img.setAttribute('role', 'button');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('aria-expanded', 'false');
+      img.setAttribute(
+        'aria-label',
+        'Mostrar descripción de ' + (a.actividad || 'la actividad')
+      );
+
+      function alternarDescripcion() {
+        var mostrar = descripcion.hidden;
+
+        descripcion.hidden = !mostrar;
+        descripcion.style.display = mostrar ? 'block' : 'none';
+
+        img.setAttribute('aria-expanded', mostrar ? 'true' : 'false');
+        img.setAttribute(
+          'aria-label',
+          (mostrar ? 'Ocultar' : 'Mostrar') +
+          ' descripción de ' + (a.actividad || 'la actividad')
+        );
+      }
+
+      img.addEventListener('click', alternarDescripcion);
+
+      img.addEventListener('keydown', function (evento) {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+          evento.preventDefault();
+          alternarDescripcion();
+        }
+      });
     }
 
     return fig;
   }
 
   function limpiar(a) {
-    var o = { fecha: '', actividad: '', lugar: '', descripcion: '', imagen: '', tipo: '' };
+    var o = {
+      fecha: '',
+      actividad: '',
+      lugar: '',
+      descripcion: '',
+      imagen: '',
+      tipo: ''
+    };
+
     Object.keys(a || {}).forEach(function (k) {
       var c = norm(k);
+
       if (c === 'foto') c = 'imagen';
-      if (c in o) o[c] = String(a[k] == null ? '' : a[k]).trim();
+
+      if (c in o) {
+        o[c] = String(a[k] == null ? '' : a[k]).trim();
+      }
     });
-    o.descripcion = o.descripcion.replace(/\r\n?/g, '\n').replace(/\|\|/g, '\n');
+
+    o.descripcion = o.descripcion
+      .replace(/\r\n?/g, '\n')
+      .replace(/\|\|/g, '\n');
+
     return o;
   }
 
   function pintarActividades(lista) {
     if (!lista || !lista.length) return;
+
     lista = lista.map(limpiar);
-    lista.forEach(function (a, i) { a.orden = i; a.clave = claveFecha(a.fecha); });
+
+    lista.forEach(function (a, i) {
+      a.orden = i;
+      a.clave = claveFecha(a.fecha);
+    });
 
     var proximas = lista.filter(esProxima).sort(function (a, b) {
-      var ka = a.clave || Infinity, kb = b.clave || Infinity;
+      var ka = a.clave || Infinity;
+      var kb = b.clave || Infinity;
       return ka === kb ? a.orden - b.orden : ka - kb;
     });
 
-    var realizadas = lista.filter(function (a) { return !esProxima(a); }).sort(function (a, b) {
-      return b.clave === a.clave ? b.orden - a.orden : b.clave - a.clave;
+    var realizadas = lista.filter(function (a) {
+      return !esProxima(a);
+    }).sort(function (a, b) {
+      return b.clave === a.clave
+        ? b.orden - a.orden
+        : b.clave - a.clave;
     });
 
+    // Cronograma: solo actividades próximas.
     var cuerpo = document.getElementById('cronograma');
+
     if (cuerpo && proximas.length) {
       cuerpo.textContent = '';
+
       proximas.forEach(function (a) {
         var tr = document.createElement('tr');
+
         celda(tr, a.fecha);
         celda(tr, a.actividad);
         celda(tr, a.lugar);
+
         cuerpo.appendChild(tr);
       });
     }
 
+    // Galería: actividades realizadas.
     var galeria = document.getElementById('galeria');
+
     if (galeria && realizadas.length) {
       galeria.textContent = '';
-      var orden = [], grupos = {};
+
+      var orden = [];
+      var grupos = {};
 
       realizadas.forEach(function (a) {
         var clave = a.tipo.trim();
+
         if (!grupos[clave]) {
           grupos[clave] = [];
           orden.push(clave);
         }
+
         grupos[clave].push(a);
       });
 
       var recientes = {};
+
       orden.forEach(function (clave) {
-        recientes[clave] = Math.max.apply(null, grupos[clave].map(function (a) { return a.clave; }));
+        recientes[clave] = Math.max.apply(
+          null,
+          grupos[clave].map(function (a) {
+            return a.clave;
+          })
+        );
       });
 
-      orden = orden.slice().sort(function (x, y) { return recientes[y] - recientes[x]; });
+      orden = orden.slice().sort(function (x, y) {
+        return recientes[y] - recientes[x];
+      });
 
       orden.forEach(function (clave) {
         var titulo = document.createElement('h3');
@@ -247,7 +372,11 @@
 
         var fila = document.createElement('div');
         fila.className = 'galeria';
-        grupos[clave].forEach(function (a) { fila.appendChild(tarjeta(a)); });
+
+        grupos[clave].forEach(function (a) {
+          fila.appendChild(tarjeta(a));
+        });
+
         galeria.appendChild(fila);
       });
     }
@@ -255,7 +384,9 @@
 
   function pintarSiglas(lista) {
     var cont = document.getElementById('entradas-siglas');
+
     if (!cont || !lista || !lista.length) return;
+
     cont.textContent = '';
 
     lista.forEach(function (s) {
@@ -269,6 +400,7 @@
         var tag = document.createElement('span');
         tag.className = 'estado';
         tag.textContent = s.categoria;
+
         h.appendChild(document.createTextNode(' '));
         h.appendChild(tag);
       }
@@ -292,7 +424,8 @@
     var vacio = document.getElementById('sin-resultados-siglas');
 
     filtro.addEventListener('input', function () {
-      var q = norm(filtro.value.trim()), visibles = 0;
+      var q = norm(filtro.value.trim());
+      var visibles = 0;
 
       document.querySelectorAll('#entradas-siglas .termino').forEach(function (e) {
         var ok = norm(e.textContent).indexOf(q) !== -1;
@@ -308,7 +441,10 @@
   activarFiltro();
 
   fetch('datos.json', { cache: 'no-store' })
-    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error('No se pudo cargar datos.json');
+      return r.json();
+    })
     .then(function (d) {
       texto('[data-dato="correo"]', d.correo);
 
@@ -320,24 +456,36 @@
 
       document.querySelectorAll('a[data-dato="telefono"]').forEach(function (a) {
         if (!d.telefono) return;
+
         var num = d.telefono.replace(/\D/g, '');
-        a.href = 'tel:' + (d.telefono.trim().charAt(0) === '+' ? '+' + num : '+57' + num);
+
+        a.href = 'tel:' +
+          (d.telefono.trim().charAt(0) === '+' ? '+' + num : '+57' + num);
       });
 
       texto('[data-dato="ubicacion"]', d.ubicacion);
       texto('[data-dato="direccion"]', d.direccion);
 
-      if (document.getElementById('cronograma') || document.getElementById('galeria')) {
-        obtenerLista(d.hojaActividades, d.actividades, ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo'])
-          .then(pintarActividades);
+      if (
+        document.getElementById('cronograma') ||
+        document.getElementById('galeria')
+      ) {
+        obtenerLista(
+          d.hojaActividades,
+          d.actividades,
+          ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo']
+        ).then(pintarActividades);
       }
 
       if (document.getElementById('entradas-siglas')) {
-        obtenerLista(d.hojaSiglas, d.siglas, ['sigla', 'nombre', 'descripcion', 'categoria'])
-          .then(pintarSiglas);
+        obtenerLista(
+          d.hojaSiglas,
+          d.siglas,
+          ['sigla', 'nombre', 'descripcion', 'categoria']
+        ).then(pintarSiglas);
       }
     })
-    .catch(function () {
-      // Se quedan los textos que ya trae la página.
+    .catch(function (error) {
+      console.error('Error al cargar los datos de ACEMCAL:', error);
     });
 })();
