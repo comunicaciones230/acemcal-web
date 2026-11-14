@@ -104,17 +104,6 @@
     respaldo = respaldo || [];
     if (!hoja) return Promise.resolve(respaldo);
 
-    if (/script\.google\.com/.test(hoja)) {
-      // Apps Script: conserva negritas/cursivas de la hoja (ya vienen como ** y *)
-      return fetch(hoja)
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (!j || !j.ok || !j.filas || !j.filas.length) return respaldo;
-          return j.filas;
-        })
-        .catch(function () { return respaldo; });
-    }
-
     return fetch(hoja)
       .then(function (r) {
         if (!r.ok) throw new Error('No se pudo leer la hoja de cálculo');
@@ -393,6 +382,69 @@
     }
   }
 
+  /* EQUIPO Y COMITÉS (columnas en este orden: ver README) */
+  function agrupar(lista) {
+    var orden = [], grupos = {};
+    lista.forEach(function (x) {
+      var k = x.grupo || '';
+      if (!grupos[k]) { grupos[k] = []; orden.push(k); }
+      grupos[k].push(x);
+    });
+    return { orden: orden, grupos: grupos };
+  }
+
+  function foto(src, clase, alt, inicial) {
+    var u = urlImagen(src);
+    if (!u) return null;
+    var i = document.createElement('img');
+    i.className = clase; i.src = u; i.alt = alt; i.loading = 'lazy';
+    i.onerror = function () { i.remove(); };
+    return i;
+  }
+
+  function pintarEquipo(lista) {
+    var cont = document.getElementById('equipo');
+    if (!cont || !lista || !lista.length) return;
+    cont.textContent = '';
+    var g = agrupar(lista);
+    g.orden.forEach(function (k) {
+      if (k) { var h = document.createElement('h3'); h.className = 'grupo-titulo'; h.textContent = k; cont.appendChild(h); }
+      var fila = document.createElement('div'); fila.className = 'equipo-grid';
+      g.grupos[k].forEach(function (p) {
+        var c = document.createElement('figure'); c.className = 'persona';
+        var im = foto(p.foto, 'persona-foto', p.nombre || 'Integrante de ACEMCAL');
+        if (im) c.appendChild(im);
+        var cap = document.createElement('figcaption');
+        var n = document.createElement('h4'); enriquecido(n, p.nombre); cap.appendChild(n);
+        if (p.cargo) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, p.cargo); cap.appendChild(r); }
+        c.appendChild(cap); fila.appendChild(c);
+      });
+      cont.appendChild(fila);
+    });
+  }
+
+  function pintarComites(lista) {
+    var cont = document.getElementById('comites');
+    if (!cont || !lista || !lista.length) return;
+    cont.textContent = '';
+    var g = agrupar(lista);
+    g.orden.forEach(function (k) {
+      if (k) { var h = document.createElement('h3'); h.className = 'grupo-titulo'; h.textContent = k; cont.appendChild(h); }
+      var fila = document.createElement('div'); fila.className = 'comites-grid';
+      g.grupos[k].forEach(function (c) {
+        var t = document.createElement('article'); t.className = 'comite';
+        var im = foto(c.imagen, 'comite-img', c.nombre || 'Comité de ACEMCAL');
+        if (im) t.appendChild(im);
+        var cuerpo = document.createElement('div'); cuerpo.className = 'comite-cuerpo';
+        var n = document.createElement('h4'); enriquecido(n, c.nombre); cuerpo.appendChild(n);
+        if (c.responsable) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, c.responsable); cuerpo.appendChild(r); }
+        if (c.descripcion) { var p = document.createElement('p'); p.className = 'desc'; enriquecido(p, c.descripcion.replace(/\|\|/g, '\n')); cuerpo.appendChild(p); }
+        t.appendChild(cuerpo); fila.appendChild(t);
+      });
+      cont.appendChild(fila);
+    });
+  }
+
   function pintarSiglas(lista) {
     var cont = document.getElementById('entradas-siglas');
 
@@ -486,6 +538,14 @@
           d.actividades,
           ['fecha', 'actividad', 'lugar', 'descripcion', 'imagen', 'tipo']
         ).then(pintarActividades);
+      }
+
+      if (document.getElementById('equipo')) {
+        obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto']).then(pintarEquipo);
+      }
+
+      if (document.getElementById('comites')) {
+        obtenerLista(d.hojaComites, d.comites, ['grupo', 'nombre', 'responsable', 'descripcion', 'imagen']).then(pintarComites);
       }
 
       if (document.getElementById('entradas-siglas')) {

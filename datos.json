@@ -49,5 +49,9 @@
       "descripcion": "Evento de ASCEMCOL en el que ACEMCAL participa y representa a los estudiantes de Caldas.",
       "categoria": "Eventos"
     }
-  ]
+  ],
+  "hojaEquipo": "",
+  "equipo": [],
+  "hojaComites": "",
+  "comites": []
 }
