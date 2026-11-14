@@ -154,15 +154,52 @@
     return true;
   }
 
-  /* ---------- Fondos de cabecera ---------- */
+  /* ---------- Cabeceras administrables (texto + fondo) ----------
+     Fila de la hoja Tarjetas con Seccion = Fondo y Pagina = nombre de la página:
+       Etiqueta    -> línea pequeña superior
+       Titulo      -> título grande (h1)
+       Descripcion -> párrafo
+       Imagen      -> imagen de fondo
+       Posicion    -> dónde se ancla la imagen: arriba, abajo, centro, izquierda, derecha
+                      (combinables: "arriba derecha") o porcentajes "50% 20%"
+       Oscuridad   -> 0 a 100: intensidad del velo oscuro sobre la imagen (por defecto 88) */
+  const POS = { arriba: 'top', abajo: 'bottom', centro: 'center', izquierda: 'left', derecha: 'right' };
+
+  function posicionCss(v) {
+    const partes = norm(v).split(/[\s,]+/).filter(Boolean)
+      .map(p => POS[p] || (/^-?\d+(\.\d+)?%?$/.test(p) ? (p.endsWith('%') ? p : p + '%') : ''))
+      .filter(Boolean);
+    return partes.length ? partes.slice(0, 2).join(' ') : '';
+  }
+
   function aplicarFondos(fondos, filas) {
     fondos.forEach(el => {
       const clave = norm(el.dataset.fondo);
       const fila = filas
-        .filter(r => norm(r.pagina) === clave && tipoSeccion(r.seccion) === 'fondo' && r.imagen && esVisible(r))
+        .filter(r => norm(r.pagina) === clave && tipoSeccion(r.seccion) === 'fondo' && esVisible(r))
         .sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0))[0];
       if (!fila) return;
+
+      /* Textos */
+      const poner = (selector, valor) => {
+        const nodo = el.querySelector(selector);
+        if (nodo && clean(valor)) nodo.textContent = clean(valor);
+      };
+      poner('.sobrelinea', fila.etiqueta);
+      poner('h1', fila.titulo);
+      poner('p', fila.descripcion);
+
+      /* Imagen de fondo */
+      if (!clean(fila.imagen)) return;
       el.style.setProperty('--fondo', cssUrl(urlImagen(fila.imagen, 1800)));
+      const pos = posicionCss(fila.posicion);
+      if (pos) el.style.setProperty('--fondo-pos', pos);
+      const osc = parseFloat(String(fila.oscuridad || '').replace(',', '.'));
+      if (!isNaN(osc)) {
+        const a = Math.min(Math.max(osc, 0), 100) / 100;
+        el.style.setProperty('--velo-a', a.toFixed(2));
+        el.style.setProperty('--velo-b', Math.max(a - 0.33, 0).toFixed(2));
+      }
       el.classList.add('con-fondo');
     });
   }
