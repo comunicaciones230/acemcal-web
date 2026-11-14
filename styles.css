@@ -740,3 +740,7 @@ details > *:not(summary) {
 
 .persona-inicial { display: flex; align-items: center; justify-content: center; margin: 0 auto; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 2.2rem; color: var(--suave); }
 .persona-foto { display: block; margin-left: auto; margin-right: auto; }
+
+.persona .correo { margin: .35rem 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+.persona .correo a { color: var(--suave); text-decoration: underline; }
+.persona .correo a:hover { color: inherit; }
