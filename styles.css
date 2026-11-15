@@ -868,3 +868,20 @@ strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
   background-position:left top;
   background-repeat:repeat;
 }
+
+/* ========================================
+   ZONA DE MIEMBROS: aplicación de puntos incrustada
+======================================== */
+.consulta-puntos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2rem;align-items:start}
+.consulta-texto h2{margin-top:0}
+.pasos-consulta{margin:1rem 0 1.2rem;padding-left:1.3rem;line-height:1.7}
+.pasos-consulta li{margin-bottom:.35rem}
+.nota-consulta{font-size:.92rem;color:var(--suave)}
+.marco-app{background:#fff;border:1px solid #dce5ef;border-radius:22px;box-shadow:0 10px 30px rgba(6,6,79,.10);overflow:hidden;min-height:200px}
+.marco-app iframe{display:block;width:100%;height:680px;border:0}
+.aviso-app{margin:0;padding:3rem 1.5rem;text-align:center;color:var(--suave)}
+@media(max-width:850px){
+  .consulta-puntos{grid-template-columns:1fr}
+  .marco-app iframe{height:760px}
+}
+
