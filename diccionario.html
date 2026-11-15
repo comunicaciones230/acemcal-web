@@ -2,6 +2,8 @@
 <header class="barra"><div class="envoltura"><a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a><nav aria-label="Principal"><a href="quienes-somos.html">Quiénes somos</a><a href="equipo.html">Equipo</a><a href="comites.html">Comités</a><a href="que-hacemos.html">Qué hacemos</a><a href="afiliaciones.html">Afiliaciones</a><a href="actividades.html">Actividades</a><a href="instruyete.html" aria-current="page">Instrúyete</a><a href="contacto.html">Contacto</a></nav></div></header>
 <main><div class="titulo-pagina" data-fondo="diccionario"><div class="envoltura"><span class="etiqueta">INSTRÚYETE CON ACEMCAL</span><h1>Diccionario médico</h1><p>Porque para aprender Medicina, primero debemos comprender su lenguaje.</p><nav class="subnav" aria-label="Secciones de Instrúyete"><a href="instruyete.html">Inicio</a><a href="biblioteca.html">Biblioteca</a><a href="diccionario.html" aria-current="page">Diccionario</a><a href="conoce.html">ACEMCAL y ASCEMCOL</a><a href="preguntas.html">Preguntas</a><a href="investiga.html">Investiga</a><a href="practica.html">Práctica</a><a href="oportunidades.html">Oportunidades</a></nav></div></div>
 
+  <div class="cuerpo-pagina">
+
   <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = diccionario) -->
   <section class="seccion-tarjetas">
     <div class="envoltura">
@@ -15,7 +17,9 @@
 <div class="termino"><h3>IMC — Índice de masa corporal</h3><p>Indicador que relaciona el peso y la estatura mediante el cálculo peso (kg) / estatura² (m²).</p></div>
 <div class="termino"><h3> SNC — Sistema nervioso central</h3><p>Conjunto formado por el encéfalo y la médula espinal.</p></div>
 <div class="termino"><h3>TA — Tensión arterial</h3><p>Expresión utilizada para referirse a la presión que ejerce la sangre sobre las paredes arteriales.</p></div>
-</div><p id="sin-resultados" hidden>No encontramos coincidencias. Puedes sugerir esta palabra para incluirla en una próxima actualización.</p><div class="panel-info"><strong>Importante</strong><p>Las definiciones son orientativas y tienen fines educativos. Las siglas pueden variar según el contexto clínico; verifica siempre su significado en la fuente o documento correspondiente.</p></div></div></section></main>
+</div><p id="sin-resultados" hidden>No encontramos coincidencias. Puedes sugerir esta palabra para incluirla en una próxima actualización.</p><div class="panel-info"><strong>Importante</strong><p>Las definiciones son orientativas y tienen fines educativos. Las siglas pueden variar según el contexto clínico; verifica siempre su significado en la fuente o documento correspondiente.</p></div></div></section>
+  </div>
+  </main>
 <footer><div class="envoltura"><p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p><div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div></div></footer>
 <script>const filtro=document.getElementById('filtro-diccionario');const entradas=[...document.querySelectorAll('#entradas-diccionario .termino')];const sinResultados=document.getElementById('sin-resultados');filtro.addEventListener('input',()=>{const q=filtro.value.trim().toLocaleLowerCase('es');let visibles=0;entradas.forEach(e=>{const coincide=e.textContent.toLocaleLowerCase('es').includes(q);e.hidden=!coincide;if(coincide)visibles++;});sinResultados.hidden=visibles!==0;});</script><script src="app.js?v=20261115" defer></script>
 <script src="config.js?v=20261115" defer></script>
