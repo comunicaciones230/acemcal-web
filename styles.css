@@ -980,3 +980,23 @@ strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
 .inscripcion-centro .resultado-puntos{text-align:center}
 .inscripcion-centro .msg-puntos{font-size:1.05rem;line-height:1.55}
 .inscripcion-centro .aviso-app{text-align:center}
+
+/* ========================================
+   CONTACTO: tarjetas (correo institucional, soporte y ubicación)
+======================================== */
+.contacto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;align-items:stretch}
+.contacto-tarjeta{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:1.5rem;background:#fff;border:1px solid var(--borde);border-top:5px solid var(--cielo);border-radius:18px;box-shadow:var(--sombra);transition:transform .2s ease,box-shadow .2s ease}
+.contacto-tarjeta:nth-child(2){border-top-color:var(--lima)}
+.contacto-tarjeta:nth-child(3){border-top-color:var(--sol)}
+.contacto-tarjeta:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+.contacto-tarjeta h3{margin:0 0 .5rem;font-size:1.15rem}
+.contacto-tarjeta p{margin:0 0 1rem;color:var(--suave);font-size:.96rem;line-height:1.6}
+.contacto-dato{display:block;max-width:100%;margin-bottom:1.2rem;font-weight:700;color:var(--marino);font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere;text-decoration:none}
+a.contacto-dato:hover{text-decoration:underline}
+.contacto-acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+.contacto-acciones .boton{margin:0;padding:.65rem 1.15rem;font:inherit;font-size:.92rem;font-weight:600;border:0;border-radius:999px;cursor:pointer}
+.contacto-acciones .boton.claro{box-shadow:inset 0 0 0 2px var(--marino)}
+.contacto-aviso{margin:1.2rem auto 0;max-width:max-content;padding:.7rem 1.2rem;border-radius:999px;background:var(--marino);color:#fff;font-size:.95rem;text-align:center}
+.contacto-aviso[hidden]{display:none}
+@media(max-width:900px){.contacto-grid{grid-template-columns:1fr 1fr}.contacto-tarjeta:nth-child(3){grid-column:1/-1}}
+@media(max-width:560px){.contacto-grid{grid-template-columns:1fr}}

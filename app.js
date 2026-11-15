@@ -583,6 +583,12 @@
         if (d.correo) a.href = 'mailto:' + d.correo;
       });
 
+      texto('[data-dato="correo2"]', d.correoSecundario);
+
+      document.querySelectorAll('a[data-dato="correo2"]').forEach(function (a) {
+        if (d.correoSecundario) a.href = 'mailto:' + d.correoSecundario;
+      });
+
       texto('[data-dato="telefono"]', d.telefono);
 
       document.querySelectorAll('a[data-dato="telefono"]').forEach(function (a) {

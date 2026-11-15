@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto | ACEMCAL</title>
-<meta name="description" content="Correo, teléfono y ubicación de ACEMCAL en la Universidad de Caldas.">
+<meta name="description" content="Correos de contacto y ubicación de ACEMCAL en la Universidad de Caldas.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -26,8 +26,8 @@
       <a href="afiliaciones.html">Afiliaciones</a>
       <a href="actividades.html">Actividades</a>
       <a href="instruyete.html">Instrúyete</a>
-      <a href="contacto.html" aria-current="page">Contacto</a>
       <a href="miembros.html">Miembros</a>
+      <a href="contacto.html" aria-current="page">Contacto</a>
     </nav>
   </div>
 </header>
@@ -52,20 +52,42 @@
 
   <section>
     <div class="envoltura">
-      <dl class="datos">
-        <div>
-          <dt>Correo</dt>
-          <dd><a href="mailto:acemcal@ucaldas.edu.co" data-dato="correo">acemcal@ucaldas.edu.co</a></dd>
-        </div>
-        <div>
-          <dt>Teléfono</dt>
-          <dd><a href="tel:+573054281946" data-dato="telefono">305 428 1946</a></dd>
-        </div>
-        <div>
-          <dt>Dónde estamos</dt>
-          <dd><span data-dato="ubicacion">Facultad de Ciencias para la Salud, Universidad de Caldas, segundo piso.</span><br><span data-dato="direccion">Carrera 25 n.º 48-57, Manizales, Caldas, Colombia.</span></dd>
-        </div>
-      </dl>
+      <div class="contacto-grid">
+
+        <article class="contacto-tarjeta">
+          <div class="tarjeta-icono" aria-hidden="true">✉️</div>
+          <h3>Correo institucional</h3>
+          <p>Para vincularte a ACEMCAL, proponer una actividad o hacer cualquier consulta.</p>
+          <a class="contacto-dato" href="mailto:acemcal@ucaldas.edu.co" data-dato="correo">acemcal@ucaldas.edu.co</a>
+          <div class="contacto-acciones">
+            <a class="boton" href="mailto:acemcal@ucaldas.edu.co">Escribir</a>
+            <button type="button" class="boton claro" data-copiar="acemcal@ucaldas.edu.co">Copiar correo</button>
+          </div>
+        </article>
+
+        <article class="contacto-tarjeta">
+          <div class="tarjeta-icono" aria-hidden="true">🛟</div>
+          <h3>Correo de soporte</h3>
+          <p>Para recibir ayuda con la inscripción, la consulta de puntos o el funcionamiento de la página.</p>
+          <a class="contacto-dato" href="mailto:soporte@acemcal.org" data-dato="correo2">soporte@acemcal.org</a>
+          <div class="contacto-acciones">
+            <a class="boton" href="mailto:soporte@acemcal.org">Escribir</a>
+            <button type="button" class="boton claro" data-copiar="soporte@acemcal.org">Copiar correo</button>
+          </div>
+        </article>
+
+        <article class="contacto-tarjeta">
+          <div class="tarjeta-icono" aria-hidden="true">📍</div>
+          <h3>Dónde estamos</h3>
+          <p><span data-dato="ubicacion">Facultad de Ciencias para la Salud, Universidad de Caldas, segundo piso.</span></p>
+          <span class="contacto-dato"><span data-dato="direccion">Carrera 25 n.º 48-57, Manizales, Caldas, Colombia.</span></span>
+          <div class="contacto-acciones">
+            <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Facultad+de+Ciencias+para+la+Salud+Universidad+de+Caldas+Manizales" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="contacto-aviso" id="contacto-aviso" role="status" aria-live="polite" hidden></p>
     </div>
   </section>
   </div>
@@ -81,5 +103,26 @@
 <script src="app.js?v=20261115b" defer></script>
 <script src="config.js?v=20261115b" defer></script>
 <script src="tarjetas.js?v=20261115b" defer></script>
+
+<script>
+/* Botones "Copiar correo": copian la dirección y avisan con un mensaje breve */
+document.addEventListener('DOMContentLoaded', function () {
+  var aviso = document.getElementById('contacto-aviso'), reloj;
+  document.querySelectorAll('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var correo = b.getAttribute('data-copiar');
+      function listo(ok) {
+        aviso.textContent = ok ? 'Copiamos ' + correo + ' al portapapeles.' : 'No se pudo copiar. Selecciónalo y cópialo manualmente: ' + correo;
+        aviso.hidden = false;
+        clearTimeout(reloj);
+        reloj = setTimeout(function () { aviso.hidden = true; }, 3500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(correo).then(function () { listo(true); }, function () { listo(false); });
+      } else { listo(false); }
+    });
+  });
+});
+</script>
 </body>
 </html>
