@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261115">
+<link rel="stylesheet" href="styles.css?v=20261115b">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
 </header>
 
 <main>
-  <div class="titulo-pagina" data-fondo="inscripcion">
+  <div class="titulo-pagina centrado" data-fondo="inscripcion">
     <div class="envoltura">
       <h1>Inscripción</h1>
       <p>Únete a ACEMCAL como nuevo miembro.</p>
@@ -42,7 +42,7 @@
 
   <div class="cuerpo-pagina">
 
-  <section class="seccion-subnav">
+  <section class="seccion-subnav centrada">
     <div class="envoltura">
       <div class="subnav-miembros">
         <a href="miembros.html">Consultar puntos</a>
@@ -59,16 +59,14 @@
   </section>
 
   <section>
-    <div class="envoltura consulta-puntos">
-      <div class="consulta-texto">
-        <h2>Únete a ACEMCAL</h2>
-        <p>Completa el formulario y recibiremos tu inscripción como nuevo miembro de la asociación.</p>
-        <ol class="pasos-consulta">
-          <li>Escribe tus datos.</li>
-          <li>Acepta el tratamiento de datos.</li>
-          <li>Pulsa <strong>Enviar inscripción</strong>.</li>
-        </ol>
-      </div>
+    <div class="envoltura inscripcion-centro">
+      <h2>Únete a ACEMCAL</h2>
+      <p>Completa el formulario y recibiremos tu inscripción como nuevo miembro de la asociación.</p>
+      <ol class="pasos-fila">
+        <li>Escribe tus datos</li>
+        <li>Acepta el tratamiento de datos</li>
+        <li>Pulsa <strong>Enviar inscripción</strong></li>
+      </ol>
 
       <div class="marco-app marco-form">
         <form id="form-inscripcion" class="form-puntos" novalidate autocomplete="off">
@@ -116,9 +114,9 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261115" defer></script>
-<script src="config.js?v=20261115" defer></script>
-<script src="tarjetas.js?v=20261115" defer></script>
+<script src="app.js?v=20261115b" defer></script>
+<script src="config.js?v=20261115b" defer></script>
+<script src="tarjetas.js?v=20261115b" defer></script>
 
 <script>
 /* Inscripción: envía los datos a la aplicación de Apps Script (URL en config.js) */

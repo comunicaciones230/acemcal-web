@@ -928,3 +928,55 @@ strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
 @media(max-width:850px){.accesos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.accesos{grid-template-columns:1fr}}
 
+
+/* ========================================
+   PORTADA: dos tarjetas de acceso directo (Inscríbete / Consulta tus puntos)
+======================================== */
+.portada-accesos{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:.8rem 0 0}
+.portada .portada-acceso{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.4rem;background:#fff;border:1px solid #dcebf5;border-bottom:5px solid var(--cielo);border-radius:20px;box-shadow:0 10px 28px rgba(6,6,79,.12);text-decoration:none;color:var(--marino);transition:transform .2s ease,box-shadow .2s ease}
+.portada .portada-acceso.inscribirse{border-bottom-color:var(--lima)}
+.portada .portada-acceso.puntos{border-bottom-color:var(--cielo)}
+.portada .portada-acceso:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(6,6,79,.18)}
+.portada .portada-acceso:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.pa-icono{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--bruma);font-size:1.8rem}
+.pa-cuerpo{flex:1;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.pa-titulo{font-family:"Poppins",system-ui,sans-serif;font-size:1.2rem;font-weight:700;color:var(--marino)}
+.pa-texto{font-size:.96rem;line-height:1.45;color:var(--suave)}
+.pa-flecha{flex:none;font-size:1.5rem;font-weight:700;color:var(--marino);transition:transform .2s ease}
+.portada .portada-acceso:hover .pa-flecha{transform:translateX(4px)}
+@media(max-width:640px){
+  .portada-accesos{grid-template-columns:1fr}
+  .portada .portada-acceso{padding:1rem 1.1rem}
+}
+
+/* "¿Qué quieres hacer hoy?" con dos tarjetas */
+.accesos.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.accesos.dos{grid-template-columns:1fr}}
+
+/* ========================================
+   INSCRIPCIÓN: página centrada, con los mismos colores del sitio y de la app de puntos
+======================================== */
+.titulo-pagina.centrado .envoltura{text-align:center}
+.titulo-pagina.centrado p{margin-left:auto;margin-right:auto}
+.seccion-subnav.centrada .envoltura{text-align:center}
+
+.inscripcion-centro{max-width:700px;margin:0 auto;text-align:center}
+.inscripcion-centro h2{margin:0}
+.inscripcion-centro > p{max-width:52ch;margin:.7rem auto 0;color:var(--suave)}
+
+.pasos-fila{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.6rem 0 1.8rem;padding:0;counter-reset:paso}
+.pasos-fila li{counter-increment:paso;margin:0;padding:1rem .8rem;background:#fff;border:1px solid #dce5ef;border-radius:16px;box-shadow:var(--sombra);font-size:.95rem;line-height:1.4;color:var(--texto)}
+.pasos-fila li::before{content:counter(paso);display:grid;place-items:center;width:32px;height:32px;margin:0 auto .6rem;border-radius:50%;background:var(--marino);color:#fff;font-family:"Poppins",system-ui,sans-serif;font-weight:700}
+.pasos-fila li:nth-child(1)::before{background:var(--cielo);color:var(--marino)}
+.pasos-fila li:nth-child(2)::before{background:var(--lima);color:var(--marino)}
+.pasos-fila li:nth-child(3)::before{background:var(--sol);color:var(--marino)}
+@media(max-width:560px){.pasos-fila{grid-template-columns:1fr}}
+
+.inscripcion-centro .marco-form{position:relative;max-width:640px;margin:0 auto;padding:2.2rem 1.6rem 1.6rem;text-align:left}
+.inscripcion-centro .marco-form::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--cielo) 0 40%,var(--lima) 40% 70%,var(--sol) 70% 100%)}
+.inscripcion-centro .check-estado{align-items:flex-start;line-height:1.5}
+.inscripcion-centro .check-estado input{margin-top:.3rem;flex:none}
+.inscripcion-centro .form-puntos .boton{align-self:center;width:100%;max-width:340px;margin:.8rem 0 0;padding:.95rem 1.6rem;text-align:center;font-size:1.05rem}
+.inscripcion-centro .resultado-puntos{text-align:center}
+.inscripcion-centro .msg-puntos{font-size:1.05rem;line-height:1.55}
+.inscripcion-centro .aviso-app{text-align:center}
