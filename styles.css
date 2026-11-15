@@ -885,3 +885,46 @@ strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
   .marco-app iframe{height:760px}
 }
 
+/* Formulario propio de consulta de puntos */
+.form-puntos{display:flex;flex-direction:column;gap:.7rem}
+.form-puntos label{font-weight:600;color:var(--marino)}
+.form-puntos input[type="text"]{width:100%;padding:.85rem 1rem;border:1.5px solid #c9d6e6;border-radius:12px;font:inherit;background:#fff}
+.form-puntos input[type="text"]:focus{outline:3px solid rgba(75,185,232,.35);border-color:var(--cielo)}
+.check-estado{display:flex;align-items:center;gap:.5rem;font-weight:400 !important;color:var(--suave) !important}
+.form-puntos .boton{align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:600}
+.form-puntos .boton:disabled{opacity:.6;cursor:wait}
+.resultado-puntos{margin-top:1.2rem}
+.msg-puntos{margin:0;padding:.9rem 1rem;border-radius:12px;background:#eef7fc;color:var(--marino)}
+.msg-puntos.aviso{background:#fff7dc}
+.res-nombre{margin:0 0 .7rem;font-weight:600;color:var(--marino)}
+.res-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.res-card{display:flex;flex-direction:column;gap:.3rem;padding:1rem;border:1px solid #dce5ef;border-radius:14px;background:#fff}
+.res-titulo{font-size:.85rem;color:var(--suave)}
+.res-valor{font-family:"Poppins",system-ui,sans-serif;font-size:1.5rem;color:var(--marino);line-height:1.2}
+.res-card.ok{border-color:#99cc0b;background:#f4fadf}
+.res-card.no{border-color:#e9b44c;background:#fff7dc}
+.res-card.aviso{background:#eef7fc}
+
+/* Submenú de la Zona de miembros */
+.seccion-subnav{padding:1.2rem 0 0 !important}
+.subnav-miembros{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:999px;background:#eef7fc;border:1px solid #dcebf5}
+.subnav-miembros a{padding:.55rem 1.2rem;border-radius:999px;text-decoration:none;color:var(--suave);font-weight:600;font-size:.95rem}
+.subnav-miembros a[aria-current="page"]{background:var(--marino);color:#fff}
+.subnav-miembros a:not([aria-current]):hover{color:var(--marino)}
+
+/* Formulario de inscripción */
+.marco-form{padding:1.6rem}
+.form-puntos textarea{width:100%;padding:.85rem 1rem;border:1.5px solid #c9d6e6;border-radius:12px;font:inherit;background:#fff;resize:vertical}
+.form-puntos input[type="email"],.form-puntos input[type="tel"]{width:100%;padding:.85rem 1rem;border:1.5px solid #c9d6e6;border-radius:12px;font:inherit;background:#fff}
+.form-puntos textarea:focus,.form-puntos input[type="email"]:focus,.form-puntos input[type="tel"]:focus{outline:3px solid rgba(75,185,232,.35);border-color:var(--cielo)}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.dos-col label{display:block;margin-bottom:.35rem}
+.trampa{position:absolute !important;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:560px){.dos-col{grid-template-columns:1fr}}
+
+/* Accesos rápidos del Inicio */
+.accesos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.accesos .acceso{text-decoration:none;color:inherit}
+@media(max-width:850px){.accesos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.accesos{grid-template-columns:1fr}}
+
