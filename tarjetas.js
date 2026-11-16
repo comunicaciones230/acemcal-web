@@ -218,6 +218,31 @@
   }
 
   /* ---------- Fondos de cabecera ---------- */
+  /* Foto de fondo POR DEFECTO de cada página (clave = valor de data-fondo).
+     Para cambiar la foto de una página, cambia el nombre del archivo (carpeta /imagenes/)
+     o quita la línea para que vuelva a verse con las figuritas médicas.
+     Si en el Sheets hay una fila «Fondo» para esa página, la del Sheets manda. */
+  const FOTO = 'bannerprincipal.jpg';
+  const FONDOS_POR_DEFECTO = {
+    'equipo': FOTO,
+    'comites': FOTO,
+    'que-hacemos': FOTO,
+    'afiliaciones': FOTO,
+    'actividades': FOTO,
+    'instruyete': FOTO,
+    'miembros': FOTO,
+    'contacto': FOTO
+  };
+
+  function aplicarFondosPorDefecto(fondos) {
+    fondos.forEach(el => {
+      const img = FONDOS_POR_DEFECTO[norm(el.dataset.fondo)];
+      if (!img) return;
+      el.style.setProperty('--fondo', cssUrl(urlImagen(img, 1800)));
+      el.classList.add('con-fondo');
+    });
+  }
+
   function aplicarFondos(fondos, filas) {
     fondos.forEach(el => {
       const clave = norm(el.dataset.fondo);
@@ -236,6 +261,9 @@
       .filter(el => el !== document.body);
     const fondos = Array.from(document.querySelectorAll('[data-fondo]'));
     if (!zonas.length && !fondos.length) return;
+
+    /* 0) Foto de cabecera por defecto, al instante (antes de esperar al Sheets) */
+    aplicarFondosPorDefecto(fondos);
 
     /* 1) Pintar YA el respaldo de datos.json: la página nunca se queda en "Cargando…" */
     const data = zonas.length
