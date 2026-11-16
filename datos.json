@@ -5,7 +5,7 @@
   "direccion": "Carrera 25 # 48-57, Manizales, Caldas, Colombia.",
   "hojaActividades": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=0&single=true&output=csv",
   "actividades": [],
-  "hojaCronograma": "",
+  "hojaCronograma": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1761857862&single=true&output=csv",
   "cronograma": [],
   "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1808552499&single=true&output=csv",
   "equipo": [],
@@ -28,7 +28,7 @@
     {
       "sigla": "IFMSA",
       "nombre": "International Federation of Medical Students' Associations",
-      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. ACEMCAL mantiene su afiliación a la IFMSA.",
+      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. ACEMCAL mantiene su afiliación a la IFMSA, a través de la ASCEMCOL, con ellas se coordinan los intercambios en Investigación o Profesionales.",
       "categoria": "Organizaciones"
     },
     {
