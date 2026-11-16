@@ -231,6 +231,7 @@
     'que-hacemos': FOTO,
     'afiliaciones': '/asambleageneral2025.jpg',
     'actividades': '/ActividadesSM.jpg',
+    'cronograma': '/ActividadesSM.jpg',
     'instruyete': FOTO,
     'miembros': '/CUMIS2025.jpg',
     'contacto': FOTO
@@ -356,7 +357,7 @@
     document.addEventListener('click', e => {
       if (barra.classList.contains('menu-abierto') && !barra.contains(e.target)) estado(false);
     });
-    window.matchMedia('(min-width:1181px)').addEventListener('change', e => { if (e.matches) estado(false); });
+    window.matchMedia('(min-width:1241px)').addEventListener('change', e => { if (e.matches) estado(false); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();

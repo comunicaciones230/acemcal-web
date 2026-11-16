@@ -1020,7 +1020,7 @@ a.contacto-dato:hover{text-decoration:underline}
 nav{gap:.3rem 1rem}
 .menu-boton{display:none}
 
-@media (max-width:1180px){
+@media (max-width:1240px){
   .barra{position:sticky;top:0;z-index:50}
   .barra .envoltura{flex-direction:row !important;flex-wrap:wrap;justify-content:space-between !important;align-items:center !important}
   .menu-boton{
@@ -1055,3 +1055,101 @@ nav{gap:.3rem 1rem}
   .barra nav a:hover{background:#eef7fc;color:var(--marino)}
   .barra nav a[aria-current="page"]{background:var(--marino);color:#fff}
 }
+
+/* ========================================================================
+   ACTUALIZACIÓN 16 · Menú en botones redondeados con submenús desplegables
+   ======================================================================== */
+.barra .envoltura{width:min(1360px,100% - 2rem)}
+.barra nav{gap:.25rem}
+.barra nav > a,
+.barra .nav-item{
+  display:inline-flex;align-items:center;border-radius:999px;
+  border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.barra nav > a{padding:.45rem .8rem;font-size:.93rem;font-weight:600;text-decoration:none;color:var(--suave)}
+.barra nav > a:hover,
+.barra .nav-item:hover{background:var(--bruma);border-color:#cfe9f6;color:var(--marino)}
+.barra nav > a[aria-current="page"],
+.barra .nav-item.activo,
+.barra .nav-item:has(> a[aria-current="page"]){
+  background:var(--marino);border-color:var(--marino);color:#fff;
+  box-shadow:0 4px 12px rgba(6,6,79,.25);
+}
+.barra nav > a[aria-current="page"]{text-decoration:none;color:#fff}
+.barra .nav-item{position:relative}
+.barra .nav-item > a{
+  padding:.45rem .2rem .45rem .8rem;font-size:.93rem;font-weight:600;text-decoration:none !important;color:inherit;
+}
+.barra .nav-item:not(.activo):not(:has(> a[aria-current="page"])) > a{color:var(--suave)}
+.barra .nav-item:hover > a{color:var(--marino)}
+.barra .nav-item.activo > a,
+.barra .nav-item:has(> a[aria-current="page"]) > a{color:#fff}
+.sub-boton{
+  border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;
+  padding:.45rem .65rem .45rem .2rem;border-radius:999px;line-height:1;font-size:.8rem;
+}
+.barra .nav-item:not(.activo) .sub-boton{color:var(--suave)}
+.sub-boton span{display:inline-block;transition:transform .2s}
+.nav-item.abierto .sub-boton span{transform:rotate(180deg)}
+.sub-boton:focus-visible,.barra nav a:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px}
+
+.submenu{
+  display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:240px;z-index:60;
+  padding:.45rem;background:#fff;border:1px solid #dcebf5;border-radius:18px;
+  box-shadow:0 18px 40px rgba(6,6,79,.16);
+}
+.submenu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.submenu::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,var(--cielo),var(--lima),var(--sol))}
+.nav-item.abierto .submenu{display:block}
+.barra .submenu a{
+  display:block;padding:.6rem .95rem;border-radius:12px;font-size:.93rem;font-weight:500;
+  color:var(--texto) !important;text-decoration:none !important;white-space:nowrap;
+}
+.barra .submenu a:hover{background:var(--bruma);color:var(--marino) !important}
+.barra .submenu a[aria-current="page"]{background:var(--marino);color:#fff !important;font-weight:600}
+
+@media (max-width:1240px){
+  .barra nav > a,.barra .nav-item{display:flex;border-radius:14px}
+  .barra .nav-item{flex-wrap:wrap}
+  .barra .nav-item > a{flex:1;padding:.8rem 1rem}
+  .sub-boton{padding:.8rem 1.1rem}
+  .submenu{position:static;flex-basis:100%;min-width:0;margin:0 .4rem .5rem;box-shadow:none;border-radius:14px;background:#f8fcfe}
+  .submenu::before{display:none}
+  .barra .submenu a{white-space:normal}
+  .barra .nav-item:hover{background:transparent;border-color:transparent}
+  .barra .nav-item.activo:hover,.barra .nav-item:has(> a[aria-current="page"]):hover{background:var(--marino)}
+}
+
+/* Botones de sección dentro de las páginas (subnav): redondos y con los mismos colores */
+nav.subnav{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}
+nav.subnav a{
+  display:inline-block;padding:.5rem 1.05rem;border:1.5px solid #cfe9f6;border-radius:999px;
+  background:#fff;color:var(--marino);font-weight:600;font-size:.92rem;text-decoration:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+nav.subnav a:hover{background:var(--bruma);border-color:var(--cielo);transform:translateY(-1px);box-shadow:0 6px 14px rgba(6,6,79,.1)}
+nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--marino);color:#fff;text-decoration:none}
+.titulo-pagina.con-fondo nav.subnav a:not([aria-current]){background:rgba(255,255,255,.92)}
+
+/* Caja de «Próximas actividades» */
+.caja-proximas{
+  position:relative;overflow:hidden;padding:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(135deg,#EEF7FC 0%,#F3FAE0 100%);
+  border:2px solid #cfe9f6;border-radius:26px;box-shadow:var(--sombra);
+}
+.caja-proximas::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(90deg,var(--cielo),var(--lima),var(--sol))}
+.caja-proximas-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin:.4rem 0 1.1rem}
+.caja-proximas-cab h2{margin:0}
+.boton-pill{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.2rem;border-radius:999px;
+  background:var(--marino);color:#fff !important;font-weight:600;font-size:.93rem;text-decoration:none;
+  box-shadow:0 6px 16px rgba(6,6,79,.22);transition:transform .15s,background .2s;
+}
+.boton-pill:hover{background:#12127a;transform:translateY(-2px)}
+.caja-proximas .tabla-caja{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(6,6,79,.06)}
+.caja-proximas th{background:var(--marino)}
+.caja-proximas th:first-child{border-top-left-radius:16px}
+.caja-proximas th:last-child{border-top-right-radius:16px}
+.caja-proximas tbody tr:nth-child(even) td{background:#F8FCFE}

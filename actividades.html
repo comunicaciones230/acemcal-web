@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261116a">
+<link rel="stylesheet" href="styles.css?v=20261116b">
 </head>
 <body>
 
@@ -32,12 +32,14 @@
     </nav>
   </div>
 </header>
+<script src="menu.js?v=20261116b"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="actividades">
     <div class="envoltura">
       <h1>Actividades</h1>
       <p>Nuestras próximas actividades y los eventos en los que hemos participado.</p>
+      <nav class="subnav" aria-label="Secciones de Actividades"><a href="actividades.html" aria-current="page">Actividades</a><a href="cronograma.html">📅 Cronograma</a></nav>
     </div>
   </div>
 
@@ -53,7 +55,8 @@
 
   <section>
     <div class="envoltura">
-      <h2>Próximas actividades</h2>
+      <div class="caja-proximas">
+      <div class="caja-proximas-cab"><h2>Próximas actividades</h2><a class="boton-pill" href="cronograma.html">📅 Ver cronograma</a></div>
       <div class="tabla-caja">
         <table>
           <thead>
@@ -63,6 +66,7 @@
             <tr><td>Por definir</td><td>Pronto publicaremos aquí el cronograma.</td><td>Por definir</td><td></td></tr>
           </tbody>
         </table>
+      </div>
       </div>
     </div>
   </section>
@@ -85,8 +89,8 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116a" defer></script>
-<script src="config.js?v=20261116a" defer></script>
-<script src="tarjetas.js?v=20261116a" defer></script>
+<script src="app.js?v=20261116b" defer></script>
+<script src="config.js?v=20261116b" defer></script>
+<script src="tarjetas.js?v=20261116b" defer></script>
 </body>
 </html>
