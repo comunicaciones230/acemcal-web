@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actividades | ACEMCAL</title>
-<meta name="description" content="Nuestras próximas actividades y los eventos en los que hemos participado.">
+<meta name="description" content="Lo que viene en ACEMCAL y los eventos en los que hemos participado.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261116b">
+<link rel="stylesheet" href="styles.css?v=20261116c">
 </head>
 <body>
 
@@ -32,13 +32,13 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261116b"></script>
+<script src="menu.js?v=20261116c"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="actividades">
     <div class="envoltura">
       <h1>Actividades</h1>
-      <p>Nuestras próximas actividades y los eventos en los que hemos participado.</p>
+      <p>Lo que viene en ACEMCAL y los eventos en los que hemos participado.</p>
       <nav class="subnav" aria-label="Secciones de Actividades"><a href="actividades.html" aria-current="page">Actividades</a><a href="cronograma.html">📅 Cronograma</a></nav>
     </div>
   </div>
@@ -53,27 +53,23 @@
   </section>
 
 
+  <!-- 1) CRONOGRAMA: se llena solo desde la pestaña «cronograma» del Google Sheets (proximas.js) -->
   <section>
     <div class="envoltura">
       <div class="caja-proximas">
-      <div class="caja-proximas-cab"><h2>Próximas actividades</h2><a class="boton-pill" href="cronograma.html">📅 Ver cronograma</a></div>
-      <div class="tabla-caja">
-        <table>
-          <thead>
-            <tr><th>Fecha</th><th>Actividad</th><th>Lugar</th><th>Póster</th></tr>
-          </thead>
-          <tbody id="cronograma">
-            <tr><td>Por definir</td><td>Pronto publicaremos aquí el cronograma.</td><td>Por definir</td><td></td></tr>
-          </tbody>
-        </table>
-      </div>
+        <div class="caja-proximas-cab"><h2>Próximas actividades</h2><a class="boton-pill" href="cronograma.html">📅 Ver cronograma completo</a></div>
+        <div id="proximas">
+          <p class="prox-vacio">Pronto publicaremos aquí las próximas actividades. Mientras tanto, puedes revisar el cronograma completo.</p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 2) PARTICIPACIÓN Y PROYECCIÓN: sigue leyendo la hoja de actividades (app.js) -->
   <section class="fondo">
     <div class="envoltura">
-      <h2>Eventos, participación y proyección</h2>
+      <h2>Participación y proyección</h2>
+      <p class="texto">Los eventos en los que hemos participado y las actividades con las que proyectamos a ACEMCAL, con sus fotos y descripciones. Toca una foto para leer su descripción.</p>
       <div id="galeria">
         <p class="texto">Aquí compartiremos los eventos en los que hemos participado y nuestra proyección, con sus fotos y descripciones.</p>
       </div>
@@ -89,8 +85,10 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116b" defer></script>
-<script src="config.js?v=20261116b" defer></script>
-<script src="tarjetas.js?v=20261116b" defer></script>
+<script src="app.js?v=20261116c" defer></script>
+<script src="config.js?v=20261116c" defer></script>
+<script src="colores.js?v=20261116c" defer></script>
+<script src="proximas.js?v=20261116c" defer></script>
+<script src="tarjetas.js?v=20261116c" defer></script>
 </body>
 </html>

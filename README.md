@@ -10,7 +10,12 @@ Foto/Imagen: nombre de archivo en `imagenes/` o enlace de Google Drive. En texto
 ## Cronograma (calendario) · actualización 16
 Crea en el mismo Google Sheets una pestaña llamada `cronograma`, publícala (Archivo → Compartir → Publicar en la web → esa pestaña → CSV) y pega el enlace en `datos.json`, en `"hojaCronograma"`.
 Encabezados de la fila 1 (el orden no importa): **Fecha | Fecha fin (opcional) | Hora | Actividad | Comité | Lugar | Descripción | Imagen | Color (opcional)**.
-Fechas válidas: `17/11/2026`, `2026-11-17` o `17 de noviembre de 2026`. Colores por comité: se editan al inicio de `calendario.js` (o escribe un color `#RRGGBB` en la columna Color).
+Fechas válidas: `17/11/2026`, `2026-11-17` o `17 de noviembre de 2026`. Colores por comité: se editan SOLO en `colores.js` (o escribe un color `#RRGGBB` en la columna Color). Los usan el calendario y la lista de próximas actividades.
+
+## Página Actividades · actualización 17
+- **Próximas actividades** (arriba) se llena sola con la pestaña `cronograma`: muestra lo que tenga fecha de hoy en adelante, ordenado por fecha. Lo que ya pasó desaparece de ahí sin borrarlo de la hoja.
+- **Participación y proyección** (abajo) sigue leyendo la hoja de actividades (`hojaActividades`, con foto y descripción). Columna Tipo: `Participación` o `Proyección`; si queda vacía se toma como Participación. Las filas con Tipo `Próxima` ya no se muestran: esas actividades se escriben en `cronograma`.
+- Archivos: `proximas.js` (lista de próximas), `colores.js` (colores por comité), `app.js` (participación y proyección).
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

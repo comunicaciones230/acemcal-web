@@ -47,9 +47,10 @@
       (dia >= 1 && dia <= 31 ? dia : 0);
   }
 
+  /* Las próximas actividades ahora salen del cronograma (proximas.js).
+     En la hoja de actividades solo se ignoran las filas marcadas «Próxima». */
   function esProxima(a) {
-    var t = norm(a.tipo);
-    return t === '' || t.indexOf('proxim') === 0;
+    return norm(a.tipo).indexOf('proxim') === 0;
   }
 
   function texto(selector, valor) {
@@ -165,12 +166,6 @@
         contenedor.appendChild(document.createTextNode(p));
       }
     });
-  }
-
-  function celda(tr, valor) {
-    var td = document.createElement('td');
-    td.textContent = valor || '';
-    tr.appendChild(td);
   }
 
   /* TARJETAS DE ACTIVIDADES CON DESCRIPCIÓN DESPLEGABLE */
@@ -298,12 +293,6 @@
       a.clave = claveFecha(a.fecha);
     });
 
-    var proximas = lista.filter(esProxima).sort(function (a, b) {
-      var ka = a.clave || Infinity;
-      var kb = b.clave || Infinity;
-      return ka === kb ? a.orden - b.orden : ka - kb;
-    });
-
     var realizadas = lista.filter(function (a) {
       return !esProxima(a);
     }).sort(function (a, b) {
@@ -311,62 +300,6 @@
         ? b.orden - a.orden
         : b.clave - a.clave;
     });
-
-    // Cronograma: solo actividades próximas.
-    var cuerpo = document.getElementById('cronograma');
-
-    if (cuerpo && proximas.length) {
-      cuerpo.textContent = '';
-
-      proximas.forEach(function (a) {
-        var tr = document.createElement('tr');
-
-        celda(tr, a.fecha);
-
-        celda(tr, a.actividad);
-        celda(tr, a.lugar);
-
-        // Columna de imagen: cuadro del ancho de la celda; al hacer clic se abre completa
-        var tdImg = document.createElement('td');
-        tdImg.className = 'celda-imagen';
-
-        if (a.imagen) {
-          var enlace = document.createElement('a');
-          enlace.href = urlImagen(a.imagen).replace(/&sz=w\d+/, '&sz=w2000');
-          enlace.target = '_blank';
-          enlace.rel = 'noopener';
-          enlace.title = 'Abrir imagen completa';
-
-          var im = document.createElement('img');
-          im.className = 'imagen-actividad';
-          im.src = urlImagen(a.imagen);
-          im.alt = 'Imagen de ' + (a.actividad || 'la actividad');
-          im.loading = 'lazy';
-          im.onerror = function () {
-            // 1.º reintenta sin la carpeta imagenes/ (por si el archivo está en la raíz)
-            var u = this.getAttribute('src') || '';
-            if (!this.dataset.reintento && u.indexOf('imagenes/') === 0) {
-              this.dataset.reintento = '1';
-              this.src = u.slice('imagenes/'.length);
-              enlace.href = this.src;
-              return;
-            }
-            // 2.º muestra aviso visible con la ruta que no se encontró
-            var aviso = document.createElement('small');
-            aviso.textContent = 'Imagen no encontrada: ' + a.imagen;
-            aviso.style.color = '#b00020';
-            enlace.replaceWith(aviso);
-          };
-
-          enlace.appendChild(im);
-          tdImg.appendChild(enlace);
-        }
-
-        tr.appendChild(tdImg);
-
-        cuerpo.appendChild(tr);
-      });
-    }
 
     // Galería: actividades realizadas.
     var galeria = document.getElementById('galeria');
@@ -378,7 +311,7 @@
       var grupos = {};
 
       realizadas.forEach(function (a) {
-        var clave = a.tipo.trim();
+        var clave = a.tipo.trim() || 'Participación';
 
         if (!grupos[clave]) {
           grupos[clave] = [];
@@ -603,10 +536,7 @@
       texto('[data-dato="ubicacion"]', d.ubicacion);
       texto('[data-dato="direccion"]', d.direccion);
 
-      if (
-        document.getElementById('cronograma') ||
-        document.getElementById('galeria')
-      ) {
+      if (document.getElementById('galeria')) {
         obtenerLista(
           d.hojaActividades,
           d.actividades,

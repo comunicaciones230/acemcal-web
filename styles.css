@@ -1153,3 +1153,48 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
 .caja-proximas th:first-child{border-top-left-radius:16px}
 .caja-proximas th:last-child{border-top-right-radius:16px}
 .caja-proximas tbody tr:nth-child(even) td{background:#F8FCFE}
+
+/* ========================================
+   PRÓXIMAS ACTIVIDADES (actividades.html · proximas.js)
+   Tarjetas que salen de la pestaña «cronograma».
+======================================== */
+.prox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:1rem;align-items:start}
+.prox-card{
+  display:flex;gap:.9rem;padding:.9rem;background:#fff;border:1.5px solid #dcebf5;
+  border-left:6px solid var(--c,#4BB9E8);border-radius:16px;box-shadow:0 4px 14px rgba(6,6,79,.06);
+  transition:box-shadow .2s,transform .15s;
+}
+.prox-card[hidden]{display:none}
+.prox-card:hover{box-shadow:var(--sombra-hover);transform:translateY(-2px)}
+.prox-fecha{
+  flex:0 0 74px;align-self:flex-start;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:.55rem .3rem;border-radius:12px;text-align:center;line-height:1.1;
+}
+.prox-fecha b{font-family:Poppins,sans-serif;font-size:1.35rem;font-weight:700;overflow-wrap:anywhere}
+.prox-fecha span{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:.15rem}
+.prox-cuerpo{min-width:0;flex:1}
+.prox-fila{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.35rem}
+.prox-etiqueta{display:inline-block;padding:.12rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+.prox-ahora{display:inline-block;padding:.12rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--sol);color:#1B1B3A}
+.prox-card h3{font-family:Poppins,sans-serif;font-size:1.02rem;line-height:1.3;margin:0 0 .4rem;color:var(--marino);overflow-wrap:anywhere}
+.prox-meta{display:flex;flex-direction:column;gap:.15rem;margin:0;font-size:.88rem;color:var(--suave)}
+.prox-extra{display:none;margin-top:.6rem}
+.prox-card.abierta .prox-extra{display:block}
+.prox-desc{margin:0 0 .6rem;font-size:.92rem;color:var(--texto)}
+.prox-img img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:var(--bruma)}
+.prox-mas,.prox-todas{
+  font:inherit;font-weight:600;cursor:pointer;color:var(--marino);background:transparent;border:0;
+}
+.prox-mas{margin-top:.55rem;padding:0;font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+.prox-mas:hover{color:#12127a}
+.prox-todas{
+  display:block;margin:1.1rem auto 0;padding:.55rem 1.3rem;border:1.5px solid #cfe9f6;border-radius:999px;background:#fff;font-size:.92rem;
+  transition:background .2s,transform .15s;
+}
+.prox-todas:hover{background:var(--bruma);transform:translateY(-1px)}
+.prox-mas:focus-visible,.prox-todas:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px}
+.prox-vacio{margin:0;padding:1rem 1.2rem;background:#fff;border:1.5px dashed #cfe9f6;border-radius:14px;color:var(--suave)}
+@media (max-width:480px){
+  .prox-card{padding:.75rem;gap:.7rem}
+  .prox-fecha{flex-basis:62px}
+}

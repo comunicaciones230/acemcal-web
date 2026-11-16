@@ -7,25 +7,9 @@
   var raiz = document.getElementById('cal-grid');
   if (!raiz) return;
 
-  /* ====== COLORES POR COMITÉ (se editan aquí; también se puede escribir un color en la columna «Color» del Sheets) ====== */
-  var COLORES = {
-    'ascemcol': '#292960',
-    'acemcal':  '#292960',
-    'scope':    '#197FC0',   /* CPRII-SCOPE */
-    'score':    '#354091',
-    'scome':    '#5E8EAB',   /* CPEM-SCOME */
-    'cepedec':  '#CFAA04',   /* CPEDEC / OLEDEC */
-    'oledec':   '#CFAA04',
-    'scoph':    '#EC8400',   /* CPAIS-SCOPH */
-    'scora':    '#BD1C1E',
-    'scorp':    '#4C9334',
-    'cbd':      '#181611',
-    'decos':    '#78763B',
-    'dpm':      '#2D9280',
-    'dsm':      '#9932CC'
-  };
-  var ALIAS = { 'cpedec': 'cepedec', 'cpriiscope': 'scope', 'cpemscome': 'scome', 'cpaisscoph': 'scoph' };
-  var COLOR_BASE = '#4BB9E8';
+  /* ====== COLORES POR COMITÉ: se editan en colores.js ====== */
+  var CC = window.ACEMCAL_COMITES || { colores: {}, alias: {}, base: '#4BB9E8' };
+  var COLORES = CC.colores, ALIAS = CC.alias, COLOR_BASE = CC.base;
   var DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var MESES_N = {};
