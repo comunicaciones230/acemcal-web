@@ -1000,3 +1000,14 @@ a.contacto-dato:hover{text-decoration:underline}
 .contacto-aviso[hidden]{display:none}
 @media(max-width:900px){.contacto-grid{grid-template-columns:1fr 1fr}.contacto-tarjeta:nth-child(3){grid-column:1/-1}}
 @media(max-width:560px){.contacto-grid{grid-template-columns:1fr}}
+
+/* ========================================
+   CABECERAS CON FOTO (titulo-pagina.con-fondo): más altas para que la foto respire,
+   encuadre centrado en los rostros y la línea azul divisoria se conserva.
+======================================== */
+.titulo-pagina.con-fondo{
+  padding:clamp(3.5rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4.5rem);
+  background-position:center 35% !important;
+}
+.titulo-pagina.con-fondo h1{color:#fff}
+.titulo-pagina.con-fondo p{color:#e5f3fb}
