@@ -1,5 +1,5 @@
 /* ACEMCAL | Colores oficiales por comité.
-   ÚNICO lugar donde se editan. Lo usan el calendario (cronograma.html)
+   ÚNICO lugar donde se editan. Lo usan el calendario (actividades.html)
    y la lista de «Próximas actividades» (actividades.html).
    También se puede escribir un color #RRGGBB en la columna «Color» del Sheets. */
 window.ACEMCAL_COMITES = {

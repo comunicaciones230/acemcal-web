@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actividades | ACEMCAL</title>
-<meta name="description" content="Lo que viene en ACEMCAL y los eventos en los que hemos participado.">
+<meta name="description" content="Próximas actividades y calendario de ACEMCAL por comité.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261116d">
+<link rel="stylesheet" href="styles.css?v=20261116e">
+<link rel="stylesheet" href="calendario.css?v=20261116e">
 </head>
 <body>
 
@@ -32,14 +33,14 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261116d"></script>
+<script src="menu.js?v=20261116e"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="actividades">
     <div class="envoltura">
       <h1>Actividades</h1>
-      <p>Lo que viene en ACEMCAL y los eventos en los que hemos participado.</p>
-      <nav class="subnav" aria-label="Secciones de Actividades"><a href="actividades.html" aria-current="page">Actividades</a><a href="cronograma.html">📅 Cronograma</a></nav>
+      <p>Lo que viene en ACEMCAL: las próximas actividades y el calendario día por día. Cada color es un comité.</p>
+      <nav class="subnav" aria-label="Secciones de Actividades"><a href="actividades.html" aria-current="page">Actividades</a><a href="participacion.html">Participación y proyección</a></nav>
     </div>
   </div>
 
@@ -57,7 +58,7 @@
   <section>
     <div class="envoltura">
       <div class="caja-proximas">
-        <div class="caja-proximas-cab"><h2>Próximas actividades</h2><a class="boton-pill" href="cronograma.html">📅 Ver cronograma completo</a></div>
+        <div class="caja-proximas-cab"><h2>Próximas actividades</h2><a class="boton-pill" href="#calendario">📅 Ver calendario</a></div>
         <div id="proximas">
           <p class="prox-vacio">Pronto publicaremos aquí las próximas actividades. Mientras tanto, puedes revisar el cronograma completo.</p>
         </div>
@@ -65,18 +66,32 @@
     </div>
   </section>
 
-  <!-- 2) PARTICIPACIÓN Y PROYECCIÓN: sigue leyendo la hoja de actividades (app.js) -->
-  <section class="fondo">
+  <!-- 2) CALENDARIO: misma pestaña «cronograma», dibujada mes por mes (calendario.js) -->
+  <section id="calendario" class="seccion-calendario">
     <div class="envoltura">
-      <h2>Participación y proyección</h2>
-      <p class="texto">Los eventos en los que hemos participado y las actividades con las que proyectamos a ACEMCAL, con sus fotos y descripciones. Toca una foto para leer su descripción.</p>
-      <div id="galeria">
-        <p class="texto">Aquí compartiremos los eventos en los que hemos participado y nuestra proyección, con sus fotos y descripciones.</p>
+      <h2>Calendario</h2>
+      <div class="cal-leyenda" id="cal-leyenda" aria-label="Filtrar por comité"></div>
+
+      <div class="cal-caja">
+        <div class="cal-barra">
+          <h2 id="cal-titulo" aria-live="polite"></h2>
+          <div class="cal-nav">
+            <button type="button" class="cal-btn" id="cal-ant" aria-label="Mes anterior">‹</button>
+            <button type="button" class="cal-btn" id="cal-hoy">Hoy</button>
+            <button type="button" class="cal-btn" id="cal-sig" aria-label="Mes siguiente">›</button>
+          </div>
+        </div>
+        <div class="cal-semana" aria-hidden="true"><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div></div>
+        <div class="cal-grid" id="cal-grid"></div>
       </div>
+
+      <div class="cal-agenda" id="cal-agenda"></div>
     </div>
   </section>
   </div>
   </main>
+
+<div class="cal-velo" id="cal-velo"><div class="cal-modal" id="cal-modal" role="dialog" aria-modal="true" aria-label="Detalle de la actividad"></div></div>
 
 <footer>
   <div class="envoltura">
@@ -85,10 +100,11 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116d" defer></script>
-<script src="config.js?v=20261116d" defer></script>
-<script src="colores.js?v=20261116d" defer></script>
-<script src="proximas.js?v=20261116d" defer></script>
-<script src="tarjetas.js?v=20261116d" defer></script>
+<script src="app.js?v=20261116e" defer></script>
+<script src="config.js?v=20261116e" defer></script>
+<script src="colores.js?v=20261116e" defer></script>
+<script src="proximas.js?v=20261116e" defer></script>
+<script src="calendario.js?v=20261116e" defer></script>
+<script src="tarjetas.js?v=20261116e" defer></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-/* ACEMCAL | «Próximas actividades» en actividades.html.
-   Lee la MISMA pestaña «cronograma» del Google Sheets que usa cronograma.html
+/* ACEMCAL | «Próximas actividades» (actividades.html) y «Agéndate» (portada, con data-max="3").
+   Lee la MISMA pestaña «cronograma» del Google Sheets que usa el calendario
    (enlace CSV en datos.json → "hojaCronograma") y muestra solo lo que viene:
    las actividades cuya fecha (o fecha fin) es hoy o posterior.
    Colores por comité: colores.js. Si algo falla, la página conserva su texto de respaldo. */
@@ -8,6 +8,7 @@
   var cont = document.getElementById('proximas');
   if (!cont) return;
 
+  var MAX = parseInt(cont.getAttribute('data-max'), 10) || 0;   /* en la portada: solo las próximas N, sin botón de «ver más» */
   var VISIBLES = 6;   /* cuántas tarjetas se ven al inicio; el resto, con el botón «Ver más» */
 
   var CC = window.ACEMCAL_COMITES || { colores: {}, alias: {}, base: '#4BB9E8' };
@@ -178,9 +179,10 @@
   function pintar(todas) {
     var hoy = clave(new Date());
     var lista = todas.filter(function (e) { return clave(e.fin) >= hoy; });
+    if (MAX) lista = lista.slice(0, MAX);
     cont.textContent = '';
     if (!lista.length) {
-      cont.appendChild(el('p', 'prox-vacio', 'Por ahora no hay actividades programadas. Pronto publicaremos nuevas; mientras tanto, puedes revisar el cronograma completo.'));
+      cont.appendChild(el('p', 'prox-vacio', 'Por ahora no hay actividades programadas. Pronto publicaremos nuevas.'));
       return;
     }
     var grid = el('div', 'prox-grid');
@@ -191,7 +193,7 @@
     });
     cont.appendChild(grid);
 
-    if (lista.length > VISIBLES) {
+    if (!MAX && lista.length > VISIBLES) {
       var resto = lista.length - VISIBLES, verTodas = false;
       var b = el('button', 'prox-todas', 'Ver las ' + resto + ' restantes'); b.type = 'button';
       b.onclick = function () {

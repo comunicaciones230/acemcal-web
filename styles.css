@@ -1222,3 +1222,14 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
 .perfil-campo p{margin:0;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
 .perfil-chips{display:flex;flex-wrap:wrap;gap:.3rem}
 .perfil-chip{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--bruma);border:1px solid #dcebf5;font-size:.82rem;color:var(--marino);overflow-wrap:anywhere}
+
+/* ========================================
+   PORTADA: «Agéndate» y accesos editables
+======================================== */
+.agendate{padding-bottom:0}
+.caja-proximas-botones{display:flex;flex-wrap:wrap;gap:.5rem}
+.accesos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.accesos.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.accesos.tres{grid-template-columns:1fr}}
+.seccion-calendario{padding-top:0}
+.seccion-calendario > .envoltura > h2{margin-bottom:1rem}

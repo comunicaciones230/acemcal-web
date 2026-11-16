@@ -23,6 +23,11 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 - En Cualidades y Hobbies se separa con comas: `Responsable, empática, puntual`.
 - Solo aparece el botón «Conóceme» en quienes tienen al menos una casilla llena; las casillas vacías no se muestran.
 - `||` = salto de línea.
+## Actividades, Participación y portada · actualización 19
+- **Actividades** (`actividades.html`) = próximas actividades + calendario mensual, ambos desde la pestaña `cronograma`. La página `cronograma.html` ya no es una página: solo redirige a `actividades.html#calendario` (para que los enlaces viejos sigan funcionando).
+- **Participación y proyección** (`participacion.html`) es una página aparte con la galería de la hoja de actividades. Sus tarjetas administrables usan Pagina = `participacion` en la pestaña «Tarjetas».
+- **Agéndate** (portada): muestra las próximas 3 actividades del cronograma, con botones a Actividades y al calendario.
+- **¿Qué quieres hacer hoy?** (portada) se administra en la pestaña «Tarjetas» con Pagina = `accesos`: una fila por tarjeta (Seccion = `Accesos`; Orden, Titulo, Descripcion, Icono, Enlace, Visible). Si no hay filas, se queda lo escrito en `index.html`. Enlaces: `actividades.html`, `participacion`, `https://...`.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

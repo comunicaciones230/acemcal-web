@@ -12,7 +12,7 @@
     ['Afiliaciones', 'afiliaciones.html'],
     ['Actividades', 'actividades.html', [
       ['Actividades', 'actividades.html'],
-      ['Cronograma', 'cronograma.html']
+      ['Participación y proyección', 'participacion.html']
     ]],
     ['Instrúyete', 'instruyete.html', [
       ['Inicio de Instrúyete', 'instruyete.html'],

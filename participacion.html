@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participación y proyección | ACEMCAL</title>
+<meta name="description" content="Los eventos en los que ACEMCAL ha participado y las actividades con las que se proyecta.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261116e">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="equipo.html">Equipo</a>
+      <a href="comites.html">Comités</a>
+      <a href="que-hacemos.html">Qué hacemos</a>
+      <a href="afiliaciones.html">Afiliaciones</a>
+      <a href="actividades.html" aria-current="page">Actividades</a>
+      <a href="instruyete.html">Instrúyete</a>
+      <a href="miembros.html">Miembros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261116e"></script>
+
+<main>
+  <div class="titulo-pagina" data-fondo="participacion">
+    <div class="envoltura">
+      <h1>Participación y proyección</h1>
+      <p>Los eventos en los que hemos participado y las actividades con las que proyectamos a ACEMCAL.</p>
+      <nav class="subnav" aria-label="Secciones de Actividades"><a href="actividades.html">Actividades</a><a href="participacion.html" aria-current="page">Participación y proyección</a></nav>
+    </div>
+  </div>
+
+  <div class="cuerpo-pagina">
+
+  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = participacion) -->
+  <section class="seccion-tarjetas">
+    <div class="envoltura">
+      <div data-tarjetas="participacion"></div>
+    </div>
+  </section>
+
+
+  <!-- PARTICIPACIÓN Y PROYECCIÓN: lee la hoja de actividades (app.js) -->
+  <section class="fondo">
+    <div class="envoltura">
+      <h2>Lo que hemos vivido</h2>
+      <p class="texto">Eventos en los que hemos participado y actividades de proyección, con sus fotos y descripciones. Toca una foto para leer su descripción.</p>
+      <div id="galeria">
+        <p class="texto">Aquí compartiremos los eventos en los que hemos participado y nuestra proyección, con sus fotos y descripciones.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  </main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261116e" defer></script>
+<script src="config.js?v=20261116e" defer></script>
+<script src="tarjetas.js?v=20261116e" defer></script>
+</body>
+</html>

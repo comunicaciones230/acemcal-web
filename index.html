@@ -17,7 +17,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261116d">
+<link rel="stylesheet" href="styles.css?v=20261116e">
 </head>
 
 <body data-tarjetas="inicio">
@@ -45,7 +45,7 @@
 
   </div>
 </header>
-<script src="menu.js?v=20261116d"></script>
+<script src="menu.js?v=20261116e"></script>
 
 <main>
 
@@ -114,16 +114,48 @@
 
   <div class="cuerpo-pagina">
 
-  <!-- ACCESOS RÁPIDOS -->
+  <!-- AGÉNDATE: las próximas 3 actividades, tomadas del cronograma (proximas.js) -->
+  <section class="agendate">
+    <div class="envoltura">
+      <div class="caja-proximas">
+        <div class="caja-proximas-cab">
+          <h2>📅 Agéndate</h2>
+          <div class="caja-proximas-botones">
+            <a class="boton-pill" href="actividades.html">Ver actividades</a>
+            <a class="boton-pill" href="actividades.html#calendario">Ver calendario</a>
+          </div>
+        </div>
+        <div id="proximas" data-max="3">
+          <p class="prox-vacio">Pronto publicaremos aquí las próximas actividades. Mientras tanto, puedes revisar el calendario completo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESOS RÁPIDOS
+       Editables desde la pestaña «Tarjetas» del Sheets: Pagina = accesos.
+       Si el Sheets no trae filas, se queda lo que está escrito aquí. -->
   <section class="accesos-rapidos">
     <div class="envoltura">
       <h2>¿Qué quieres hacer hoy?</h2>
-      <div class="accesos dos">
+      <div class="accesos" data-tarjetas="accesos" data-contenido-fijo>
+        <a class="acceso tarjeta-contenido" href="actividades.html">
+          <div class="tarjeta-icono">📅</div>
+          <h3>Agéndate</h3>
+          <p>Próximas actividades y calendario por comité.</p>
+          <span class="tarjeta-ir">Ver actividades →</span>
+        </a>
         <a class="acceso tarjeta-contenido" href="quienes-somos.html">
           <div class="tarjeta-icono">🏛️</div>
           <h3>Conoce ACEMCAL</h3>
           <p>Nuestra historia, misión, visión y principios.</p>
           <span class="tarjeta-ir">Conocer más →</span>
+        </a>
+        <a class="acceso tarjeta-contenido" href="participacion.html">
+          <div class="tarjeta-icono">🤝</div>
+          <h3>Participación y proyección</h3>
+          <p>Los eventos en los que hemos participado.</p>
+          <span class="tarjeta-ir">Ver eventos →</span>
         </a>
         <a class="acceso tarjeta-contenido" href="contacto.html">
           <div class="tarjeta-icono">✉️</div>
@@ -206,9 +238,11 @@
 
   </div>
 </footer>
-<script src="config.js?v=20261116d" defer></script>
-<script src="app.js?v=20261116d" defer></script>
-<script src="tarjetas.js?v=20261116d" defer></script>
+<script src="config.js?v=20261116e" defer></script>
+<script src="colores.js?v=20261116e" defer></script>
+<script src="proximas.js?v=20261116e" defer></script>
+<script src="app.js?v=20261116e" defer></script>
+<script src="tarjetas.js?v=20261116e" defer></script>
 
 </body>
 </html>

@@ -178,6 +178,29 @@
     rows = rows.filter(r => tipoSeccion(r.seccion) !== 'fondo');
     if (!target || !rows.length) return false;
 
+    /* «¿Qué quieres hacer hoy?» de la portada: una sola fila de accesos directos.
+       Cada fila del Sheets = una tarjeta (Titulo, Descripcion, Icono, Enlace; Orden las ordena). */
+    if (kind === 'accesos') {
+      const lista = rows.slice().sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0)).slice(0, 8);
+      target.className = 'accesos' + (lista.length === 2 ? ' dos' : lista.length === 3 ? ' tres' : '');
+      target.setAttribute('data-tarjetas', 'accesos');
+      target.setAttribute('data-contenido-fijo', '');
+      target.replaceChildren();
+      lista.forEach(r => {
+        const card = make(r.enlace ? 'a' : 'div', 'acceso tarjeta-contenido');
+        if (r.enlace) {
+          card.href = enlace(r.enlace);
+          if (/^https?:/i.test(r.enlace)) { card.target = '_blank'; card.rel = 'noopener noreferrer'; }
+        }
+        card.appendChild(make('div', 'tarjeta-icono', r.icono || '✦'));
+        card.appendChild(make('h3', '', r.titulo || 'Acceso'));
+        const desc = make('p'); textoEnriquecido(desc, r.descripcion); card.appendChild(desc);
+        if (r.enlace) card.appendChild(make('span', 'tarjeta-ir', 'Entrar →'));
+        target.appendChild(card);
+      });
+      return true;
+    }
+
     /* La zona se encarga de su propio diseño: quitamos clases de rejilla del contenedor
        para que no se anide una rejilla dentro de otra (causa de las tarjetas "aplastadas"). */
     target.classList.remove('tarjetas-grid', 'tarjetas-portal', 'linea-tiempo');
@@ -231,7 +254,7 @@
     'que-hacemos': FOTO,
     'afiliaciones': '/asambleageneral2025.jpg',
     'actividades': '/ActividadesSM.jpg',
-    'cronograma': '/ActividadesSM.jpg',
+    'participacion': '/ActividadesSM.jpg',
     'instruyete': FOTO,
     'miembros': '/CUMIS2025.jpg',
     'contacto': FOTO
