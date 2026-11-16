@@ -178,6 +178,29 @@
     rows = rows.filter(r => tipoSeccion(r.seccion) !== 'fondo');
     if (!target || !rows.length) return false;
 
+    /* «Lo que hacemos» de la portada: cuatro recuadros con título y una frase.
+       Cada fila del Sheets = un recuadro (Titulo, Descripcion, Enlace → «Ver más»; Orden las ordena). */
+    if (kind === 'hacemos') {
+      const lista = rows.slice().sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0)).slice(0, 8);
+      target.replaceChildren();
+      lista.forEach(r => {
+        const caja = make('div');
+        caja.appendChild(make('dt', '', r.titulo || 'Sin título'));
+        const dd = make('dd');
+        textoEnriquecido(dd, r.descripcion);
+        if (r.enlace) {
+          dd.appendChild(document.createTextNode(' '));
+          const a = make('a', '', 'Ver más');
+          a.href = enlace(r.enlace);
+          if (/^https?:/i.test(r.enlace)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          dd.appendChild(a);
+        }
+        caja.appendChild(dd);
+        target.appendChild(caja);
+      });
+      return true;
+    }
+
     /* «¿Qué quieres hacer hoy?» de la portada: una sola fila de accesos directos.
        Cada fila del Sheets = una tarjeta (Titulo, Descripcion, Icono, Enlace; Orden las ordena). */
     if (kind === 'accesos') {

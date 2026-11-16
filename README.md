@@ -28,6 +28,7 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 - **Participación y proyección** (`participacion.html`) es una página aparte con la galería de la hoja de actividades. Sus tarjetas administrables usan Pagina = `participacion` en la pestaña «Tarjetas».
 - **Agéndate** (portada): muestra las próximas 3 actividades del cronograma, con botones a Actividades y al calendario.
 - **¿Qué quieres hacer hoy?** (portada) se administra en la pestaña «Tarjetas» con Pagina = `accesos`: una fila por tarjeta (Seccion = `Accesos`; Orden, Titulo, Descripcion, Icono, Enlace, Visible). Si no hay filas, se queda lo escrito en `index.html`. Enlaces: `actividades.html`, `participacion`, `https://...`.
+- **Lo que hacemos** (portada) también se administra en «Tarjetas» con Pagina = `hacemos`: una fila por recuadro (Seccion = `Hacemos`; Orden, Titulo, Descripcion, Enlace → botón «Ver más»). Hasta 8.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos
