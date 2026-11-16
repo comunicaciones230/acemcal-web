@@ -9,22 +9,22 @@
 
   /* ====== COLORES POR COMITÉ (se editan aquí; también se puede escribir un color en la columna «Color» del Sheets) ====== */
   var COLORES = {
-    'score':   '#12A4A8',                                         /* azul verdoso */
-    'dpm':     'linear-gradient(135deg,#F2D83B 0%,#8CC63F 100%)', /* amarillito con verde */
-    'scope':   '#F28C28',                                         /* naranja */
-    'scome':   '#2F6FE4',                                         /* azul */
-    'cbd':     '#3B4150',                                         /* negro / gris */
-    'dsm':     '#7B4BC8',                                         /* morado */
-    'decos':   '#43A94F',                                         /* verde ecológico */
-    'scorp':   '#0E6B33',                                         /* verde más fuerte */
-    'oledec':  '#F5C518',                                         /* amarillo */
-    'cepedec': '#F5C518',                                         /* amarillo */
-    'cpedec':  '#F5C518',
-    'scora':   '#E5509B',                                         /* rosado */
-    'scoph':   '#D9482F',                                         /* rojo coral */
-    'acemcal': '#06064F'                                          /* azul marino de ACEMCAL */
+    'ascemcol': '#292960',
+    'acemcal':  '#292960',
+    'scope':    '#197FC0',   /* CPRII-SCOPE */
+    'score':    '#354091',
+    'scome':    '#5E8EAB',   /* CPEM-SCOME */
+    'cepedec':  '#CFAA04',   /* CPEDEC / OLEDEC */
+    'oledec':   '#CFAA04',
+    'scoph':    '#EC8400',   /* CPAIS-SCOPH */
+    'scora':    '#BD1C1E',
+    'scorp':    '#4C9334',
+    'cbd':      '#181611',
+    'decos':    '#78763B',
+    'dpm':      '#2D9280',
+    'dsm':      '#9932CC'
   };
-  var ALIAS = { 'scone': 'score', 'cepedec': 'cepedec', 'cpedec': 'cepedec', 'oledec': 'oledec' };
+  var ALIAS = { 'cpedec': 'cepedec', 'cpriiscope': 'scope', 'cpemscome': 'scome', 'cpaisscoph': 'scoph' };
   var COLOR_BASE = '#4BB9E8';
   var DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
