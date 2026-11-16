@@ -396,10 +396,116 @@
     return i;
   }
 
-  function pintarEquipo(lista) {
+  /* PERFILES («Conóceme»): pestaña «perfiles» del Sheets.
+     Columnas, en este orden: Nombre | Apodo | Cómo me describiría | Cualidades | Hobbies | Dato curioso.
+     Se une con la pestaña del equipo por el NOMBRE (sin importar mayúsculas, tildes ni **negritas**). */
+  function nombreClave(n) {
+    return norm(String(n || '').replace(/\*/g, '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function buscarPerfil(nombre, perfiles) {
+    var k = nombreClave(nombre);
+    if (!k) return null;
+
+    var i, exacto = null, parcial = null;
+
+    for (i = 0; i < perfiles.length; i++) {
+      if (perfiles[i].clave === k) { exacto = perfiles[i]; break; }
+    }
+    if (exacto) return exacto;
+
+    /* Plan B: todas las palabras del nombre más corto están en el más largo
+       (por ejemplo «Fabián Ríos» y «Fabián Andrés Ríos Gómez»). Solo si hay un único candidato. */
+    var pk = k.split(' '), candidatos = [];
+    perfiles.forEach(function (p) {
+      var pp = p.clave.split(' ');
+      var corto = pk.length <= pp.length ? pk : pp;
+      var largo = pk.length <= pp.length ? pp : pk;
+      if (corto.length >= 2 && corto.every(function (w) { return largo.indexOf(w) !== -1; })) candidatos.push(p);
+    });
+    parcial = candidatos.length === 1 ? candidatos[0] : null;
+    return parcial;
+  }
+
+  function fichaPerfil(perfil) {
+    var panel = document.createElement('div');
+    panel.className = 'persona-perfil';
+
+    function campo(etiqueta, valor, comoEtiquetas) {
+      valor = String(valor || '').replace(/\r\n?/g, '\n').replace(/\|\|/g, '\n').trim();
+      if (!valor) return;
+      var bloque = document.createElement('div');
+      bloque.className = 'perfil-campo';
+      var t = document.createElement('span');
+      t.className = 'perfil-etiqueta';
+      t.textContent = etiqueta;
+      bloque.appendChild(t);
+
+      if (comoEtiquetas) {
+        var fila = document.createElement('div');
+        fila.className = 'perfil-chips';
+        valor.split(/[,;\n]+/).forEach(function (x) {
+          x = x.trim();
+          if (!x) return;
+          var c = document.createElement('span');
+          c.className = 'perfil-chip';
+          c.textContent = x;
+          fila.appendChild(c);
+        });
+        bloque.appendChild(fila);
+      } else {
+        var p = document.createElement('p');
+        p.style.whiteSpace = 'pre-line';
+        enriquecido(p, valor);
+        bloque.appendChild(p);
+      }
+      panel.appendChild(bloque);
+    }
+
+    campo('Apodo', perfil.apodo);
+    campo('Cómo me describiría', perfil.descripcion);
+    campo('Cualidades', perfil.cualidades, true);
+    campo('Hobbies', perfil.hobbies, true);
+    campo('Dato curioso', perfil.dato);
+
+    return panel.childNodes.length ? panel : null;
+  }
+
+  var contadorPerfil = 0;
+
+  function botonConoceme(tarjeta, panel) {
+    var id = 'perfil-' + (++contadorPerfil);
+    panel.id = id;
+    panel.hidden = true;
+
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'persona-conoce';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', id);
+    b.textContent = 'Conóceme ▾';
+
+    b.addEventListener('click', function () {
+      var abrir = panel.hidden;
+      panel.hidden = !abrir;
+      tarjeta.classList.toggle('con-perfil-abierto', abrir);
+      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      b.textContent = abrir ? 'Cerrar ▴' : 'Conóceme ▾';
+    });
+
+    tarjeta.appendChild(b);
+    tarjeta.appendChild(panel);
+  }
+
+  function pintarEquipo(lista, perfilesCrudos) {
     var cont = document.getElementById('equipo');
     lista = (lista || []).filter(function (x) { return x.nombre; });
     if (!cont || !lista.length) return;
+
+    var perfiles = (perfilesCrudos || [])
+      .filter(function (x) { return x.nombre; })
+      .map(function (x) { x.clave = nombreClave(x.nombre); return x; });
+
     cont.textContent = '';
     var g = agrupar(lista);
     g.orden.forEach(function (k) {
@@ -417,7 +523,13 @@
           var al = document.createElement('a'); al.href = 'mailto:' + p.correo; al.textContent = p.correo;
           m.appendChild(al); cap.appendChild(m);
         }
-        c.appendChild(cap); fila.appendChild(c);
+        c.appendChild(cap);
+
+        var perfil = buscarPerfil(p.nombre, perfiles);
+        var panel = perfil ? fichaPerfil(perfil) : null;
+        if (panel) botonConoceme(c, panel);
+
+        fila.appendChild(c);
       });
       cont.appendChild(fila);
     });
@@ -545,7 +657,10 @@
       }
 
       if (document.getElementById('equipo')) {
-        obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo']).then(pintarEquipo);
+        Promise.all([
+          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo']),
+          obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
+        ]).then(function (r) { pintarEquipo(r[0], r[1]); });
       }
 
       if (document.getElementById('comites')) {

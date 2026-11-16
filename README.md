@@ -16,6 +16,13 @@ Fechas válidas: `17/11/2026`, `2026-11-17` o `17 de noviembre de 2026`. Colores
 - **Próximas actividades** (arriba) se llena sola con la pestaña `cronograma`: muestra lo que tenga fecha de hoy en adelante, ordenado por fecha. Lo que ya pasó desaparece de ahí sin borrarlo de la hoja.
 - **Participación y proyección** (abajo) sigue leyendo la hoja de actividades (`hojaActividades`, con foto y descripción). Columna Tipo: `Participación` o `Proyección`; si queda vacía se toma como Participación. Las filas con Tipo `Próxima` ya no se muestran: esas actividades se escriben en `cronograma`.
 - Archivos: `proximas.js` (lista de próximas), `colores.js` (colores por comité), `app.js` (participación y proyección).
+## Perfiles «Conóceme» (página Equipo) · actualización 18
+Crea en el mismo Google Sheets una pestaña llamada `perfiles`, publícala (Archivo → Compartir → Publicar en la web → esa pestaña → CSV) y pega su enlace en `datos.json`, en `"hojaPerfiles"`.
+Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | Cómo me describiría | Cualidades | Hobbies | Dato curioso**.
+- La persona se une con la pestaña del equipo por el **Nombre** (no importan mayúsculas, tildes ni negritas).
+- En Cualidades y Hobbies se separa con comas: `Responsable, empática, puntual`.
+- Solo aparece el botón «Conóceme» en quienes tienen al menos una casilla llena; las casillas vacías no se muestran.
+- `||` = salto de línea.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

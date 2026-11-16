@@ -1198,3 +1198,27 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
   .prox-card{padding:.75rem;gap:.7rem}
   .prox-fecha{flex-basis:62px}
 }
+
+/* ========================================
+   EQUIPO · «Conóceme» (perfiles desplegables)
+======================================== */
+.persona-conoce{
+  margin:.7rem auto 0;display:inline-flex;align-items:center;gap:.3rem;padding:.4rem 1rem;border-radius:999px;
+  border:1.5px solid #cfe9f6;background:#fff;color:var(--marino);font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+}
+.persona-conoce:hover{background:var(--bruma);transform:translateY(-1px);box-shadow:0 6px 14px rgba(6,6,79,.1)}
+.persona-conoce:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px}
+.persona.con-perfil-abierto .persona-conoce{background:var(--marino);border-color:var(--marino);color:#fff}
+.persona-perfil{
+  margin-top:.8rem;padding:.9rem 1rem;text-align:left;background:#fff;border:1.5px solid #dcebf5;
+  border-top:5px solid var(--cielo);border-radius:14px;box-shadow:var(--sombra);
+}
+.persona-perfil[hidden]{display:none}
+.persona:nth-child(3n+2) .persona-perfil{border-top-color:var(--lima)}
+.persona:nth-child(3n+3) .persona-perfil{border-top-color:var(--sol)}
+.perfil-campo + .perfil-campo{margin-top:.7rem}
+.perfil-etiqueta{display:block;margin-bottom:.2rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.perfil-campo p{margin:0;font-size:.92rem;line-height:1.45;overflow-wrap:anywhere}
+.perfil-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.perfil-chip{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--bruma);border:1px solid #dcebf5;font-size:.82rem;color:var(--marino);overflow-wrap:anywhere}
