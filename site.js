@@ -6,6 +6,7 @@
 
   /* ========== 1. MENÚS (editar solo aquí) ========== */
   const NAV = [
+    ['Inicio', 'index'],
     ['Quiénes somos', 'quienes-somos'],
     ['Qué hacemos', 'que-hacemos'],
     ['Afiliaciones', 'afiliaciones'],

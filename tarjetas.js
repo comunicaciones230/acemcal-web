@@ -223,14 +223,16 @@
      o quita la línea para que vuelva a verse con las figuritas médicas.
      Si en el Sheets hay una fila «Fondo» para esa página, la del Sheets manda. */
   const FOTO = 'bannerprincipal.jpg';
+  /* Los archivos de la carpeta /imagenes/ se escriben solo con su nombre;
+     los que están en la raíz del repositorio llevan "/" delante. */
   const FONDOS_POR_DEFECTO = {
-    'equipo': FOTO,
+    'equipo': '/COMITEORGANIZADORCECIM2025.jpg',
     'comites': FOTO,
     'que-hacemos': FOTO,
-    'afiliaciones': FOTO,
-    'actividades': FOTO,
+    'afiliaciones': '/asambleageneral2025.jpg',
+    'actividades': '/ActividadesSM.jpg',
     'instruyete': FOTO,
-    'miembros': FOTO,
+    'miembros': '/CUMIS2025.jpg',
     'contacto': FOTO
   };
 
@@ -322,4 +324,40 @@
   } else {
     init();
   }
+})();
+
+/* ACEMCAL | Menú superior desplegable (botón ☰) para tablet y celular.
+   Funciona en todas las páginas: toma el <nav aria-label="Principal"> que ya existe. */
+(function () {
+  'use strict';
+  function iniciar() {
+    const barra = document.querySelector('header.barra');
+    const nav = barra && barra.querySelector('nav');
+    const cont = barra && barra.querySelector('.envoltura');
+    if (!nav || !cont || barra.querySelector('.menu-boton')) return;
+
+    if (!nav.id) nav.id = 'menu-principal';
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'menu-boton';
+    boton.setAttribute('aria-controls', nav.id);
+    boton.setAttribute('aria-expanded', 'false');
+    boton.innerHTML = '<span class="menu-icono" aria-hidden="true"></span><span class="menu-texto">Menú</span>';
+    cont.insertBefore(boton, nav);
+
+    function estado(abierto) {
+      barra.classList.toggle('menu-abierto', abierto);
+      boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    }
+    boton.addEventListener('click', () => estado(!barra.classList.contains('menu-abierto')));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && barra.classList.contains('menu-abierto')) { estado(false); boton.focus(); }
+    });
+    document.addEventListener('click', e => {
+      if (barra.classList.contains('menu-abierto') && !barra.contains(e.target)) estado(false);
+    });
+    window.matchMedia('(min-width:1181px)').addEventListener('change', e => { if (e.matches) estado(false); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
 })();

@@ -1011,3 +1011,47 @@ a.contacto-dato:hover{text-decoration:underline}
 }
 .titulo-pagina.con-fondo h1{color:#fff}
 .titulo-pagina.con-fondo p{color:#e5f3fb}
+
+/* ========================================
+   MENÚ SUPERIOR: en pantallas grandes, una sola fila;
+   en tablet y celular, botón de menú (☰) que despliega la lista.
+======================================== */
+.barra .envoltura{width:min(1240px,100% - 2.5rem)}
+nav{gap:.3rem 1rem}
+.menu-boton{display:none}
+
+@media (max-width:1180px){
+  .barra{position:sticky;top:0;z-index:50}
+  .barra .envoltura{flex-direction:row !important;flex-wrap:wrap;justify-content:space-between !important;align-items:center !important}
+  .menu-boton{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.55rem .95rem;border:1.5px solid #dcebf5;border-radius:999px;
+    background:#eef7fc;color:var(--marino);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;
+  }
+  .menu-boton:hover{background:#e0f1fa}
+  .menu-boton:focus-visible{outline:3px solid rgba(75,185,232,.45);outline-offset:2px}
+  .menu-icono,.menu-icono::before,.menu-icono::after{
+    display:block;width:18px;height:2px;border-radius:2px;background:currentColor;
+    transition:transform .2s ease,opacity .2s ease;
+  }
+  .menu-icono{position:relative}
+  .menu-icono::before,.menu-icono::after{content:"";position:absolute;left:0}
+  .menu-icono::before{top:-6px}
+  .menu-icono::after{top:6px}
+  .menu-abierto .menu-icono{background:transparent}
+  .menu-abierto .menu-icono::before{top:0;transform:rotate(45deg)}
+  .menu-abierto .menu-icono::after{top:0;transform:rotate(-45deg)}
+
+  .barra nav{
+    display:none;flex-basis:100%;width:100%;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    margin-top:.8rem;padding:.5rem;border:1px solid #dcebf5;border-radius:18px;
+    background:#fff;box-shadow:0 14px 34px rgba(6,6,79,.12);
+  }
+  .barra.menu-abierto nav{display:flex}
+  .barra nav a{
+    padding:.8rem 1rem;border-radius:12px;font-size:1rem;text-decoration:none !important;
+  }
+  .barra nav a:hover{background:#eef7fc;color:var(--marino)}
+  .barra nav a[aria-current="page"]{background:var(--marino);color:#fff}
+}
