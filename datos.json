@@ -3,19 +3,19 @@
   "correoSecundario": "soporte@acemcal.org",
   "ubicacion": "Facultad de Ciencias para la Salud, Universidad de Caldas, segundo piso.",
   "direccion": "Carrera 25 # 48-57, Manizales, Caldas, Colombia.",
-  "hojaActividades": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=0&single=true&output=csv",
+  "hojaActividades": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=761495753&single=true&output=csv",
   "actividades": [],
-  "hojaCronograma": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1761857862&single=true&output=csv",
+  "hojaCronograma": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=2083810951&single=true&output=csv",
   "cronograma": [],
-  "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1808552499&single=true&output=csv",
+  "hojaEquipo": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=683707885&single=true&output=csv",
   "equipo": [],
-  "hojaPerfiles": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=631727106&single=true&output=csv",
+  "hojaPerfiles": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=1544609479&single=true&output=csv",
   "perfiles": [],
-  "hojaPilares": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=52088096&single=true&output=csv",
+  "hojaPilares": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=989615177&single=true&output=csv",
   "pilares": [],
-  "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
+  "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=1034478193&single=true&output=csv",
   "comites": [],
-  "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1022602125&single=true&output=csv",
+  "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTwKcvb4R2uWl4CC9f-TRHadkjAbFacb5PTg8puwhjLIfMFCX6NzUTSQfnyqAeNqBG50nOyj96wwaUu/pub?gid=241577945&single=true&output=csv",
   "siglas": [
     {
       "sigla": "ACEMCAL",
@@ -70,7 +70,7 @@
     {
       "sigla": "IFMSA",
       "nombre": "IFMSA",
-      "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA.",
+      "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA. A través de la ASCEMCOL, se coordinan los procesos de internacionalización, relacionados con intercambios de investigación y/o profesionales.",
       "categoria": "Internacional"
     }
   ],
