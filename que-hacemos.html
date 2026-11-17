@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qué hacemos | ACEMCAL</title>
+<title>¿Qué hacemos? | ACEMCAL</title>
 <meta name="description" content="Formación, investigación, proyección social y representación estudiantil.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261116f">
+<link rel="stylesheet" href="styles.css?v=20261116i">
 </head>
 <body>
 
@@ -22,9 +22,7 @@
       <a href="index.html">Inicio</a>
       <a href="quienes-somos.html">Quiénes somos</a>
       <a href="equipo.html">Equipo</a>
-      <a href="comites.html">Comités</a>
       <a href="que-hacemos.html" aria-current="page">Qué hacemos</a>
-      <a href="afiliaciones.html">Afiliaciones</a>
       <a href="actividades.html">Actividades</a>
       <a href="instruyete.html">Instrúyete</a>
       <a href="miembros.html">Miembros</a>
@@ -32,19 +30,20 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261116f"></script>
+<script src="menu.js?v=20261116i"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="que-hacemos">
     <div class="envoltura">
-      <h1>Qué hacemos</h1>
-      <p>Formación, investigación, proyección social y representación estudiantil.</p>
+      <h1>¿Qué hacemos?</h1>
+      <p>Formación, investigación, proyección social y representación estudiantil, a través de nuestros comités y divisiones.</p>
+      <nav class="subnav" aria-label="Secciones de Qué hacemos"><a href="#formacion">Lo que hacemos</a><a href="#nuestros-comites">Comités y divisiones</a></nav>
     </div>
   </div>
 
   <div class="cuerpo-pagina">
 
-  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = que-hacemos) -->
+  <!-- 1) LO QUE HACEMOS (Google Sheets: Pagina = que-hacemos; si no hay filas, se queda lo escrito aquí) -->
   <section class="seccion-tarjetas">
     <div class="envoltura">
       <div data-tarjetas="que-hacemos" data-contenido-fijo>
@@ -66,8 +65,23 @@
       </div>
       <div class="bloque cielo" id="representacion">
         <h2>Representación estudiantil</h2>
-        <p>Somos miembro fundador de ASCEMCOL y hacemos parte de IFMSA. Representamos a los estudiantes de Caldas en sus asambleas y eventos. <a href="afiliaciones.html">Conoce nuestras afiliaciones</a>.</p>
+        <p>Somos miembro fundador de ASCEMCOL y hacemos parte de IFMSA. Representamos a los estudiantes de Caldas en sus asambleas y eventos. <a href="quienes-somos.html#afiliaciones">Conoce nuestras afiliaciones</a>.</p>
       </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) COMITÉS Y DIVISIONES (antes página aparte).
+       Imágenes y tarjetas: Sheets, Pagina = comites · Lista: pestaña de comités · Pilares: pestaña «pilares» -->
+  <section id="nuestros-comites">
+    <div class="envoltura">
+      <h2>Nuestros comités y divisiones</h2>
+      <p class="texto">Cada comité y división de ACEMCAL desarrolla una parte de lo que hacemos. Conócelos y mira cómo participar.</p>
+
+      <div data-tarjetas="comites"></div>
+
+      <div id="comites">
+        <p class="texto">Pronto publicaremos aquí los comités y las divisiones.</p>
       </div>
     </div>
   </section>
@@ -81,8 +95,8 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116f" defer></script>
-<script src="config.js?v=20261116f" defer></script>
-<script src="tarjetas.js?v=20261116f" defer></script>
+<script src="app.js?v=20261116i" defer></script>
+<script src="config.js?v=20261116i" defer></script>
+<script src="tarjetas.js?v=20261116i" defer></script>
 </body>
 </html>

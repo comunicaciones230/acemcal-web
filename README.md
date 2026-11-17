@@ -29,6 +29,18 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 - **Agéndate** (portada): muestra las próximas 3 actividades del cronograma, con botones a Actividades y al calendario.
 - **¿Qué quieres hacer hoy?** (portada) se administra en la pestaña «Tarjetas» con Pagina = `accesos`: una fila por tarjeta (Seccion = `Accesos`; Orden, Titulo, Descripcion, Icono, Enlace, Visible). Si no hay filas, se queda lo escrito en `index.html`. Enlaces: `actividades.html`, `participacion`, `https://...`.
 - **Lo que hacemos** (portada) también se administra en «Tarjetas» con Pagina = `hacemos`: una fila por recuadro (Seccion = `Hacemos`; Orden, Titulo, Descripcion, Enlace → botón «Ver más»). Hasta 8.
+## Afiliaciones y pilares de los comités · actualización 20
+- **Afiliaciones ya no es página aparte**: está al final de **Quiénes somos** (`quienes-somos.html#afiliaciones`). Sus tarjetas y la imagen «Tejiendo red» siguen saliendo de la pestaña «Tarjetas» con Pagina = `afiliaciones`; no hay que cambiar nada en el Sheets. `afiliaciones.html` solo redirige.
+- **Comités: desplegable «Conoce los pilares»**. Crea en el Sheets una pestaña `pilares`, publícala como CSV y pega el enlace en `datos.json` → `"hojaPilares"`. Columnas, en este orden: **Comité | A quién contactar | Qué hacemos | Small working groups | Grupos nacionales | Convocatorias | Más información (enlace)**. Cada comité local llena su fila; el botón aparece solo en los comités con al menos una casilla llena.
+  - Se une con la pestaña de comités por el nombre o la sigla (SCOPE, SCORA, DSM…).
+  - Small working groups y Grupos nacionales: separados por comas. A quién contactar y Convocatorias: una por línea (en la misma celda, Alt+Enter o `||`). Los correos y enlaces se vuelven clicables.
+## Qué hacemos + Comités · actualización 21
+- **Comités ya no es página aparte**: está dentro de **Qué hacemos** (`que-hacemos.html#nuestros-comites`), debajo de los cuatro bloques (Formación, Investigación, Proyección social, Representación estudiantil). `comites.html` solo redirige.
+- Todo se administra igual que antes: bloques en «Tarjetas» con Pagina = `que-hacemos`; imágenes/tarjetas de comités con Pagina = `comites`; lista de comités en su pestaña; pilares en la pestaña `pilares`.
+- Si en «Tarjetas» tenías una fila **Fondo** para la página `comites`, cámbiala a `que-hacemos` (la foto de cabecera ahora es la de esa página).
+## Signos de interrogación y revisión de textos · actualización 22
+- Los títulos que son preguntas llevan ¿ ?: «¿Qué hacemos?», «¿Quiénes somos?» (título de la pestaña y tarjeta), «¿Dónde estamos?», «¿Cómo se incorporará el contenido?» y las etiquetas de las fichas («¿Cómo me describiría?», «¿A quién puedes contactar?», «¿Qué hacemos?»). Los nombres del menú se dejan sin signos (Quiénes somos, Qué hacemos), como es costumbre en los menús.
+- Se corrigió la redacción de la descripción de IFMSA en `datos.json` (la versión que se ve es la de la pestaña de siglas del Sheets: allí también hay que corregirla).
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

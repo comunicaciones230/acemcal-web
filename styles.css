@@ -1233,3 +1233,14 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
 @media(max-width:560px){.accesos.tres{grid-template-columns:1fr}}
 .seccion-calendario{padding-top:0}
 .seccion-calendario > .envoltura > h2{margin-bottom:1rem}
+
+/* ========================================
+   COMITÉS · desplegable «Conoce los pilares»
+======================================== */
+.comite .persona-conoce{margin:.9rem auto 0}
+.comite.con-perfil-abierto .persona-conoce{background:var(--marino);border-color:var(--marino);color:#fff}
+.comite .persona-perfil{margin:.9rem 0 0}
+.perfil-lista{margin:0;padding-left:1.1rem;font-size:.92rem;line-height:1.45}
+.perfil-lista li{margin:.15rem 0;overflow-wrap:anywhere}
+.persona-perfil a{overflow-wrap:anywhere}
+.perfil-enlace{margin-top:.2rem}

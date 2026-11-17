@@ -11,6 +11,8 @@
   "equipo": [],
   "hojaPerfiles": "",
   "perfiles": [],
+  "hojaPilares": "",
+  "pilares": [],
   "hojaComites": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1423167776&single=true&output=csv",
   "comites": [],
   "hojaSiglas": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYv35059-wZIhw87g5fzMqi1uocu0CVEd3nB7l_VMliSZdyM-tARd8Z_YzrFcLTTM38hiV7Ngy_n44/pub?gid=1022602125&single=true&output=csv",
@@ -30,7 +32,7 @@
     {
       "sigla": "IFMSA",
       "nombre": "International Federation of Medical Students' Associations",
-      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. ACEMCAL mantiene su afiliación a la IFMSA, a través de la ASCEMCOL, con ellas se coordinan los intercambios en Investigación o Profesionales.",
+      "descripcion": "Federación internacional de asociaciones de estudiantes de Medicina. ACEMCAL mantiene su afiliación a la IFMSA a través de ASCEMCOL; con ambas se coordinan los intercambios de investigación y los intercambios profesionales.",
       "categoria": "Organizaciones"
     },
     {
@@ -78,7 +80,7 @@
         "pagina": "institucional",
         "seccion": "Identidad",
         "orden": "1",
-        "titulo": "Quiénes somos",
+        "titulo": "¿Quiénes somos?",
         "descripcion": "ACEMCAL es una organización estudiantil, académica y científica, sin ánimo de lucro, autónoma, democrática y no partidista, reconocida por la Universidad de Caldas.",
         "icono": "🏛️",
         "visible": "SI"

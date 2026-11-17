@@ -427,53 +427,99 @@
     return parcial;
   }
 
-  function fichaPerfil(perfil) {
+  /* Convierte correos y enlaces de un texto en enlaces de verdad (el resto se escribe tal cual). */
+  function conEnlaces(padre, texto) {
+    String(texto || '').split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?:\/\/[^\s)<]+)/).forEach(function (parte, i) {
+      if (!parte) return;
+      if (i % 2 === 1) {
+        var a = document.createElement('a');
+        var esCorreo = parte.indexOf('@') > -1 && !/^https?:/i.test(parte);
+        a.href = esCorreo ? 'mailto:' + parte : parte;
+        if (!esCorreo) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.textContent = parte.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+        padre.appendChild(a);
+      } else {
+        enriquecido(padre, parte);
+      }
+    });
+  }
+
+  /* Ficha desplegable: lista de campos {etiqueta, valor, tipo}
+     tipo: 'texto' (párrafo) · 'etiquetas' (chips separados por coma) · 'lista' (una línea = un punto) · 'enlace' (botón) */
+  function panelCampos(campos) {
     var panel = document.createElement('div');
     panel.className = 'persona-perfil';
 
-    function campo(etiqueta, valor, comoEtiquetas) {
-      valor = String(valor || '').replace(/\r\n?/g, '\n').replace(/\|\|/g, '\n').trim();
+    campos.forEach(function (c) {
+      var valor = String(c.valor || '').replace(/\r\n?/g, '\n').replace(/\|\|/g, '\n').trim();
       if (!valor) return;
+
       var bloque = document.createElement('div');
       bloque.className = 'perfil-campo';
       var t = document.createElement('span');
       t.className = 'perfil-etiqueta';
-      t.textContent = etiqueta;
+      t.textContent = c.etiqueta;
       bloque.appendChild(t);
 
-      if (comoEtiquetas) {
+      if (c.tipo === 'etiquetas') {
         var fila = document.createElement('div');
         fila.className = 'perfil-chips';
         valor.split(/[,;\n]+/).forEach(function (x) {
           x = x.trim();
           if (!x) return;
-          var c = document.createElement('span');
-          c.className = 'perfil-chip';
-          c.textContent = x;
-          fila.appendChild(c);
+          var chip = document.createElement('span');
+          chip.className = 'perfil-chip';
+          chip.textContent = x;
+          fila.appendChild(chip);
         });
         bloque.appendChild(fila);
+      } else if (c.tipo === 'lista') {
+        var ul = document.createElement('ul');
+        ul.className = 'perfil-lista';
+        valor.split(/\n+/).forEach(function (x) {
+          x = x.replace(/^[-•]\s*/, '').trim();
+          if (!x) return;
+          var li = document.createElement('li');
+          conEnlaces(li, x);
+          ul.appendChild(li);
+        });
+        bloque.appendChild(ul);
+      } else if (c.tipo === 'enlace') {
+        if (!/^https?:\/\//i.test(valor)) return;
+        var a = document.createElement('a');
+        a.className = 'boton-pill perfil-enlace';
+        a.href = valor; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = c.texto || 'Abrir →';
+        bloque.removeChild(t);
+        bloque.appendChild(a);
       } else {
         var p = document.createElement('p');
         p.style.whiteSpace = 'pre-line';
-        enriquecido(p, valor);
+        conEnlaces(p, valor);
         bloque.appendChild(p);
       }
       panel.appendChild(bloque);
-    }
-
-    campo('Apodo', perfil.apodo);
-    campo('Cómo me describiría', perfil.descripcion);
-    campo('Cualidades', perfil.cualidades, true);
-    campo('Hobbies', perfil.hobbies, true);
-    campo('Dato curioso', perfil.dato);
+    });
 
     return panel.childNodes.length ? panel : null;
   }
 
+  function fichaPerfil(perfil) {
+    return panelCampos([
+      { etiqueta: 'Apodo', valor: perfil.apodo },
+      { etiqueta: '¿Cómo me describiría?', valor: perfil.descripcion },
+      { etiqueta: 'Cualidades', valor: perfil.cualidades, tipo: 'etiquetas' },
+      { etiqueta: 'Hobbies', valor: perfil.hobbies, tipo: 'etiquetas' },
+      { etiqueta: 'Dato curioso', valor: perfil.dato }
+    ]);
+  }
+
   var contadorPerfil = 0;
 
-  function botonConoceme(tarjeta, panel) {
+  /* contenedor: donde se agregan botón y ficha · marca: elemento que recibe la clase «abierto» (por defecto, el contenedor) */
+  function botonConoceme(contenedor, panel, etiqueta, marca) {
+    etiqueta = etiqueta || 'Conóceme';
+    marca = marca || contenedor;
     var id = 'perfil-' + (++contadorPerfil);
     panel.id = id;
     panel.hidden = true;
@@ -483,18 +529,18 @@
     b.className = 'persona-conoce';
     b.setAttribute('aria-expanded', 'false');
     b.setAttribute('aria-controls', id);
-    b.textContent = 'Conóceme ▾';
+    b.textContent = etiqueta + ' ▾';
 
     b.addEventListener('click', function () {
       var abrir = panel.hidden;
       panel.hidden = !abrir;
-      tarjeta.classList.toggle('con-perfil-abierto', abrir);
+      marca.classList.toggle('con-perfil-abierto', abrir);
       b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-      b.textContent = abrir ? 'Cerrar ▴' : 'Conóceme ▾';
+      b.textContent = abrir ? 'Cerrar ▴' : etiqueta + ' ▾';
     });
 
-    tarjeta.appendChild(b);
-    tarjeta.appendChild(panel);
+    contenedor.appendChild(b);
+    contenedor.appendChild(panel);
   }
 
   function pintarEquipo(lista, perfilesCrudos) {
@@ -535,10 +581,48 @@
     });
   }
 
-  function pintarComites(lista) {
+  /* PILARES de cada comité: pestaña «pilares» del Sheets (la llena cada comité local).
+     Columnas, en este orden: Comité | A quién contactar | Qué hacemos | Small working groups |
+     Grupos nacionales | Convocatorias | Más información (enlace).
+     Se une con la pestaña de comités por el NOMBRE o la SIGLA (SCOPE, SCORA, DSM...). */
+  function buscarPilares(nombre, pilares) {
+    var k = nombreClave(nombre);
+    if (!k) return null;
+    var i;
+    for (i = 0; i < pilares.length; i++) if (pilares[i].clave === k) return pilares[i];
+
+    /* Plan B: todas las palabras del más corto están en el más largo («SCOPE» dentro de «Comité de Intercambios (SCOPE)»).
+       Solo si hay un único candidato. */
+    var pk = k.split(' '), candidatos = [];
+    pilares.forEach(function (p) {
+      var pp = p.clave.split(' ');
+      var corto = pk.length <= pp.length ? pk : pp;
+      var largo = pk.length <= pp.length ? pp : pk;
+      if (corto.length && corto.every(function (w) { return largo.indexOf(w) !== -1; })) candidatos.push(p);
+    });
+    return candidatos.length === 1 ? candidatos[0] : null;
+  }
+
+  function fichaPilares(p) {
+    return panelCampos([
+      { etiqueta: '¿A quién puedes contactar?', valor: p.contacto, tipo: 'lista' },
+      { etiqueta: '¿Qué hacemos?', valor: p.queHacemos },
+      { etiqueta: 'Small working groups', valor: p.swg, tipo: 'etiquetas' },
+      { etiqueta: 'Grupos nacionales', valor: p.nacionales, tipo: 'etiquetas' },
+      { etiqueta: 'Convocatorias', valor: p.convocatorias, tipo: 'lista' },
+      { etiqueta: 'Más información', valor: p.enlace, tipo: 'enlace', texto: 'Más información →' }
+    ]);
+  }
+
+  function pintarComites(lista, pilaresCrudos) {
     var cont = document.getElementById('comites');
     lista = (lista || []).filter(function (x) { return x.nombre; });
     if (!cont || !lista.length) return;
+
+    var pilares = (pilaresCrudos || [])
+      .filter(function (x) { return x.nombre; })
+      .map(function (x) { x.clave = nombreClave(x.nombre); return x; });
+
     cont.textContent = '';
     var g = agrupar(lista);
     g.orden.forEach(function (k) {
@@ -552,6 +636,11 @@
         var n = document.createElement('h4'); enriquecido(n, c.nombre); cuerpo.appendChild(n);
         if (c.responsable) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, c.responsable); cuerpo.appendChild(r); }
         if (c.descripcion) { var p = document.createElement('p'); p.className = 'desc'; enriquecido(p, c.descripcion.replace(/\|\|/g, '\n')); cuerpo.appendChild(p); }
+
+        var info = buscarPilares(c.nombre, pilares) || buscarPilares(c.responsable, pilares);
+        var panel = info ? fichaPilares(info) : null;
+        if (panel) botonConoceme(cuerpo, panel, 'Conoce los pilares', t);
+
         t.appendChild(cuerpo); fila.appendChild(t);
       });
       cont.appendChild(fila);
@@ -664,7 +753,10 @@
       }
 
       if (document.getElementById('comites')) {
-        obtenerLista(d.hojaComites, d.comites, ['grupo', 'nombre', 'responsable', 'descripcion', 'imagen']).then(pintarComites);
+        Promise.all([
+          obtenerLista(d.hojaComites, d.comites, ['grupo', 'nombre', 'responsable', 'descripcion', 'imagen']),
+          obtenerLista(d.hojaPilares, d.pilares, ['nombre', 'contacto', 'queHacemos', 'swg', 'nacionales', 'convocatorias', 'enlace'])
+        ]).then(function (r) { pintarComites(r[0], r[1]); });
       }
 
       if (document.getElementById('entradas-siglas')) {

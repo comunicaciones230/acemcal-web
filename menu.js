@@ -7,9 +7,7 @@
     ['Inicio', 'index.html'],
     ['Quiénes somos', 'quienes-somos.html'],
     ['Equipo', 'equipo.html'],
-    ['Comités', 'comites.html'],
     ['Qué hacemos', 'que-hacemos.html'],
-    ['Afiliaciones', 'afiliaciones.html'],
     ['Actividades', 'actividades.html', [
       ['Actividades', 'actividades.html'],
       ['Participación y proyección', 'participacion.html']

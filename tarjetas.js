@@ -275,7 +275,6 @@
     'equipo': '/COMITEORGANIZADORCECIM2025.jpg',
     'comites': FOTO,
     'que-hacemos': FOTO,
-    'afiliaciones': '/asambleageneral2025.jpg',
     'actividades': '/ActividadesSM.jpg',
     'participacion': '/ActividadesSM.jpg',
     'instruyete': FOTO,
