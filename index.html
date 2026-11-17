@@ -17,7 +17,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261116i">
+<link rel="stylesheet" href="styles.css?v=20261117a">
 </head>
 
 <body data-tarjetas="inicio">
@@ -43,7 +43,7 @@
 
   </div>
 </header>
-<script src="menu.js?v=20261116i"></script>
+<script src="menu.js?v=20261117a"></script>
 
 <main>
 
@@ -111,6 +111,17 @@
   </div>
 
   <div class="cuerpo-pagina">
+
+  <!-- ANUNCIO DE INSCRIPCIONES: se muestra solo si alguna actividad próxima tiene enlace en la columna «Inscripción» (proximas.js) -->
+  <section id="anuncio-inscripcion" class="anuncio-inscripcion" hidden>
+    <div class="envoltura">
+      <a class="anuncio-caja" href="actividades.html#inscribirme">
+        <span class="anuncio-icono" aria-hidden="true">📣</span>
+        <span class="anuncio-texto">Hay inscripciones abiertas. Para inscribirte, entra a Actividades.</span>
+        <span class="anuncio-flecha" aria-hidden="true">Ver cómo →</span>
+      </a>
+    </div>
+  </section>
 
   <!-- AGÉNDATE: las próximas 3 actividades, tomadas del cronograma (proximas.js) -->
   <section class="agendate">
@@ -236,11 +247,11 @@
 
   </div>
 </footer>
-<script src="config.js?v=20261116i" defer></script>
-<script src="colores.js?v=20261116i" defer></script>
-<script src="proximas.js?v=20261116i" defer></script>
-<script src="app.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261116i" defer></script>
+<script src="config.js?v=20261117a" defer></script>
+<script src="colores.js?v=20261117a" defer></script>
+<script src="proximas.js?v=20261117a" defer></script>
+<script src="app.js?v=20261117a" defer></script>
+<script src="tarjetas.js?v=20261117a" defer></script>
 
 </body>
 </html>

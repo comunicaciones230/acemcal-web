@@ -132,6 +132,10 @@
       if (ev.hora) datos.appendChild(el('span', '', '🕒 ' + ev.hora));
       if (ev.lugar) datos.appendChild(el('span', '', '📍 ' + ev.lugar));
       destino.appendChild(datos);
+      if (ev.inscripcion) {
+        var ins = el('a', 'prox-inscribir', '📝 Inscribirme'); ins.href = ev.inscripcion; ins.target = '_blank'; ins.rel = 'noopener';
+        destino.appendChild(ins);
+      }
       if (ev.descripcion) { var p = el('p'); rico(p, ev.descripcion); destino.appendChild(p); }
       if (ev.imagen) {
         var a = el('a'); a.href = urlImagen(ev.imagen, 2000); a.target = '_blank'; a.rel = 'noopener'; a.title = 'Abrir imagen completa';
@@ -238,7 +242,8 @@
     fecha: ['fecha', 'fechainicio', 'inicio', 'dia'], fin: ['fechafin', 'fin', 'hasta', 'fechafinal'],
     hora: ['hora', 'horario'], actividad: ['actividad', 'evento', 'nombre', 'titulo', 'actividades'],
     comite: ['comite', 'comites', 'area', 'division'], lugar: ['lugar', 'ubicacion', 'sitio'],
-    descripcion: ['descripcion', 'detalle', 'detalles'], imagen: ['imagen', 'foto', 'poster', 'afiche'], color: ['color']
+    descripcion: ['descripcion', 'detalle', 'detalles'], imagen: ['imagen', 'foto', 'poster', 'afiche'], color: ['color'],
+    inscripcion: ['inscripcion', 'inscribirse', 'inscribirme', 'formulario', 'enlaceinscripcion', 'enlaceformulario']
   };
   function procesar(csv) {
     var filas = leerCSV(csv).filter(function (f) { return f.some(function (x) { return x.trim(); }); });
@@ -246,7 +251,7 @@
     var enc = filas[0].map(function (h) { return norm(h).replace(/[^a-z]/g, ''); }), col = {}, hay = 0;
     Object.keys(SINON).forEach(function (k) { enc.forEach(function (h, i) { if (SINON[k].indexOf(h) > -1 && col[k] == null) { col[k] = i; hay++; } }); });
     var datos = filas.slice(1);
-    if (hay < 2) { col = { fecha: 0, fin: 1, hora: 2, actividad: 3, comite: 4, lugar: 5, descripcion: 6, imagen: 7, color: 8 }; }
+    if (hay < 2) { col = { fecha: 0, fin: 1, hora: 2, actividad: 3, comite: 4, lugar: 5, descripcion: 6, imagen: 7, color: 8, inscripcion: 9 }; }
     var g = function (f, k) { return col[k] == null ? '' : String(f[col[k]] || '').trim(); };
     var out = [];
     datos.forEach(function (f, i) {
@@ -255,7 +260,8 @@
       var fin = fecha(g(f, 'fin')); if (!fin || clave(fin) < clave(ini)) fin = ini;
       var com = g(f, 'comite'), k = claveComite(com);
       out.push({ id: i, ini: ini, fin: fin, hora: g(f, 'hora'), actividad: act, comite: com, k: k, lugar: g(f, 'lugar'),
-                 descripcion: g(f, 'descripcion'), imagen: g(f, 'imagen'), color: g(f, 'color') });
+                 descripcion: g(f, 'descripcion'), imagen: g(f, 'imagen'), color: g(f, 'color'),
+                 inscripcion: (/^https?:\/\/\S+$/i.test(g(f, 'inscripcion')) ? g(f, 'inscripcion') : '') });
     });
     return out.sort(function (a, b) { return clave(a.ini) - clave(b.ini); });
   }

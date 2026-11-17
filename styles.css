@@ -1244,3 +1244,57 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
 .perfil-lista li{margin:.15rem 0;overflow-wrap:anywhere}
 .persona-perfil a{overflow-wrap:anywhere}
 .perfil-enlace{margin-top:.2rem}
+
+/* ========================================
+   INSCRIPCIÓN A ACTIVIDADES (17-nov-2026)
+   Botón «Inscribirme», instructivo en Actividades y anuncio en la portada
+======================================== */
+.prox-inscribir{
+  display:inline-flex;align-items:center;gap:.4rem;margin:.7rem .6rem 0 0;padding:.5rem 1.05rem;
+  border-radius:999px;background:var(--lima);color:var(--marino);
+  font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:.9rem;text-decoration:none;
+  box-shadow:0 3px 10px rgba(6,6,79,.12);transition:transform .15s,box-shadow .15s;
+}
+.prox-inscribir:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(6,6,79,.18)}
+.prox-inscribir:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px}
+
+.instructivo{padding:2rem 0 .5rem}
+.instructivo h2{margin:0 0 .4rem;text-align:center}
+.instructivo-intro{text-align:center;color:var(--suave);margin:0 auto 1.2rem;max-width:620px}
+.instructivo-pasos{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;
+  list-style:none;margin:0;padding:0;
+}
+.instructivo-pasos li{
+  position:relative;background:#fff;border:1px solid var(--borde);border-radius:16px;
+  box-shadow:var(--sombra);padding:1.5rem 1.1rem 1.15rem;text-align:center;
+  border-top:5px solid var(--cielo);
+}
+.instructivo-pasos li:nth-child(2){border-top-color:var(--lima)}
+.instructivo-pasos li:nth-child(3){border-top-color:var(--sol)}
+.instructivo-pasos li:nth-child(4){border-top-color:var(--marino)}
+.paso-num{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:30px;height:30px;border-radius:50%;background:var(--marino);color:#fff;
+  font-family:"Poppins",system-ui,sans-serif;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.paso-icono{display:block;font-size:1.8rem;margin:.2rem 0 .35rem}
+.instructivo-pasos h3{margin:0 0 .35rem;font-size:1.02rem;color:var(--marino)}
+.instructivo-pasos p{margin:0;font-size:.92rem;color:var(--suave)}
+
+.anuncio-inscripcion{padding:1.2rem 0 0}
+.anuncio-inscripcion[hidden]{display:none}
+.anuncio-caja{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;
+  background:var(--marino);color:#fff;text-decoration:none;
+  border-radius:16px;padding:1rem 1.3rem;box-shadow:var(--sombra);
+  border-left:8px solid var(--lima);transition:transform .15s,box-shadow .15s;
+}
+.anuncio-caja:hover{transform:translateY(-2px);box-shadow:var(--sombra-hover)}
+.anuncio-icono{font-size:1.5rem}
+.anuncio-texto{flex:1 1 260px;font-size:1rem}
+.anuncio-flecha{
+  font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:.9rem;
+  background:var(--lima);color:var(--marino);padding:.4rem .9rem;border-radius:999px;white-space:nowrap;
+}

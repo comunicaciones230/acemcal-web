@@ -53,6 +53,9 @@
   }
   function clave(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
 
+  /* ---- Enlace de inscripción: solo se acepta http(s) ---- */
+  function enlaceSeguro(v) { v = String(v || '').trim(); return /^https?:\/\/\S+$/i.test(v) ? v : ''; }
+
   /* ---- Imágenes ---- */
   function urlImagen(v, ancho) {
     v = String(v || '').trim(); if (!v) return '';
@@ -91,14 +94,15 @@
     fecha: ['fecha', 'fechainicio', 'inicio', 'dia'], fin: ['fechafin', 'fin', 'hasta', 'fechafinal'],
     hora: ['hora', 'horario'], actividad: ['actividad', 'evento', 'nombre', 'titulo', 'actividades'],
     comite: ['comite', 'comites', 'area', 'division'], lugar: ['lugar', 'ubicacion', 'sitio'],
-    descripcion: ['descripcion', 'detalle', 'detalles'], imagen: ['imagen', 'foto', 'poster', 'afiche'], color: ['color']
+    descripcion: ['descripcion', 'detalle', 'detalles'], imagen: ['imagen', 'foto', 'poster', 'afiche'], color: ['color'],
+    inscripcion: ['inscripcion', 'inscribirse', 'inscribirme', 'formulario', 'enlaceinscripcion', 'enlaceformulario']
   };
   function procesar(csv) {
     var filas = leerCSV(csv).filter(function (f) { return f.some(function (x) { return x.trim(); }); });
     if (!filas.length) return [];
     var enc = filas[0].map(function (h) { return norm(h).replace(/[^a-z]/g, ''); }), col = {}, hay = 0;
     Object.keys(SINON).forEach(function (k) { enc.forEach(function (h, i) { if (SINON[k].indexOf(h) > -1 && col[k] == null) { col[k] = i; hay++; } }); });
-    if (hay < 2) col = { fecha: 0, fin: 1, hora: 2, actividad: 3, comite: 4, lugar: 5, descripcion: 6, imagen: 7, color: 8 };
+    if (hay < 2) col = { fecha: 0, fin: 1, hora: 2, actividad: 3, comite: 4, lugar: 5, descripcion: 6, imagen: 7, color: 8, inscripcion: 9 };
     var g = function (f, k) { return col[k] == null ? '' : String(f[col[k]] || '').trim(); };
     var out = [];
     filas.slice(1).forEach(function (f, i) {
@@ -107,7 +111,7 @@
       var fin = fecha(g(f, 'fin')); if (!fin || clave(fin) < clave(ini)) fin = ini;
       var com = g(f, 'comite');
       out.push({ id: i, ini: ini, fin: fin, hora: g(f, 'hora'), actividad: act, comite: com, k: claveComite(com),
-                 lugar: g(f, 'lugar'), descripcion: g(f, 'descripcion'), imagen: g(f, 'imagen'), color: g(f, 'color') });
+                 lugar: g(f, 'lugar'), descripcion: g(f, 'descripcion'), imagen: g(f, 'imagen'), color: g(f, 'color'), inscripcion: enlaceSeguro(g(f, 'inscripcion')) });
     });
     return out.sort(function (a, b) { return clave(a.ini) - clave(b.ini) || a.id - b.id; });
   }
@@ -149,6 +153,12 @@
     if (ev.lugar) meta.appendChild(el('span', '', '📍 ' + ev.lugar));
     cuerpo.appendChild(meta);
 
+    if (ev.inscripcion) {
+      var ins = el('a', 'prox-inscribir', '📝 Inscribirme'); ins.href = ev.inscripcion; ins.target = '_blank'; ins.rel = 'noopener';
+      ins.setAttribute('aria-label', 'Inscribirme a ' + ev.actividad);
+      cuerpo.appendChild(ins);
+    }
+
     var extra = el('div', 'prox-extra');
     if (ev.descripcion) { var p = el('p', 'prox-desc'); rico(p, ev.descripcion); extra.appendChild(p); }
     if (ev.imagen) {
@@ -175,10 +185,25 @@
     return card;
   }
 
+  /* ---- Anuncio de inscripciones abiertas (portada: <section id="anuncio-inscripcion" hidden>) ---- */
+  function anuncio(lista) {
+    var caja = document.getElementById('anuncio-inscripcion'); if (!caja) return;
+    var abiertas = lista.filter(function (e) { return e.inscripcion; });
+    if (!abiertas.length) { caja.hidden = true; return; }
+    var txt = caja.querySelector('.anuncio-texto'); if (!txt) return;
+    txt.textContent = '';
+    txt.appendChild(el('strong', '', abiertas.length === 1 ? 'Inscripciones abiertas: ' : 'Inscripciones abiertas a ' + abiertas.length + ' actividades. '));
+    if (abiertas.length === 1) txt.appendChild(document.createTextNode(abiertas[0].actividad + '. '));
+    else txt.appendChild(document.createTextNode('Próxima: ' + abiertas[0].actividad + '. '));
+    txt.appendChild(document.createTextNode('Para inscribirte, entra a Actividades.'));
+    caja.hidden = false;
+  }
+
   /* ---- Pintado ---- */
   function pintar(todas) {
     var hoy = clave(new Date());
     var lista = todas.filter(function (e) { return clave(e.fin) >= hoy; });
+    anuncio(lista);
     if (MAX) lista = lista.slice(0, MAX);
     cont.textContent = '';
     if (!lista.length) {
