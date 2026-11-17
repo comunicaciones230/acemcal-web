@@ -1298,3 +1298,12 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
   font-family:"Poppins",system-ui,sans-serif;font-weight:600;font-size:.9rem;
   background:var(--lima);color:var(--marino);padding:.4rem .9rem;border-radius:999px;white-space:nowrap;
 }
+
+/* Pilares de cada comité: un pilar por fila + contacto del Local */
+.pilares-lista{list-style:none;padding-left:0}
+.pilares-lista li{padding:.5rem 0;border-bottom:1px dashed var(--borde)}
+.pilares-lista li:first-child{padding-top:0}
+.pilares-lista li:last-child{border-bottom:0;padding-bottom:0}
+.pilares-lista strong{display:block;color:var(--marino);font-size:.94rem;line-height:1.3}
+.pilares-lista .pilar-desc{display:block;margin-top:.1rem;color:var(--suave);font-size:.86rem;line-height:1.4}
+.perfil-campo .correo{margin-top:.15rem}

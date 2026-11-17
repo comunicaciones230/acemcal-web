@@ -581,47 +581,90 @@
     });
   }
 
-  /* PILARES de cada comité: pestaña «pilares» del Sheets (la llena cada comité local).
-     Columnas, en este orden: Comité | A quién contactar | Qué hacemos | Small working groups |
-     Grupos nacionales | Convocatorias | Más información (enlace).
-     Se une con la pestaña de comités por el NOMBRE o la SIGLA (SCOPE, SCORA, DSM...). */
-  function buscarPilares(nombre, pilares) {
+  /* PILARES de cada comité: pestaña «Pilares» del Sheets (la llena cada comité local).
+     Columnas, en este orden: Comité | Pilar | Descripción. UNA FILA POR PILAR (un comité puede tener varias).
+     Se une con la pestaña de comités por el NOMBRE o la SIGLA (SCOPE, SCORA, DSM...).
+     «¿A quién puedes contactar?» sale solo: es el correo del Local que aparece en la pestaña Equipo,
+     buscado por el cargo que va después del guion en «Responsable» (p. ej. «Darcy Solarte - LORA» → LORA). */
+  function pilaresDe(nombre, grupos) {
     var k = nombreClave(nombre);
-    if (!k) return null;
-    var i;
-    for (i = 0; i < pilares.length; i++) if (pilares[i].clave === k) return pilares[i];
+    if (!k) return [];
+    if (grupos[k]) return grupos[k];
 
-    /* Plan B: todas las palabras del más corto están en el más largo («SCOPE» dentro de «Comité de Intercambios (SCOPE)»).
-       Solo si hay un único candidato. */
-    var pk = k.split(' '), candidatos = [];
-    pilares.forEach(function (p) {
-      var pp = p.clave.split(' ');
+    /* Plan B: todas las palabras del más corto están en el más largo. Solo si hay un único candidato. */
+    var pk = k.split(' '), hallados = [];
+    Object.keys(grupos).forEach(function (g) {
+      var pp = g.split(' ');
       var corto = pk.length <= pp.length ? pk : pp;
       var largo = pk.length <= pp.length ? pp : pk;
-      if (corto.length && corto.every(function (w) { return largo.indexOf(w) !== -1; })) candidatos.push(p);
+      if (corto.length && corto.every(function (w) { return largo.indexOf(w) !== -1; })) hallados.push(g);
     });
-    return candidatos.length === 1 ? candidatos[0] : null;
+    return hallados.length === 1 ? grupos[hallados[0]] : [];
   }
 
-  function fichaPilares(p) {
-    return panelCampos([
-      { etiqueta: '¿A quién puedes contactar?', valor: p.contacto, tipo: 'lista' },
-      { etiqueta: '¿Qué hacemos?', valor: p.queHacemos },
-      { etiqueta: 'Small working groups', valor: p.swg, tipo: 'etiquetas' },
-      { etiqueta: 'Grupos nacionales', valor: p.nacionales, tipo: 'etiquetas' },
-      { etiqueta: 'Convocatorias', valor: p.convocatorias, tipo: 'lista' },
-      { etiqueta: 'Más información', valor: p.enlace, tipo: 'enlace', texto: 'Más información →' }
-    ]);
+  function localDe(responsable, equipo) {
+    var texto = String(responsable || '').replace(/\*/g, '').trim();
+    if (!texto) return null;
+    var partes = texto.split(/\s+[-–—]\s+/);
+    var cargo = partes.length > 1 ? nombreClave(partes[partes.length - 1]) : '';
+    var nombre = nombreClave(partes[0]);
+    var i, porNombre = null;
+    for (i = 0; i < equipo.length; i++) {
+      if (cargo && nombreClave(equipo[i].cargo) === cargo) return equipo[i];
+      if (!porNombre && nombre && nombreClave(equipo[i].nombre) === nombre) porNombre = equipo[i];
+    }
+    return porNombre;
   }
 
-  function pintarComites(lista, pilaresCrudos) {
+  function campoPanel(etiqueta) {
+    var bloque = document.createElement('div'); bloque.className = 'perfil-campo';
+    var t = document.createElement('span'); t.className = 'perfil-etiqueta'; t.textContent = etiqueta;
+    bloque.appendChild(t);
+    return bloque;
+  }
+
+  function fichaPilares(pilares, local) {
+    var panel = document.createElement('div');
+    panel.className = 'persona-perfil';
+
+    if (pilares.length) {
+      var b1 = campoPanel('¿Qué hacemos?');
+      var ul = document.createElement('ul'); ul.className = 'perfil-lista pilares-lista';
+      pilares.forEach(function (p) {
+        var li = document.createElement('li');
+        var t = document.createElement('strong'); enriquecido(t, p.pilar); li.appendChild(t);
+        if (p.descripcion) { var d = document.createElement('span'); d.className = 'pilar-desc'; enriquecido(d, p.descripcion); li.appendChild(d); }
+        ul.appendChild(li);
+      });
+      b1.appendChild(ul); panel.appendChild(b1);
+    }
+
+    if (local && local.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(local.correo)) {
+      var b2 = campoPanel('¿A quién puedes contactar?');
+      var quien = document.createElement('p');
+      quien.textContent = [local.nombre, local.cargo].filter(Boolean).join(' · ');
+      b2.appendChild(quien);
+      var m = document.createElement('p'); m.className = 'correo';
+      var al = document.createElement('a'); al.href = 'mailto:' + local.correo; al.textContent = local.correo;
+      m.appendChild(al); b2.appendChild(m);
+      panel.appendChild(b2);
+    }
+
+    return panel.childNodes.length ? panel : null;
+  }
+
+  function pintarComites(lista, pilaresCrudos, equipoCrudo) {
     var cont = document.getElementById('comites');
     lista = (lista || []).filter(function (x) { return x.nombre; });
     if (!cont || !lista.length) return;
 
-    var pilares = (pilaresCrudos || [])
-      .filter(function (x) { return x.nombre; })
-      .map(function (x) { x.clave = nombreClave(x.nombre); return x; });
+    var grupos = {};
+    (pilaresCrudos || []).forEach(function (x) {
+      if (!x.nombre || !x.pilar) return;
+      var k = nombreClave(x.nombre);
+      (grupos[k] = grupos[k] || []).push(x);
+    });
+    var equipo = equipoCrudo || [];
 
     cont.textContent = '';
     var g = agrupar(lista);
@@ -637,9 +680,9 @@
         if (c.responsable) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, c.responsable); cuerpo.appendChild(r); }
         if (c.descripcion) { var p = document.createElement('p'); p.className = 'desc'; enriquecido(p, c.descripcion.replace(/\|\|/g, '\n')); cuerpo.appendChild(p); }
 
-        var info = buscarPilares(c.nombre, pilares) || buscarPilares(c.responsable, pilares);
-        var panel = info ? fichaPilares(info) : null;
-        if (panel) botonConoceme(cuerpo, panel, 'Conoce los pilares', t);
+        var pilares = pilaresDe(c.nombre, grupos);
+        var panel = fichaPilares(pilares, localDe(c.responsable, equipo));
+        if (panel) botonConoceme(cuerpo, panel, pilares.length ? 'Conoce los pilares' : 'Contacto', t);
 
         t.appendChild(cuerpo); fila.appendChild(t);
       });
@@ -755,8 +798,9 @@
       if (document.getElementById('comites')) {
         Promise.all([
           obtenerLista(d.hojaComites, d.comites, ['grupo', 'nombre', 'responsable', 'descripcion', 'imagen']),
-          obtenerLista(d.hojaPilares, d.pilares, ['nombre', 'contacto', 'queHacemos', 'swg', 'nacionales', 'convocatorias', 'enlace'])
-        ]).then(function (r) { pintarComites(r[0], r[1]); });
+          obtenerLista(d.hojaPilares, d.pilares, ['nombre', 'pilar', 'descripcion']),
+          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo'])
+        ]).then(function (r) { pintarComites(r[0], r[1], r[2]); });
       }
 
       if (document.getElementById('entradas-siglas')) {
