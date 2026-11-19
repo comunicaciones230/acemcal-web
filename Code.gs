@@ -1,136 +1,81 @@
 /**
- * ACEMCAL | Solicitud de certificados y avales
- * Aplicación web NUEVA e independiente (no toca la de puntos ni la de inscripción).
- * Se crea desde la hoja de Google institucional: Extensiones > Apps Script.
+ * ACEMCAL | Motor público de contenidos
+ * Vincular este proyecto a la hoja de cálculo institucional.
+ * IMPORTANTE: solo publicar aquí información aprobada para difusión pública.
  */
 const ZONA = 'America/Bogota';
-const CORREO_ACEMCAL = 'acemcal@ucaldas.edu.co';
-const ID_LIBRO = ''; // Déjalo vacío si el script se creó desde la hoja
-const HOJA_SOL = 'Solicitudes', HOJA_CFG = 'Configuracion', HOJA_FES = 'Festivos';
-const ENCABEZADOS = ['ID', 'Fecha de solicitud', 'Nombre completo', 'Código SIA', 'Semestre', 'Correo', 'Teléfono',
-  'Tipo de documento', 'Fecha requerida', 'Detalle', 'Estado', 'Observaciones'];
-const TIPOS_BASE = [
-  ['Certificado de pertenencia a ACEMCAL', 3, 'Constancia de que eres miembro de la asociación.', 'Sí'],
-  ['Certificado de participación en actividad', 5, 'Indica la actividad y la fecha en el detalle.', 'Sí'],
-  ['Aval institucional', 10, 'Para eventos, ponencias o proyectos. Explica el propósito.', 'Sí'],
-  ['Otro documento', 5, 'Describe con claridad lo que necesitas.', 'Sí']
-];
-const FESTIVOS_BASE = ['2026-12-08', '2026-12-25', '2027-01-01', '2027-01-11'];
-
-function salida(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function libro_() { return ID_LIBRO ? SpreadsheetApp.openById(ID_LIBRO) : SpreadsheetApp.getActive(); }
-function esc_(t) { return String(t).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m])); }
-// Evita que un texto que empiece por = + - @ se ejecute como fórmula en la hoja.
-function seguro_(t) { t = String(t == null ? '' : t).trim(); return /^[=+\-@]/.test(t) ? "'" + t : t; }
-
-// Crea las pestañas Solicitudes, Configuracion y Festivos si aún no existen. Ejecútala una vez a mano.
-function configurar() { preparar_(); }
-function preparar_() {
-  const l = libro_();
-  let s = l.getSheetByName(HOJA_SOL);
-  if (!s) {
-    s = l.insertSheet(HOJA_SOL);
-    s.getRange(1, 1, 1, ENCABEZADOS.length).setValues([ENCABEZADOS]).setFontWeight('bold').setBackground('#06064F').setFontColor('#FFFFFF');
-    s.setFrozenRows(1);
-    s.getRange('K2:K1000').setDataValidation(SpreadsheetApp.newDataValidation()
-      .requireValueInList(['Recibida', 'En trámite', 'Entregada', 'Rechazada'], true).build());
-  }
-  let c = l.getSheetByName(HOJA_CFG);
-  if (!c) {
-    c = l.insertSheet(HOJA_CFG);
-    c.getRange(1, 1, 1, 4).setValues([['Tipo de documento', 'Días hábiles mínimos', 'Indicación', 'Activo (Sí/No)']])
-      .setFontWeight('bold').setBackground('#06064F').setFontColor('#FFFFFF');
-    c.getRange(2, 1, TIPOS_BASE.length, 4).setValues(TIPOS_BASE);
-    c.setFrozenRows(1); c.setColumnWidth(1, 300); c.setColumnWidth(3, 420);
-  }
-  let f = l.getSheetByName(HOJA_FES);
-  if (!f) {
-    f = l.insertSheet(HOJA_FES);
-    f.getRange(1, 1).setValue('Festivos (no cuentan como días hábiles) · formato AAAA-MM-DD')
-      .setFontWeight('bold').setBackground('#06064F').setFontColor('#FFFFFF');
-    f.getRange(2, 1, FESTIVOS_BASE.length, 1).setNumberFormat('@').setValues(FESTIVOS_BASE.map(x => [x]));
-    f.setColumnWidth(1, 420);
-  }
-  return { s: s, c: c };
+const HOJAS = {
+  Actividades: ['Fecha','Actividad','Lugar','Descripcion','Imagen','Tipo','Visible'],
+  Recursos: ['Seccion','Categoria','Titulo','Descripcion','Enlace','Visible'],
+  Diccionario: ['Sigla','Termino','Definicion','Categoria','Visible'],
+  Galeria: ['Foto','Titulo','Descripcion','Destacada','Visible'],
+  Equipo: ['Grupo','Nombre','Cargo','Foto','Correo','Orden','Visible'],
+  Comites: ['Grupo','Nombre','Responsable','Descripcion','Imagen','Orden','Visible'],
+  Tarjetas: ['Pagina','Seccion','Orden','Titulo','Descripcion','Imagen','Icono','Enlace','Fecha','Visible']
+};
+const EJEMPLOS = {
+  Actividades: [['15/03/2027','Ejemplo: Bienvenida a primíparos','Facultad de Ciencias para la Salud','','','','NO']],
+  Recursos: [['biblioteca','Guías de estudio','Ejemplo: Guía de anatomía','Descripción breve del recurso.','https://ejemplo.org/guia.pdf','NO']],
+  Diccionario: [['PA','Presión arterial','Fuerza que ejerce la sangre sobre las paredes de las arterias.','Fisiología','NO']],
+  Galeria: [['CECIM2026/foto1.jpg','Ejemplo: CECIM 2026','Sede Manizales.','SI','NO']],
+  Equipo: [['Junta Directiva','Nombre de ejemplo','Cargo','/logo.png','','1','NO']],
+  Comites: [['Comités','Nombre del comité','Responsable','Descripción del área de trabajo.','','1','NO']],
+  Tarjetas: [
+    ['institucional','Identidad','1','Quiénes somos','ACEMCAL es una organización estudiantil, académica y científica, sin ánimo de lucro, autónoma, democrática y no partidista, reconocida por la Universidad de Caldas.','', '🏛️','','','SI'],
+    ['institucional','Misión','2','Nuestra misión','Acompañar a los estudiantes de Medicina de la Universidad de Caldas durante su proceso de formación, promoviendo competencias investigativas, conocimientos médicos y habilidades prácticas, humanísticas y de liderazgo para el ejercicio de una medicina científica y con vocación social.','','🎯','','','SI'],
+    ['institucional','Visión','3','Nuestra visión','Ser una asociación reconocida en los ámbitos regional, nacional e internacional por promover la formación investigativa, la producción científica, la capacitación del talento humano en salud y la asistencia comunitaria.','','🔭','','','SI'],
+    ['institucional','Principios','4','Autonomía','Actuamos con independencia en nuestras decisiones y procesos organizativos.','','🧭','','','SI'],
+    ['institucional','Principios','5','Democracia','Promovemos la participación, la deliberación y la construcción colectiva.','','⚖️','','','SI'],
+    ['institucional','Principios','6','Rigor científico','Fomentamos el pensamiento crítico, la investigación y el conocimiento sustentado en evidencia.','','🔬','','','SI'],
+    ['institucional','Principios','7','Humanismo y responsabilidad social','Reconocemos la dignidad de las personas y el compromiso de la medicina con las comunidades.','','🤝','','','SI'],
+    ['historia','Trayectoria','1','1987 · Fundación de ACEMCAL','Nace la Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas.','','📍','','1987','SI'],
+    ['historia','Trayectoria','2','1989 · Consolidación de ASCEMCOL','ACEMCAL hizo parte de las asociaciones pioneras en los procesos que dieron origen a la organización nacional.','','🏛️','','1989','SI'],
+    ['historia','Trayectoria','3','Actualidad · Proyección científica y social','La asociación continúa promoviendo formación, investigación, liderazgo y trabajo comunitario.','','🌱','','Actualidad','SI'],
+    ['instruyete','Espacios académicos','1','Biblioteca académica','Libros, apuntes, guías, artículos científicos y materiales de apoyo.','','📚','/biblioteca/','','SI'],
+    ['instruyete','Espacios académicos','2','Diccionario médico','Siglas, abreviaturas, conceptos y términos de la formación médica.','','🔎','/diccionario/','','SI'],
+    ['instruyete','Espacios académicos','3','Conoce ACEMCAL y ASCEMCOL','Recursos para comprender nuestra asociación y el movimiento científico estudiantil.','','🧭','/conoce/','','SI'],
+    ['instruyete','Espacios académicos','4','Pon a prueba tus conocimientos','Bancos de preguntas, cuestionarios y casos para fortalecer el razonamiento.','','🧠','/preguntas/','','SI'],
+    ['instruyete','Espacios académicos','5','Investiga con ACEMCAL','Proyectos, semilleros, convocatorias y oportunidades de investigación.','','🔬','/investiga/','','SI'],
+    ['instruyete','Espacios académicos','6','Aprende en la práctica','Materiales para conectar las ciencias básicas con la clínica.','','🩺','/practica/','','SI'],
+    ['instruyete','Espacios académicos','7','Oportunidades académicas','Cursos, congresos, becas y convocatorias de interés.','','🌱','/oportunidades/','','SI'],
+    ['afiliaciones','Vínculos institucionales','1','ASCEMCOL','ACEMCAL hizo parte de las asociaciones pioneras que participaron en los procesos que dieron origen a la organización nacional de sociedades científicas de estudiantes de Medicina.','','🇨🇴','','','SI'],
+    ['afiliaciones','Vínculos institucionales','2','FMCI','ACEMCAL mantiene su afiliación a la FMCI.','','🌎','','','SI']
+  ]
+};
+function doGet(e) {
+  const nombre = e && e.parameter && e.parameter.hoja;
+  if (!nombre || !Object.prototype.hasOwnProperty.call(HOJAS,nombre)) return salida({ok:false,error:'Hoja no válida'});
+  const cache=CacheService.getScriptCache(), key='acemcal_v2_'+nombre, cached=cache.get(key);
+  if (cached) return salida(JSON.parse(cached));
+  const resultado={ok:true,hoja:nombre,filas:leerHoja(nombre)};
+  try { cache.put(key,JSON.stringify(resultado),60); } catch(err) {}
+  return salida(resultado);
 }
-
-function festivos_() {
-  const h = libro_().getSheetByName(HOJA_FES), o = {};
-  if (!h || h.getLastRow() < 2) return o;
-  h.getRange(2, 1, h.getLastRow() - 1, 1).getValues().forEach(r => {
-    const v = r[0];
-    if (v instanceof Date) o[Utilities.formatDate(v, ZONA, 'yyyy-MM-dd')] = 1;
-    else if (v) o[String(v).trim()] = 1;
+function salida(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }
+function normalizar(t) { return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function leerHoja(nombre) {
+  const h=SpreadsheetApp.getActive().getSheetByName(nombre); if(!h || h.getLastRow()<2) return [];
+  const values=h.getDataRange().getValues(), keys=values[0].map(normalizar), out=[];
+  for(let i=1;i<values.length;i++) {
+    const row={}; keys.forEach((k,j)=>{ if(!k)return; let v=values[i][j]; if(v instanceof Date)v=Utilities.formatDate(v,ZONA,'dd/MM/yyyy'); row[k]=String(v==null?'':v).trim(); });
+    if(Object.values(row).every(v=>v===''))continue;
+    if(normalizar(row.visible)==='no' || normalizar(row.visible)==='false')continue;
+    out.push(row);
+  }
+  return out;
+}
+function configurarHojas() {
+  const ss=SpreadsheetApp.getActive();
+  Object.keys(HOJAS).forEach(nombre=>{
+    let h=ss.getSheetByName(nombre); if(!h)h=ss.insertSheet(nombre);
+    if(h.getLastRow()===0) {
+      h.getRange(1,1,1,HOJAS[nombre].length).setValues([HOJAS[nombre]]).setFontWeight('bold').setBackground('#06064F').setFontColor('#FFFFFF');
+      const ejemplos=EJEMPLOS[nombre]||[]; if(ejemplos.length)h.getRange(2,1,ejemplos.length,HOJAS[nombre].length).setValues(ejemplos);
+      h.setFrozenRows(1); h.autoResizeColumns(1,HOJAS[nombre].length); h.getRange(1,1,Math.max(2,h.getMaxRows()),HOJAS[nombre].length).setVerticalAlignment('middle');
+      if(nombre==='Tarjetas')h.setColumnWidth(5,480);
+    }
   });
-  return o;
+  SpreadsheetApp.getUi().alert('Estructura ACEMCAL creada. Revisa la pestaña Tarjetas y luego implementa la aplicación web.');
 }
-
-// Primera fecha posible: cuenta solo lunes a viernes que no sean festivos, desde mañana.
-function fechaMinima_(dias, fest) {
-  const d = new Date(); let n = 0, k = '';
-  while (n < dias) {
-    d.setDate(d.getDate() + 1);
-    k = Utilities.formatDate(d, ZONA, 'yyyy-MM-dd');
-    if (Number(Utilities.formatDate(d, ZONA, 'u')) < 6 && !fest[k]) n++;
-  }
-  return Utilities.formatDate(d, ZONA, 'yyyy-MM-dd');
-}
-
-function tipos_() {
-  const { c } = preparar_(), fest = festivos_();
-  return c.getDataRange().getValues().slice(1)
-    .filter(r => r[0] && String(r[3]).trim().toLowerCase() !== 'no')
-    .map(r => { const dias = Number(r[1]) || 0; return { tipo: String(r[0]).trim(), dias: dias, nota: String(r[2] || '').trim(), minima: fechaMinima_(dias, fest) }; });
-}
-
-// El sitio pide aquí la lista de documentos y sus fechas mínimas.
-function doGet() { return salida({ ok: true, tipos: tipos_() }); }
-
-function plantilla_(titulo, cuerpo) {
-  return '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;color:#1B1B3A">' +
-    '<div style="background:#06064F;color:#fff;padding:18px 22px;font-size:18px;font-weight:bold">' + titulo + '</div>' +
-    '<div style="height:5px;background:linear-gradient(90deg,#4BB9E8 40%,#99CC0B 40% 70%,#F4D03A 70%)"></div>' +
-    '<div style="padding:20px 22px;line-height:1.55;font-size:15px">' + cuerpo + '</div></div>';
-}
-
-// Recibe la solicitud que envía la página (JSON enviado como texto plano, igual que la inscripción).
-function doPost(e) {
-  let d;
-  try { d = JSON.parse(e.postData.contents); } catch (err) { return salida({ ok: false, mensaje: 'No se entendió la solicitud.' }); }
-  if (d.web) return salida({ ok: true }); // campo trampa: un robot lo llenó
-  const t = tipos_().find(x => x.tipo === String(d.tipo || '').trim());
-  if (!t) return salida({ ok: false, mensaje: 'Selecciona un documento válido.' });
-  const nombre = String(d.nombre || '').trim(), codigo = String(d.codigo || '').trim(), correo = String(d.correo || '').trim();
-  const fecha = String(d.fecha || '').trim(), detalle = String(d.detalle || '').trim();
-  if (nombre.split(/\s+/).length < 2) return salida({ ok: false, mensaje: 'Escribe tu nombre completo (nombre y apellido).' });
-  if (!/^\d{4,15}$/.test(codigo)) return salida({ ok: false, mensaje: 'Escribe tu código SIA, solo con números.' });
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return salida({ ok: false, mensaje: 'Escribe un correo válido.' });
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return salida({ ok: false, mensaje: 'Escoge la fecha en que necesitas el documento.' });
-  if (fecha < t.minima) return salida({ ok: false, mensaje: 'Este documento requiere mínimo ' + t.dias + ' días hábiles de anticipación. La primera fecha disponible es ' + t.minima.split('-').reverse().join('/') + '.' });
-  if (detalle.length < 10) return salida({ ok: false, mensaje: 'Cuéntanos con un poco más de detalle para qué lo necesitas.' });
-  if (!d.acepto) return salida({ ok: false, mensaje: 'Debes autorizar el tratamiento de tus datos.' });
-
-  const lock = LockService.getScriptLock(); lock.waitLock(20000);
-  let id;
-  try {
-    const { s } = preparar_();
-    id = 'SOL-' + ('000' + s.getLastRow()).slice(-4);
-    s.appendRow([id, new Date(), seguro_(nombre).slice(0, 120), codigo, seguro_(d.semestre).slice(0, 20), correo.slice(0, 120),
-      seguro_(d.telefono).slice(0, 25), t.tipo, fecha, seguro_(detalle).slice(0, 800), 'Recibida', '']);
-  } finally { lock.releaseLock(); }
-
-  const fechaTxt = fecha.split('-').reverse().join('/');
-  const filas = [['Código', id], ['Nombre', nombre], ['Código SIA', codigo], ['Semestre', d.semestre || '—'], ['Correo', correo],
-    ['Teléfono', d.telefono || '—'], ['Documento', t.tipo], ['Fecha requerida', fechaTxt], ['Detalle', detalle]]
-    .map(f => '<tr><td style="padding:3px 14px 3px 0;vertical-align:top"><b>' + f[0] + '</b></td><td>' + esc_(f[1]) + '</td></tr>').join('');
-  try {
-    MailApp.sendEmail({ to: CORREO_ACEMCAL, replyTo: correo, name: 'Solicitudes ACEMCAL',
-      subject: 'Nueva solicitud ' + id + ' · ' + t.tipo,
-      htmlBody: plantilla_('Nueva solicitud de documento', '<p>Se recibió una solicitud desde la página web.</p><table>' + filas +
-        '</table><p>Al responder este correo, su respuesta llegará directamente al solicitante.</p>') });
-    MailApp.sendEmail({ to: correo, name: 'ACEMCAL', subject: 'Recibimos tu solicitud ' + id,
-      htmlBody: plantilla_('Solicitud recibida', '<p>Cordial saludo, ' + esc_(nombre) + '.</p><p>La Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas (ACEMCAL) recibió su solicitud de <b>' +
-        esc_(t.tipo) + '</b>, con código <b>' + id + '</b>, requerida para el <b>' + fechaTxt + '</b>.</p><p>Le informaremos por este medio cuando el documento esté listo.</p><p>Ciencia médica con calidad humana.<br><b>ACEMCAL</b></p>') });
-  } catch (err) { /* la solicitud ya quedó guardada en la hoja aunque falle el correo */ }
-  return salida({ ok: true, id: id });
-}
+function limpiarCache() { const c=CacheService.getScriptCache(); Object.keys(HOJAS).forEach(n=>c.remove('acemcal_v2_'+n)); }
+function onEdit(e) { limpiarCache(); }
