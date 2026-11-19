@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud de documentos | ACEMCAL</title>
+<meta name="description" content="Solicita certificados y avales de ACEMCAL en línea, con los días mínimos de anticipación para cada documento.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261118a">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="equipo.html">Equipo</a>
+      <a href="que-hacemos.html">Qué hacemos</a>
+      <a href="actividades.html">Actividades</a>
+      <a href="instruyete.html">Instrúyete</a>
+      <a href="miembros.html" aria-current="page">Miembros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261118a"></script>
+
+<main>
+  <div class="titulo-pagina centrado" data-fondo="solicitudes">
+    <div class="envoltura">
+      <h1>Solicitud de documentos</h1>
+      <p>Pide tus certificados y avales de ACEMCAL en línea.</p>
+    </div>
+  </div>
+
+  <div class="cuerpo-pagina">
+
+  <section class="seccion-subnav centrada">
+    <div class="envoltura">
+      <div class="subnav-miembros">
+        <a href="miembros.html">Consultar puntos</a>
+        <a href="inscripcion.html">Inscribirme</a>
+        <a href="solicitudes.html" aria-current="page">Solicitar documentos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = solicitudes) -->
+  <section class="seccion-tarjetas">
+    <div class="envoltura">
+      <div data-tarjetas="solicitudes"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltura inscripcion-centro">
+      <h2>Solicita un documento</h2>
+      <p>Cada documento necesita unos días de anticipación para elaborarse y firmarse. Al elegirlo, verás la primera fecha disponible.</p>
+      <ol class="pasos-fila">
+        <li>Elige el documento</li>
+        <li>Escoge una fecha que respete los días mínimos</li>
+        <li>Pulsa <strong>Enviar solicitud</strong></li>
+      </ol>
+
+      <div class="marco-app marco-form">
+        <form id="form-solicitud" class="form-puntos" novalidate autocomplete="off">
+          <label for="sol-nombre">Nombre completo</label>
+          <input id="sol-nombre" type="text" maxlength="120" required>
+
+          <div class="dos-col">
+            <div>
+              <label for="sol-codigo">Código SIA</label>
+              <input id="sol-codigo" type="text" inputmode="numeric" maxlength="15" required>
+            </div>
+            <div>
+              <label for="sol-semestre">Semestre (opcional)</label>
+              <input id="sol-semestre" type="text" maxlength="20">
+            </div>
+          </div>
+
+          <label for="sol-correo">Correo</label>
+          <input id="sol-correo" type="email" maxlength="120" required>
+
+          <label for="sol-telefono">Teléfono o WhatsApp (opcional)</label>
+          <input id="sol-telefono" type="tel" inputmode="tel" maxlength="25">
+
+          <label for="sol-tipo">¿Qué documento necesitas?</label>
+          <select id="sol-tipo" required disabled><option value="">Cargando…</option></select>
+          <p id="sol-nota" class="nota-solicitud" aria-live="polite"></p>
+
+          <label for="sol-fecha">¿Para qué fecha lo necesitas?</label>
+          <input id="sol-fecha" type="date" required disabled>
+
+          <label for="sol-detalle">Detalle de la solicitud</label>
+          <textarea id="sol-detalle" rows="4" maxlength="800" placeholder="Actividad, evento o propósito del documento" required></textarea>
+
+          <input id="sol-web" class="trampa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="check-estado"><input id="sol-acepto" type="checkbox"> Autorizo el tratamiento de mis datos personales para gestionar esta solicitud en ACEMCAL.</label>
+
+          <button type="submit" class="boton" id="btn-sol">Enviar solicitud</button>
+        </form>
+        <div id="resultado-sol" class="resultado-puntos" aria-live="polite"></div>
+        <p id="sol-aviso" class="aviso-app" hidden>Muy pronto: las solicitudes de documentos estarán disponibles aquí.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  </main>
+
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261118a" defer></script>
+<script src="config.js?v=20261118a" defer></script>
+<script src="tarjetas.js?v=20261118a" defer></script>
+
+<script>
+/* Solicitud de documentos: pide la lista a la aplicación de Apps Script y envía los datos (URL en config.js) */
+document.addEventListener('DOMContentLoaded', function () {
+  var url = String(window.ACEMCAL_SOLICITUDES || '').trim();
+  var form = document.getElementById('form-solicitud');
+  var salida = document.getElementById('resultado-sol');
+  var tipo = document.getElementById('sol-tipo'), fecha = document.getElementById('sol-fecha'), nota = document.getElementById('sol-nota');
+  var tipos = [];
+  if (!/^https:\/\//i.test(url)) {
+    form.hidden = true;
+    document.getElementById('sol-aviso').hidden = false;
+    return;
+  }
+  function mensaje(texto, clase) {
+    while (salida.firstChild) salida.removeChild(salida.firstChild);
+    var p = document.createElement('p');
+    p.className = 'msg-puntos ' + (clase || '');
+    p.textContent = texto;
+    salida.appendChild(p);
+  }
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function bonita(iso) { return iso.split('-').reverse().join('/'); }
+  function opcion(texto, valor) { var o = document.createElement('option'); o.value = valor; o.textContent = texto; return o; }
+
+  fetch(url, { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok || !r.tipos || !r.tipos.length) throw new Error('sin datos');
+      tipos = r.tipos;
+      while (tipo.firstChild) tipo.removeChild(tipo.firstChild);
+      tipo.appendChild(opcion('Selecciona una opción', ''));
+      tipos.forEach(function (t) { tipo.appendChild(opcion(t.tipo, t.tipo)); });
+      tipo.disabled = false;
+    })
+    .catch(function () {
+      tipo.firstChild.textContent = 'No se pudo cargar la lista';
+      mensaje('No pudimos cargar los documentos. Recarga la página o escríbenos a acemcal@ucaldas.edu.co.', 'aviso');
+    });
+
+  tipo.addEventListener('change', function () {
+    var t = tipos.filter(function (x) { return x.tipo === tipo.value; })[0];
+    fecha.disabled = !t; fecha.value = '';
+    fecha.min = t ? t.minima : '';
+    nota.textContent = t ? (t.nota ? t.nota + ' ' : '') + 'Se requieren mínimo ' + t.dias + ' días hábiles: la primera fecha disponible es el ' + bonita(t.minima) + '.' : '';
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var t = tipos.filter(function (x) { return x.tipo === tipo.value; })[0];
+    var d = {
+      nombre: v('sol-nombre'), codigo: v('sol-codigo'), semestre: v('sol-semestre'), correo: v('sol-correo'),
+      telefono: v('sol-telefono'), tipo: tipo.value, fecha: fecha.value, detalle: v('sol-detalle'),
+      web: v('sol-web'), acepto: document.getElementById('sol-acepto').checked
+    };
+    if (d.nombre.split(/\s+/).length < 2) return mensaje('Escribe tu nombre completo (nombre y apellido).', 'aviso');
+    if (!/^\d{4,15}$/.test(d.codigo)) return mensaje('Escribe tu código SIA, solo con números.', 'aviso');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) return mensaje('Escribe un correo válido.', 'aviso');
+    if (!t) return mensaje('Selecciona el documento que necesitas.', 'aviso');
+    if (!d.fecha) return mensaje('Escoge la fecha en que necesitas el documento.', 'aviso');
+    if (d.fecha < t.minima) return mensaje('Para este documento la primera fecha disponible es el ' + bonita(t.minima) + '.', 'aviso');
+    if (d.detalle.length < 10) return mensaje('Cuéntanos con un poco más de detalle para qué lo necesitas.', 'aviso');
+    if (!d.acepto) return mensaje('Debes autorizar el tratamiento de tus datos para enviar la solicitud.', 'aviso');
+
+    var boton = document.getElementById('btn-sol');
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    mensaje('Enviando tu solicitud…', 'cargando');
+
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, 25000);
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d), signal: ctl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.ok) {
+          form.hidden = true;
+          mensaje('¡Listo, ' + d.nombre.split(/\s+/)[0] + '! Recibimos tu solicitud' + (r.id ? ' (código ' + r.id + ')' : '') + '. Te enviamos una confirmación a tu correo y te avisaremos cuando el documento esté listo.', '');
+        } else {
+          mensaje(r.mensaje || 'No pudimos registrar tu solicitud. Inténtalo de nuevo.', 'aviso');
+        }
+      })
+      .catch(function () {
+        mensaje('No pudimos confirmar tu solicitud. Inténtalo de nuevo o escríbenos a acemcal@ucaldas.edu.co.', 'aviso');
+      })
+      .then(function () {
+        clearTimeout(timer);
+        boton.disabled = false; boton.textContent = 'Enviar solicitud';
+      });
+  });
+});
+</script>
+</body>
+</html>

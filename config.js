@@ -7,3 +7,5 @@ window.ACEMCAL_PUNTOS = "https://script.google.com/macros/s/AKfycbwRUX-xO2GQ4VbB
 /* Formulario de inscripción de nuevos miembros. Por defecto usa la misma aplicación de Apps Script de los puntos. */
 window.ACEMCAL_INSCRIPCION = window.ACEMCAL_PUNTOS;
 
+/* Solicitud de certificados y avales (Apps Script). Pega entre las comillas la URL /exec de ESA aplicación. */
+window.ACEMCAL_SOLICITUDES = "";
