@@ -8,4 +8,4 @@ window.ACEMCAL_PUNTOS = "https://script.google.com/macros/s/AKfycbwRUX-xO2GQ4VbB
 window.ACEMCAL_INSCRIPCION = window.ACEMCAL_PUNTOS;
 
 /* Solicitud de certificados y avales (Apps Script). Pega entre las comillas la URL /exec de ESA aplicación. */
-window.ACEMCAL_SOLICITUDES = "https://script.google.com/macros/s/AKfycbwRUX-xO2GQ4VbBPfZs0Xy7So7erEeOwKwTC8iqB-16yuyW_i_dr925k-z6hLXisAMJ9g/exec";
+window.ACEMCAL_SOLICITUDES = "https://script.google.com/macros/s/AKfycbxZK13MNx_nRhBmycALQnkhG-wYBe3r1AQCjdSUQSb-ZLjkUIPmW8vxbt2PvtNwUTWJLw/exec";
