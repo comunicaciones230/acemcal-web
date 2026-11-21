@@ -111,10 +111,10 @@
     return paso(0);
   }
 
-  function tablaPuntos(puntos) {
+  function tablaPuntos(puntos, onQuitar) {
     var caja = el('div', 'portal-tabla-caja'), t = el('table', 'portal-tabla');
     var th = el('thead'), tr = el('tr');
-    ['Fecha', 'Actividad', 'Concepto', 'Puntos'].forEach(function (h, i) {
+    ['Fecha', 'Actividad', 'Concepto', 'Puntos'].concat(onQuitar ? [''] : []).forEach(function (h, i) {
       var c = el('th', null, h); if (i === 3) c.style.textAlign = 'right'; tr.appendChild(c);
     });
     th.appendChild(tr); t.appendChild(th);
@@ -124,20 +124,22 @@
       [fecha(x.fecha), x.actividad, x.concepto || '', x.puntos].forEach(function (v, i) {
         r.appendChild(el('td', i === 3 ? 'num' : null, v == null ? '' : v));
       });
+      if (onQuitar) {
+        var td = el('td'), b = el('button', 'boton claro mini', 'Quitar'); b.type = 'button';
+        b.addEventListener('click', function () { onQuitar(x, b); });
+        td.appendChild(b); r.appendChild(td);
+      }
       tb.appendChild(r);
     });
     t.appendChild(tb); caja.appendChild(t);
     return caja;
   }
 
-  function panelAdmin(correo, pid) {
-    texto('a-sub', correo + ' · Administración');
-    var mi = $('a-miperfil');
-    mi.hidden = !pid;
-    mi.onclick = function () { portalPersona(correo, pid); };
-    mostrar('carga');
+  var ADM = { lista: [] };
 
-    Promise.all([
+  /* Lee los datos del panel y pinta el resumen y la lista (se puede repetir sin cambiar de vista). */
+  function cargarAdmin() {
+    return Promise.all([
       pagina('personas', 'id,nombre,semestre,id_sia', 'id'),
       pagina('correos', 'email,persona_id', 'email'),
       pagina('membresias', 'persona_id,periodo', 'persona_id'),
@@ -179,10 +181,19 @@
           tb.appendChild(tr);
         });
       }
+      ADM.lista = lista;
       $('a-buscar').oninput = pintarLista;
       pintarLista();
-      mostrar('admin');
-    }).catch(function () {
+    });
+  }
+
+  function panelAdmin(correo, pid) {
+    texto('a-sub', correo + ' · Administración');
+    var mi = $('a-miperfil');
+    mi.hidden = !pid;
+    mi.onclick = function () { portalPersona(correo, pid); };
+    mostrar('carga');
+    cargarAdmin().then(function () { mostrar('admin'); }).catch(function () {
       mostrar('admin');
       texto('a-conteo', 'No se pudieron cargar los datos. Recarga la página.');
     });
@@ -199,12 +210,130 @@
     cont.appendChild(x.mem.length ? ul : el('p', 'portal-sub', 'Sin membresías registradas.'));
     cont.appendChild(el('h3', null, 'Puntos (' + (Math.round(x.pts * 100) / 100) + ')'));
     var hueco = el('div'); cont.appendChild(hueco);
-    sb.from('puntos').select('fecha,actividad,concepto,puntos').eq('persona_id', x.p.id).order('fecha', { ascending: false })
+    sb.from('puntos').select('id,fecha,actividad,concepto,puntos').eq('persona_id', x.p.id).order('fecha', { ascending: false })
       .then(function (r) {
         var d = r.data || [];
-        hueco.appendChild(d.length ? tablaPuntos(d) : el('p', 'portal-sub', 'Sin puntos registrados.'));
+        hueco.appendChild(d.length ? tablaPuntos(d, function (pt, btn) {
+          if (!window.confirm('¿Quitar el punto de «' + pt.actividad + '» a ' + x.p.nombre + '?')) return;
+          btn.disabled = true;
+          llamar('admin_borrar_punto', { p_punto: pt.id }).then(cargarAdmin).then(function () {
+            var n = ADM.lista.filter(function (y) { return y.p.id === x.p.id; })[0];
+            if (n) detalle(n);
+          }).catch(function (e) { btn.disabled = false; window.alert('No se pudo quitar: ' + e.message); });
+        }) : el('p', 'portal-sub', 'Sin puntos registrados.'));
       });
     cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Coordinar puntos (solo administración) ---------- */
+  function llamar(nombre, args) {
+    return sb.rpc(nombre, args || {}).then(function (r) { if (r.error) throw new Error(r.error.message); return r.data; });
+  }
+  function aviso(id, t, ok) { var e = $(id); e.textContent = t || ''; e.className = 'portal-aviso' + (id === 'c-res' ? ' portal-ancho' : '') + (ok ? ' ok' : ''); }
+  function nombreN(s) { return sinTildes(s).replace(/\s+/g, ' ').trim(); }
+  function esNombre(t) { return !/^\d{3,6}$/.test(t) && t.indexOf('@') < 0; }
+  function periodoDe(f) { if (!f) return ''; return f.slice(0, 4) + '-' + (Number(f.slice(5, 7)) <= 6 ? 1 : 2); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-apestana]'), function (b) {
+    b.addEventListener('click', function () {
+      ['miembros', 'puntos'].forEach(function (t) { $('a-' + t).hidden = (t !== b.getAttribute('data-apestana')); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-apestana]'), function (x) { x.classList.toggle('activa', x === b); });
+      if (b.getAttribute('data-apestana') === 'puntos') cargarLotes();
+    });
+  });
+  $('c-fecha').addEventListener('change', function () { $('c-per').value = periodoDe($('c-fecha').value); });
+
+  var plan = [];
+  function buscarPersona(txt) {
+    var t = txt.trim(), n = nombreN(t), L = ADM.lista, r;
+    if (/^\d{3,6}$/.test(t)) return { c: L.filter(function (x) { return String(x.p.id_sia) === t; }), m: 'ID SIA' };
+    if (t.indexOf('@') > 0) return { c: L.filter(function (x) { return x.correos.some(function (c) { return c.toLowerCase() === n; }); }), m: 'correo' };
+    r = L.filter(function (x) { return nombreN(x.p.nombre) === n; });
+    if (r.length) return { c: r, m: 'nombre' };
+    var tk = n.split(' ').filter(function (k) { return k.length > 1; });
+    r = tk.length < 2 ? [] : L.filter(function (x) { var nn = nombreN(x.p.nombre); return tk.every(function (k) { return nn.indexOf(k) >= 0; }); });
+    return { c: r, m: 'nombre parecido' };
+  }
+
+  function pintarPlan() {
+    var ok = 0, am = 0, no = 0, tb = $('c-filas'); tb.textContent = '';
+    plan.forEach(function (e) {
+      var tr = el('tr'), celda = el('td'), est = el('td'), tag;
+      tr.appendChild(el('td', null, e.txt));
+      if (e.c.length === 1) {
+        ok++; celda.textContent = e.c[0].p.nombre + ' · ' + (e.c[0].p.id_sia || 'sin ID');
+        tag = el('span', 'etq ' + (e.m === 'nombre parecido' ? 'av' : 'ok'), e.m);
+      } else if (e.c.length > 1) {
+        am++;
+        var s = el('select', 'c-sel'); s.appendChild(el('option', null, '— elige —')).value = '';
+        e.c.forEach(function (x) { var o = el('option', null, x.p.nombre + ' (' + (x.p.id_sia || 'sin ID') + ')'); o.value = x.p.id; if (e.sel === x.p.id) o.selected = true; s.appendChild(o); });
+        s.addEventListener('change', function () { e.sel = s.value; });
+        celda.appendChild(s); tag = el('span', 'etq av', 'varias coincidencias');
+      } else {
+        no++;
+        if (esNombre(e.txt)) {
+          var lb = el('label', 'c-chk'), ck = el('input'); ck.type = 'checkbox'; ck.checked = e.nuevo;
+          ck.addEventListener('change', function () { e.nuevo = ck.checked; });
+          lb.appendChild(ck); lb.appendChild(document.createTextNode(' crear persona nueva')); celda.appendChild(lb);
+        } else { celda.textContent = 'Ese ID o correo no está en el portal; agrégala antes con su nombre.'; }
+        tag = el('span', 'etq er', 'no encontrada');
+      }
+      est.appendChild(tag); tr.appendChild(celda); tr.appendChild(est); tb.appendChild(tr);
+    });
+    texto('c-resumen', ok + ' encontradas · ' + am + ' por elegir · ' + no + ' no encontradas');
+  }
+
+  $('c-cruzar').addEventListener('click', function () {
+    var ls = $('c-lista').value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!ls.length) { aviso('c-res', 'Pega al menos una persona.'); return; }
+    aviso('c-res', '');
+    plan = ls.map(function (t) { var b = buscarPersona(t); return { txt: t, c: b.c, m: b.m, sel: '', nuevo: false }; });
+    pintarPlan(); $('c-prev').hidden = false;
+  });
+
+  $('c-guardar').addEventListener('click', function () {
+    var act = $('c-act').value.trim(), pts = parseFloat($('c-pts').value), items = [], vistos = {};
+    if (!act) { aviso('c-res', 'Falta el nombre de la actividad.'); return; }
+    if (!(pts > 0)) { aviso('c-res', 'Los puntos deben ser mayores que 0.'); return; }
+    plan.forEach(function (e) {
+      var id = e.c.length === 1 ? e.c[0].p.id : e.sel;
+      if (id) { if (!vistos[id]) { vistos[id] = 1; items.push({ persona_id: id }); } }
+      else if (e.c.length === 0 && e.nuevo && esNombre(e.txt)) items.push({ nuevo: { nombre: e.txt } });
+    });
+    if (!items.length) { aviso('c-res', 'No hay personas para guardar. Elige una coincidencia o marca «crear persona nueva».'); return; }
+    if (!window.confirm('Se guardarán ' + pts + ' punto(s) para ' + items.length + ' persona(s) en «' + act + '». ¿Continuar?')) return;
+    var btn = $('c-guardar'); btn.disabled = true;
+    llamar('admin_confirmar_carga', { p_actividad: act, p_fecha: $('c-fecha').value || null, p_concepto: $('c-con').value,
+      p_periodo: $('c-per').value || null, p_puntos: pts, p_items: items }).then(function (r) {
+      aviso('c-res', 'Listo: ' + r.insertados + ' guardados' + (r.ya_tenian ? ', ' + r.ya_tenian + ' ya tenían ese punto' : '') +
+        (r.personas_nuevas ? ', ' + r.personas_nuevas + ' personas nuevas' : '') + '.', true);
+      plan = []; $('c-lista').value = ''; $('c-prev').hidden = true;
+      return cargarAdmin().then(cargarLotes);
+    }).catch(function (e) { aviso('c-res', 'No se guardó: ' + e.message); }).then(function () { btn.disabled = false; });
+  });
+
+  function cargarLotes() {
+    return llamar('admin_lotes').then(function (d) {
+      var tb = $('c-lotes'); tb.textContent = '';
+      if (!d.length) { var v = el('tr'); var c = el('td', 'portal-sub', 'Aún no hay cargas hechas desde la web.'); c.colSpan = 5; v.appendChild(c); tb.appendChild(v); }
+      d.forEach(function (l) {
+        var tr = el('tr'), a = el('td');
+        a.appendChild(document.createTextNode(l.actividad));
+        a.appendChild(el('div', 'portal-sub', l.fecha ? fecha(l.fecha) : 'sin fecha'));
+        tr.appendChild(el('td', null, String(l.creado || '').slice(0, 16).replace('T', ' ')));
+        tr.appendChild(a); tr.appendChild(el('td', 'num', l.puntos)); tr.appendChild(el('td', 'num', l.filas));
+        var td = el('td'), b = el('button', 'boton claro mini', 'Deshacer'); b.type = 'button';
+        b.addEventListener('click', function () {
+          if (!window.confirm('¿Deshacer esta carga? Se borran sus puntos.')) return;
+          b.disabled = true;
+          llamar('admin_deshacer_lote', { p_lote: l.id }).then(function (r) {
+            aviso('c-lmsg', 'Se quitaron ' + r.eliminados + ' puntos.', true);
+            return cargarAdmin().then(cargarLotes);
+          }).catch(function (e) { b.disabled = false; aviso('c-lmsg', e.message); });
+        });
+        td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+      });
+    }).catch(function (e) { aviso('c-lmsg', 'No se pudieron leer las cargas: ' + e.message + ' (¿ya ejecutaste 4_panel_puntos.sql?)'); });
   }
 
   function cargar(sesion) {

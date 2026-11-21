@@ -30,3 +30,17 @@
 .fila-click{cursor:pointer}
 .fila-click:hover td,.fila-click:focus td{background:#eaf6fc}
 #vista-admin .portal-panel h3 + .portal-tabla-caja{margin-top:.4rem}
+
+/* Panel de administración: pestañas y coordinación de puntos */
+.admin-pestanas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.admin-pestanas .boton.activa{background:var(--marino);color:#fff}
+.portal-aviso.ok{color:#2c6e1f}
+.cform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.cform label{display:block;font-size:.82rem;color:var(--suave);margin-bottom:.2rem}
+.cform input,.cform select,.admin-texto,.c-sel{width:100%;padding:.55rem .8rem;border:1px solid var(--borde);border-radius:10px;font:inherit;background:#fff;color:var(--texto)}
+.admin-texto{margin-top:.4rem;resize:vertical}
+.cform input:focus,.cform select:focus,.admin-texto:focus,.c-sel:focus{outline:3px solid rgba(75,185,232,.45);outline-offset:1px}
+.etq{display:inline-block;border-radius:999px;padding:.12rem .6rem;font-size:.78rem;font-weight:600;white-space:nowrap}
+.etq.ok{background:#e6f5d0;color:#3d5f06}.etq.av{background:#fff4c9;color:#7a5b00}.etq.er{background:#fde4e0;color:#8a1f11}
+.c-chk{display:flex;gap:.4rem;align-items:center}
+.boton.mini{padding:.25rem .8rem;font-size:.85rem}
