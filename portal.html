@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portal de miembros | ACEMCAL</title>
+<meta name="description" content="Portal de miembros de ACEMCAL: tu perfil, tus membresías y tus puntos.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261117b">
+<link rel="stylesheet" href="portal.css?v=1">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="equipo.html">Equipo</a>
+      <a href="que-hacemos.html">Qué hacemos</a>
+      <a href="actividades.html">Actividades</a>
+      <a href="instruyete.html">Instrúyete</a>
+      <a href="miembros.html">Miembros</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261117a"></script>
+
+<main>
+  <div class="titulo-pagina">
+    <div class="envoltura">
+      <h1>Portal de miembros</h1>
+      <p>Tu perfil, tus membresías y tus puntos en un solo lugar.</p>
+    </div>
+  </div>
+
+  <section class="portal">
+    <div class="envoltura">
+
+      <div class="portal-caja" id="vista-carga"><p>Cargando…</p></div>
+
+      <div class="portal-caja" id="vista-login" hidden>
+        <h2>Entra con tu cuenta de Google</h2>
+        <p>Usa el mismo correo con el que pagaste tu membresía (el institucional o el personal).</p>
+        <div class="portal-acciones"><button class="boton" id="btn-entrar" type="button">Entrar con Google</button></div>
+        <p class="portal-aviso" id="login-aviso" role="alert"></p>
+      </div>
+
+      <div class="portal-caja" id="vista-sinacceso" hidden>
+        <h2>No encontramos tu correo</h2>
+        <p>La cuenta <strong id="sin-correo"></strong> no está en la lista de miembros con membresía registrada. Si pagaste con otro correo, entra con ese. Si crees que es un error, escríbenos desde <a href="contacto.html">Contacto</a>.</p>
+        <div class="portal-acciones"><button class="boton claro" data-salir type="button">Entrar con otra cuenta</button></div>
+      </div>
+
+      <div class="portal-caja" id="vista-consent" hidden>
+        <h2>Autorización de datos personales</h2>
+        <div class="portal-consent">
+          <p>Para mostrarte tu información, ACEMCAL trata tus datos personales (nombre, correo, semestre, membresías y puntos) conforme a la Ley 1581 de 2012. Se usan únicamente para gestionar tu membresía y tu participación en las actividades, y solo pueden verlos tú y la administración de ACEMCAL.</p>
+          <p>Puedes conocer, actualizar o pedir la supresión de tus datos, y revocar esta autorización, escribiendo desde <a href="contacto.html">Contacto</a>.</p>
+          <label><input type="checkbox" id="chk-consent"> Sí, autorizo el tratamiento de mis datos personales.</label>
+        </div>
+        <div class="portal-acciones">
+          <button class="boton" id="btn-consent" type="button" disabled>Continuar</button>
+          <button class="boton claro" data-salir type="button">Salir</button>
+        </div>
+        <p class="portal-aviso" id="consent-aviso" role="alert"></p>
+      </div>
+
+      <div id="vista-portal" hidden>
+        <div class="portal-cabecera">
+          <div><h2 id="p-nombre"></h2><p class="portal-sub" id="p-sub"></p></div>
+          <button class="boton claro" data-salir type="button">Cerrar sesión</button>
+        </div>
+        <div class="portal-rejilla">
+          <div class="portal-panel"><h3>Mis puntos</h3><div class="portal-total"><span id="p-total">0</span><small>puntos</small></div></div>
+          <div class="portal-panel"><h3>Mis membresías pagas</h3><ul class="chips" id="p-membresias"></ul><p class="portal-sub" id="p-mem-vacio" hidden>Aún no tienes membresías registradas.</p></div>
+          <div class="portal-panel portal-ancho">
+            <h3>Detalle de mis puntos</h3>
+            <p class="portal-sub" id="p-pts-vacio" hidden>Todavía no hay puntos registrados a tu nombre.</p>
+            <div class="portal-tabla-caja"><table class="portal-tabla" id="p-tabla" hidden>
+              <thead><tr><th>Fecha</th><th>Actividad</th><th>Concepto</th><th style="text-align:right">Puntos</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="portal-config.js?v=1"></script>
+<script src="portal.js?v=1"></script>
+</body>
+</html>
