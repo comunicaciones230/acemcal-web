@@ -135,54 +135,92 @@
     return caja;
   }
 
-  var ADM = { lista: [] };
+  var ADM = { lista: [], ultimo: '' };
+  function nf(n) { return Math.round(n * 100) / 100; }
 
-  /* Lee los datos del panel y pinta el resumen y la lista (se puede repetir sin cambiar de vista). */
+  /* Lee los datos del panel y pinta tablero y lista (se puede repetir sin cambiar de vista). */
   function cargarAdmin() {
     return Promise.all([
       pagina('personas', 'id,nombre,semestre,id_sia', 'id'),
       pagina('correos', 'email,persona_id', 'email'),
       pagina('membresias', 'persona_id,periodo', 'persona_id'),
-      pagina('puntos', 'persona_id,puntos', 'id')
+      pagina('puntos', 'persona_id,puntos,actividad,concepto', 'id')
     ]).then(function (res) {
-      var idx = {};
+      var idx = {}, acts = {}, total = 0, ultimo = '';
       res[0].forEach(function (p) { idx[p.id] = { p: p, correos: [], mem: [], pts: 0 }; });
       res[1].forEach(function (c) { if (idx[c.persona_id]) idx[c.persona_id].correos.push(c.email); });
-      var ultimo = '';
       res[2].forEach(function (m) {
         if (idx[m.persona_id]) idx[m.persona_id].mem.push(m.periodo);
         if (m.periodo > ultimo) ultimo = m.periodo;
       });
-      res[3].forEach(function (x) { if (idx[x.persona_id]) idx[x.persona_id].pts += Number(x.puntos || 0); });
-
+      res[3].forEach(function (x) {
+        var v = Number(x.puntos || 0); total += v;
+        if (idx[x.persona_id]) idx[x.persona_id].pts += v;
+        if (x.concepto !== 'Membresía') { acts[x.actividad] = (acts[x.actividad] || 0) + 1; }
+      });
       var lista = Object.keys(idx).map(function (k) { return idx[k]; })
         .sort(function (a, b) { return a.p.nombre.localeCompare(b.p.nombre, 'es'); });
       lista.forEach(function (x) { x.mem.sort(); x.busca = sinTildes([x.p.nombre, x.p.id_sia].concat(x.correos).join(' ')); });
+      ADM.lista = lista; ADM.ultimo = ultimo;
 
       texto('a-n-personas', lista.length);
       texto('a-activos-titulo', ultimo ? 'Con membresía ' + ultimo : 'Con membresía');
       texto('a-n-activos', lista.filter(function (x) { return x.mem.indexOf(ultimo) !== -1; }).length);
+      texto('a-n-puntos', nf(total));
+      texto('a-n-acts', Object.keys(acts).length);
+
+      var ol = $('a-top-personas'); ol.textContent = '';
+      var top = lista.filter(function (x) { return x.pts > 0; }).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 10);
+      if (!top.length) ol.appendChild(el('p', 'portal-sub', 'Aún no hay puntos registrados.'));
+      top.forEach(function (x) {
+        var li = el('li', 'fila-click'); li.tabIndex = 0;
+        li.appendChild(el('span', null, x.p.nombre)); li.appendChild(el('b', null, nf(x.pts)));
+        li.addEventListener('click', function () { detalle(x); });
+        li.addEventListener('keydown', function (e) { if (e.key === 'Enter') detalle(x); });
+        ol.appendChild(li);
+      });
+      var cont = $('a-top-acts'); cont.textContent = '';
+      var ta = Object.keys(acts).map(function (k) { return { k: k, n: acts[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+      if (!ta.length) cont.appendChild(el('p', 'portal-sub', 'Aún no hay actividades registradas.'));
+      ta.forEach(function (a) {
+        var f = el('div', 'barra-act'), t = el('div', 'barra-txt'), bg = el('div', 'barra-fondo'), r = el('i');
+        t.appendChild(el('span', null, a.k)); t.appendChild(el('b', null, a.n));
+        r.style.width = Math.max(6, Math.round(a.n / ta[0].n * 100)) + '%';
+        bg.appendChild(r); f.appendChild(t); f.appendChild(bg); cont.appendChild(f);
+      });
 
       var MAX = 100;
       function pintarLista() {
-        var q = sinTildes($('a-buscar').value).trim();
-        var f = q ? lista.filter(function (x) { return x.busca.indexOf(q) !== -1; }) : lista;
-        texto('a-conteo', f.length > MAX ? 'Mostrando los primeros ' + MAX + ' de ' + f.length + '. Escribe para filtrar.' : f.length + ' resultado(s).');
+        var q = sinTildes($('a-buscar').value).trim(), fl = $('a-filtro').value;
+        var f = lista.filter(function (x) {
+          if (q && x.busca.indexOf(q) === -1) return false;
+          if (fl === 'con') return x.mem.indexOf(ultimo) !== -1;
+          if (fl === 'sin') return x.mem.indexOf(ultimo) === -1;
+          if (fl === 'pts') return x.pts > 0;
+          if (fl === 'nopts') return x.pts <= 0;
+          return true;
+        });
+        texto('a-conteo', f.length > MAX ? 'Mostrando los primeros ' + MAX + ' de ' + f.length + '. Escribe o filtra para ver otros.' : f.length + ' resultado(s).');
         var tb = $('a-tabla').querySelector('tbody'); tb.textContent = '';
         f.slice(0, MAX).forEach(function (x) {
           var tr = el('tr', 'fila-click'); tr.tabIndex = 0;
-          tr.appendChild(el('td', null, x.p.nombre));
+          var c1 = el('td', null, x.p.nombre); c1.appendChild(el('div', 'portal-sub', x.p.id_sia ? 'ID SIA ' + x.p.id_sia : 'sin ID SIA'));
+          var c3 = el('td');
+          if (x.mem.indexOf(ultimo) !== -1) c3.appendChild(el('span', 'etq ok', ultimo));
+          else if (x.mem.length) c3.appendChild(el('span', 'etq mem', 'Última ' + x.mem[x.mem.length - 1]));
+          else c3.appendChild(el('span', 'etq er', 'Sin membresía'));
+          tr.appendChild(c1);
           tr.appendChild(el('td', null, x.correos.join(', ')));
-          tr.appendChild(el('td', null, x.mem.length + (x.mem.length ? ' (' + x.mem[x.mem.length - 1] + ')' : '')));
-          tr.appendChild(el('td', 'num', Math.round(x.pts * 100) / 100));
+          tr.appendChild(c3);
+          tr.appendChild(el('td', 'num', nf(x.pts)));
           var abrir = function () { detalle(x); };
           tr.addEventListener('click', abrir);
           tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(); });
           tb.appendChild(tr);
         });
       }
-      ADM.lista = lista;
       $('a-buscar').oninput = pintarLista;
+      $('a-filtro').onchange = pintarLista;
       pintarLista();
     });
   }
@@ -199,9 +237,14 @@
     });
   }
 
+  function cerrarDetalle() { $('a-detalle').hidden = true; $('a-fondo').hidden = true; }
+  $('a-fondo').addEventListener('click', cerrarDetalle);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarDetalle(); });
+
   function detalle(x) {
-    var cont = $('a-detalle'); cont.hidden = false; cont.textContent = '';
-    cont.appendChild(el('h3', null, x.p.nombre));
+    var cont = $('a-detalle'); cont.hidden = false; $('a-fondo').hidden = false; cont.textContent = '';
+    var cab = el('div', 'drawer-cab'), cx = el('button', 'boton claro mini', 'Cerrar'); cx.type = 'button'; cx.addEventListener('click', cerrarDetalle);
+    cab.appendChild(el('h3', null, x.p.nombre)); cab.appendChild(cx); cont.appendChild(cab);
     cont.appendChild(el('p', 'portal-sub', [x.p.semestre ? 'Semestre ' + x.p.semestre : '', x.p.id_sia ? 'ID SIA ' + x.p.id_sia : ''].filter(Boolean).join(' · ')));
     cont.appendChild(el('p', 'portal-sub', 'Correos: ' + x.correos.join(', ')));
     var ul = el('ul', 'chips');
@@ -222,24 +265,26 @@
           }).catch(function (e) { btn.disabled = false; window.alert('No se pudo quitar: ' + e.message); });
         }) : el('p', 'portal-sub', 'Sin puntos registrados.'));
       });
-    cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------- Coordinar puntos (solo administración) ---------- */
   function llamar(nombre, args) {
     return sb.rpc(nombre, args || {}).then(function (r) { if (r.error) throw new Error(r.error.message); return r.data; });
   }
-  function aviso(id, t, ok) { var e = $(id); e.textContent = t || ''; e.className = 'portal-aviso' + (id === 'c-res' ? ' portal-ancho' : '') + (ok ? ' ok' : ''); }
+  function aviso(id, t, ok) { var e = $(id); e.textContent = t || ''; e.className = 'portal-aviso' + (ok ? ' ok' : ''); }
   function nombreN(s) { return sinTildes(s).replace(/\s+/g, ' ').trim(); }
   function esNombre(t) { return !/^\d{3,6}$/.test(t) && t.indexOf('@') < 0; }
   function periodoDe(f) { if (!f) return ''; return f.slice(0, 4) + '-' + (Number(f.slice(5, 7)) <= 6 ? 1 : 2); }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-apestana]'), function (b) {
     b.addEventListener('click', function () {
-      ['miembros', 'puntos'].forEach(function (t) { $('a-' + t).hidden = (t !== b.getAttribute('data-apestana')); });
+      ['resumen', 'miembros', 'puntos'].forEach(function (t) { $('a-' + t).hidden = (t !== b.getAttribute('data-apestana')); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-apestana]'), function (x) { x.classList.toggle('activa', x === b); });
       if (b.getAttribute('data-apestana') === 'puntos') cargarLotes();
     });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ir]'), function (b) {
+    b.addEventListener('click', function () { document.querySelector('[data-apestana=' + b.getAttribute('data-ir') + ']').click(); });
   });
   $('c-fecha').addEventListener('change', function () { $('c-per').value = periodoDe($('c-fecha').value); });
 

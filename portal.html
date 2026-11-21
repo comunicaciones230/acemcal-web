@@ -32,7 +32,7 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261117a"></script>
+<script src="menu.js?v=20261121a"></script>
 
 <main>
   <div class="titulo-pagina">
@@ -41,6 +41,17 @@
       <p>Tu perfil, tus membresías y tus puntos en un solo lugar.</p>
     </div>
   </div>
+
+  <section class="seccion-subnav">
+    <div class="envoltura">
+      <div class="subnav-miembros">
+        <a href="portal.html" aria-current="page">Portal de miembros</a>
+        <a href="miembros.html">Consultar puntos</a>
+        <a href="inscripcion.html">Inscribirme</a>
+        <a href="solicitudes.html">Solicitar documentos</a>
+      </div>
+    </div>
+  </section>
 
   <section class="portal">
     <div class="envoltura">
@@ -94,75 +105,103 @@
       </div>
 
       <div id="vista-admin" hidden>
-        <div class="portal-cabecera">
+        <div class="adm-cab">
           <div><h2>Panel de administración</h2><p class="portal-sub" id="a-sub"></p></div>
           <div class="portal-acciones" style="margin:0">
             <button class="boton claro" id="a-miperfil" type="button" hidden>Ver mi perfil de miembro</button>
             <button class="boton claro" data-salir type="button">Cerrar sesión</button>
           </div>
         </div>
+
+        <div class="adm-kpis">
+          <div class="kpi"><small>Personas registradas</small><b id="a-n-personas">0</b></div>
+          <div class="kpi k2"><small id="a-activos-titulo">Con membresía</small><b id="a-n-activos">0</b></div>
+          <div class="kpi k3"><small>Puntos otorgados</small><b id="a-n-puntos">0</b></div>
+          <div class="kpi k4"><small>Actividades registradas</small><b id="a-n-acts">0</b></div>
+        </div>
+
         <div class="admin-pestanas" role="tablist">
-          <button type="button" class="boton claro activa" data-apestana="miembros">Miembros</button>
+          <button type="button" class="boton claro activa" data-apestana="resumen">Resumen</button>
+          <button type="button" class="boton claro" data-apestana="miembros">Miembros</button>
           <button type="button" class="boton claro" data-apestana="puntos">Coordinar puntos</button>
         </div>
-        <div id="a-miembros">
-        <div class="portal-rejilla">
-          <div class="portal-panel"><h3>Personas registradas</h3><div class="portal-total"><span id="a-n-personas">0</span></div></div>
-          <div class="portal-panel"><h3 id="a-activos-titulo">Con membresía</h3><div class="portal-total"><span id="a-n-activos">0</span></div></div>
-          <div class="portal-panel portal-ancho">
-            <h3>Buscar miembro</h3>
-            <input type="search" id="a-buscar" class="admin-buscar" placeholder="Nombre, correo o ID SIA" autocomplete="off">
+
+        <div id="a-resumen" class="adm-dos">
+          <div class="portal-panel"><h3>Personas con más puntos</h3><ol class="top-lista" id="a-top-personas"></ol></div>
+          <div class="portal-panel"><h3>Actividades más concurridas</h3><div id="a-top-acts"></div></div>
+          <div class="portal-panel adm-ancho">
+            <h3>¿Qué quieres hacer?</h3>
+            <div class="portal-acciones" style="margin-top:.2rem">
+              <button class="boton" type="button" data-ir="puntos">Cargar los puntos de una actividad</button>
+              <button class="boton claro" type="button" data-ir="miembros">Buscar un miembro</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="a-miembros" hidden>
+          <div class="portal-panel">
+            <div class="adm-barra">
+              <input type="search" id="a-buscar" class="admin-buscar" placeholder="Buscar por nombre, correo o ID SIA" autocomplete="off">
+              <select id="a-filtro" class="c-sel" aria-label="Filtrar">
+                <option value="">Todos</option><option value="con">Con membresía vigente</option><option value="sin">Sin membresía vigente</option>
+                <option value="pts">Con puntos</option><option value="nopts">Sin puntos</option>
+              </select>
+            </div>
             <p class="portal-sub" id="a-conteo"></p>
-            <div class="portal-tabla-caja"><table class="portal-tabla" id="a-tabla">
-              <thead><tr><th>Nombre</th><th>Correos</th><th>Membresías</th><th style="text-align:right">Puntos</th></tr></thead>
+            <div class="portal-tabla-caja tabla-alta"><table class="portal-tabla" id="a-tabla">
+              <thead><tr><th>Nombre</th><th>Correos</th><th>Membresía</th><th style="text-align:right">Puntos</th></tr></thead>
               <tbody></tbody>
             </table></div>
           </div>
-          <div class="portal-panel portal-ancho" id="a-detalle" hidden></div>
-        </div>
         </div>
 
         <div id="a-puntos" hidden>
-          <div class="portal-rejilla">
-            <div class="portal-panel portal-ancho">
-              <h3>1. Datos de la actividad</h3>
-              <div class="cform">
-                <div><label for="c-act">Actividad</label><input id="c-act" type="text" placeholder="Ej.: Charla de bioética"></div>
-                <div><label for="c-fecha">Fecha</label><input id="c-fecha" type="date"></div>
-                <div><label for="c-per">Periodo</label><input id="c-per" type="text" placeholder="2026-2"></div>
-                <div><label for="c-con">Concepto</label><select id="c-con"><option>Asistencia</option><option>Asamblea</option><option>JD/CD</option><option>Organización</option><option>Otro</option></select></div>
-                <div><label for="c-pts">Puntos por persona</label><input id="c-pts" type="number" min="0.5" step="0.5" value="1"></div>
+          <div class="c-grid">
+            <div class="c-col">
+              <div class="portal-panel">
+                <h3>1. Datos de la actividad</h3>
+                <div class="cform">
+                  <div><label for="c-act">Actividad</label><input id="c-act" type="text" placeholder="Ej.: Charla de bioética"></div>
+                  <div><label for="c-fecha">Fecha</label><input id="c-fecha" type="date"></div>
+                  <div><label for="c-per">Periodo</label><input id="c-per" type="text" placeholder="2026-2"></div>
+                  <div><label for="c-con">Concepto</label><select id="c-con"><option>Asistencia</option><option>Asamblea</option><option>JD/CD</option><option>Organización</option><option>Otro</option></select></div>
+                  <div><label for="c-pts">Puntos por persona</label><input id="c-pts" type="number" min="0.5" step="0.5" value="1"></div>
+                </div>
               </div>
+              <div class="portal-panel">
+                <h3>2. Quiénes asistieron</h3>
+                <p class="portal-sub">Una persona por línea: ID SIA, correo o nombre (sirve pegar una columna de Excel).</p>
+                <textarea id="c-lista" class="admin-texto" rows="6" placeholder="60891&#10;ana.gil60891@ucaldas.edu.co&#10;Andrés Felipe Gómez"></textarea>
+                <div class="portal-acciones"><button class="boton" id="c-cruzar" type="button">Revisar lista</button></div>
+              </div>
+              <div class="portal-panel" id="c-prev" hidden>
+                <h3>3. Revisa antes de guardar</h3>
+                <p class="portal-sub" id="c-resumen"></p>
+                <div class="portal-tabla-caja"><table class="portal-tabla">
+                  <thead><tr><th>Escrito</th><th>Persona en el portal</th><th>Estado</th></tr></thead>
+                  <tbody id="c-filas"></tbody>
+                </table></div>
+                <div class="portal-acciones"><button class="boton" id="c-guardar" type="button">Guardar puntos</button></div>
+                <p class="portal-sub">Las personas «no encontradas» solo se crean si marcas la casilla. Si alguien ya tiene ese punto, no se repite.</p>
+              </div>
+              <p class="portal-aviso" id="c-res" role="status"></p>
             </div>
-            <div class="portal-panel portal-ancho">
-              <h3>2. Quiénes asistieron</h3>
-              <p class="portal-sub">Pega una persona por línea: ID SIA, correo o nombre (sirve pegar una columna de Excel).</p>
-              <textarea id="c-lista" class="admin-texto" rows="6" placeholder="60891&#10;ana.gil60891@ucaldas.edu.co&#10;Andrés Felipe Gómez"></textarea>
-              <div class="portal-acciones"><button class="boton" id="c-cruzar" type="button">Revisar lista</button></div>
-            </div>
-            <div class="portal-panel portal-ancho" id="c-prev" hidden>
-              <h3>3. Revisa antes de guardar</h3>
-              <p class="portal-sub" id="c-resumen"></p>
-              <div class="portal-tabla-caja"><table class="portal-tabla">
-                <thead><tr><th>Escrito</th><th>Persona en el portal</th><th>Estado</th></tr></thead>
-                <tbody id="c-filas"></tbody>
-              </table></div>
-              <div class="portal-acciones"><button class="boton" id="c-guardar" type="button">Guardar puntos</button></div>
-              <p class="portal-sub">Las personas «no encontradas» solo se crean si marcas la casilla. Si alguien ya tiene ese punto, no se repite.</p>
-            </div>
-            <p class="portal-aviso portal-ancho" id="c-res" role="status"></p>
-            <div class="portal-panel portal-ancho">
-              <h3>Cargas recientes</h3>
-              <p class="portal-sub">Deshacer quita solo los puntos de esa carga. Las personas nuevas que se hayan creado se conservan.</p>
-              <div class="portal-tabla-caja"><table class="portal-tabla">
-                <thead><tr><th>Cargada</th><th>Actividad</th><th style="text-align:right">Pts</th><th style="text-align:right">Filas</th><th></th></tr></thead>
-                <tbody id="c-lotes"></tbody>
-              </table></div>
-              <p class="portal-aviso" id="c-lmsg" role="status"></p>
+            <div class="c-col">
+              <div class="portal-panel">
+                <h3>Cargas recientes</h3>
+                <p class="portal-sub">Deshacer quita solo los puntos de esa carga. Las personas nuevas que se hayan creado se conservan.</p>
+                <div class="portal-tabla-caja"><table class="portal-tabla">
+                  <thead><tr><th>Cargada</th><th>Actividad</th><th style="text-align:right">Pts</th><th style="text-align:right">Filas</th><th></th></tr></thead>
+                  <tbody id="c-lotes"></tbody>
+                </table></div>
+                <p class="portal-aviso" id="c-lmsg" role="status"></p>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <div class="drawer-fondo" id="a-fondo" hidden></div>
+      <aside class="drawer" id="a-detalle" hidden aria-label="Detalle de la persona"></aside>
 
     </div>
   </section>

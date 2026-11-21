@@ -12,6 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261116i">
+<style>
+.banner-portal{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between;background:#eaf6fc;border:1px solid #dcebf5;border-radius:16px;padding:1.2rem 1.4rem;margin:1rem 0}
+.banner-portal h2{margin:0 0 .3rem;font-size:1.25rem}.banner-portal p{margin:0;color:var(--suave);max-width:46rem}
+</style>
 </head>
 <body>
 
@@ -30,7 +34,7 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261116i"></script>
+<script src="menu.js?v=20261121a"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="miembros">
@@ -45,6 +49,7 @@
   <section class="seccion-subnav">
     <div class="envoltura">
       <div class="subnav-miembros">
+        <a href="portal.html">Portal de miembros</a>
         <a href="miembros.html" aria-current="page">Consultar puntos</a>
         <a href="inscripcion.html">Inscribirme</a>
         <a href="solicitudes.html">Solicitar documentos</a>
@@ -56,6 +61,15 @@
   <section class="seccion-tarjetas">
     <div class="envoltura">
       <div data-tarjetas="miembros"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="envoltura">
+      <div class="banner-portal">
+        <div><h2>Portal de miembros</h2><p>Entra con tu cuenta de Google para ver tu perfil, tus membresías y el detalle de tus puntos.</p></div>
+        <a class="boton" href="portal.html">Entrar al portal</a>
+      </div>
     </div>
   </section>
 

@@ -22,7 +22,12 @@
       ['Práctica', 'practica.html'],
       ['Oportunidades', 'oportunidades.html']
     ]],
-    ['Miembros', 'miembros.html'],
+    ['Miembros', 'miembros.html', [
+      ['Zona de miembros', 'miembros.html'],
+      ['Portal de miembros', 'portal.html'],
+      ['Inscripción', 'inscripcion.html'],
+      ['Solicitar documentos', 'solicitudes.html']
+    ]],
     ['Contacto', 'contacto.html']
   ];
 
