@@ -93,6 +93,30 @@
         </div>
       </div>
 
+      <div id="vista-admin" hidden>
+        <div class="portal-cabecera">
+          <div><h2>Panel de administración</h2><p class="portal-sub" id="a-sub"></p></div>
+          <div class="portal-acciones" style="margin:0">
+            <button class="boton claro" id="a-miperfil" type="button" hidden>Ver mi perfil de miembro</button>
+            <button class="boton claro" data-salir type="button">Cerrar sesión</button>
+          </div>
+        </div>
+        <div class="portal-rejilla">
+          <div class="portal-panel"><h3>Personas registradas</h3><div class="portal-total"><span id="a-n-personas">0</span></div></div>
+          <div class="portal-panel"><h3 id="a-activos-titulo">Con membresía</h3><div class="portal-total"><span id="a-n-activos">0</span></div></div>
+          <div class="portal-panel portal-ancho">
+            <h3>Buscar miembro</h3>
+            <input type="search" id="a-buscar" class="admin-buscar" placeholder="Nombre, correo o ID SIA" autocomplete="off">
+            <p class="portal-sub" id="a-conteo"></p>
+            <div class="portal-tabla-caja"><table class="portal-tabla" id="a-tabla">
+              <thead><tr><th>Nombre</th><th>Correos</th><th>Membresías</th><th style="text-align:right">Puntos</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+          <div class="portal-panel portal-ancho" id="a-detalle" hidden></div>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>

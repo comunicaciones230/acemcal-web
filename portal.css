@@ -25,3 +25,8 @@
 .portal-tabla-caja{overflow-x:auto}
 .portal-consent{font-size:.9rem;line-height:1.5;background:#f6f9fc;border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
 .portal-consent label{display:flex;gap:.6rem;align-items:flex-start;margin-top:.7rem;font-weight:600;color:var(--marino)}
+.admin-buscar{width:100%;max-width:420px;padding:.6rem .9rem;border:1px solid var(--borde);border-radius:999px;font:inherit;margin:.2rem 0 .5rem}
+.admin-buscar:focus{outline:3px solid rgba(75,185,232,.45);outline-offset:1px}
+.fila-click{cursor:pointer}
+.fila-click:hover td,.fila-click:focus td{background:#eaf6fc}
+#vista-admin .portal-panel h3 + .portal-tabla-caja{margin-top:.4rem}
