@@ -17,7 +17,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261117a">
+<link rel="stylesheet" href="styles.css?v=20261204a">
 </head>
 
 <body data-tarjetas="inicio">
@@ -141,6 +141,29 @@
     </div>
   </section>
 
+  <!-- INSTAGRAM: celular con las últimas publicaciones. Se llena desde la pestaña «Instagram» del Sheets (datos.json → "hojaInstagram", "instagramPerfil") -->
+  <section class="instagram-seccion" id="instagram">
+    <div class="envoltura">
+      <div class="ig-grid">
+        <div class="ig-texto">
+          <h2>Síguenos en Instagram</h2>
+          <p>Aquí compartimos lo que pasa en ACEMCAL: actividades, brigadas, eventos y todo lo que vivimos como estudiantes de Medicina de la Universidad de Caldas.</p>
+          <p>Toca cualquier publicación para verla completa en Instagram.</p>
+          <a class="boton" id="ig-seguir" href="#" target="_blank" rel="noopener" hidden>Ir a nuestro Instagram</a>
+        </div>
+        <div class="ig-celular" aria-label="Últimas publicaciones de ACEMCAL en Instagram">
+          <div class="ig-marco">
+            <span class="ig-isla" aria-hidden="true"></span>
+            <div class="ig-pantalla">
+              <div class="ig-cab"><img src="logo.png" alt=""><div><strong>ACEMCAL</strong><span>Novedades</span></div></div>
+              <div class="ig-feed" id="ig-feed"><p class="ig-vacio">Cargando publicaciones…</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ACCESOS RÁPIDOS
        Editables desde la pestaña «Tarjetas» del Sheets: Pagina = accesos.
        Si el Sheets no trae filas, se queda lo que está escrito aquí. -->
@@ -250,6 +273,7 @@
 <script src="config.js?v=20261117a" defer></script>
 <script src="colores.js?v=20261117a" defer></script>
 <script src="proximas.js?v=20261117a" defer></script>
+<script src="instagram.js?v=20261204a" defer></script>
 <script src="app.js?v=20261117a" defer></script>
 <script src="tarjetas.js?v=20261117a" defer></script>
 
