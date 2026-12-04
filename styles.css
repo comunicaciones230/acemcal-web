@@ -1223,6 +1223,16 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
 .perfil-chips{display:flex;flex-wrap:wrap;gap:.3rem}
 .perfil-chip{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--bruma);border:1px solid #dcebf5;font-size:.82rem;color:var(--marino);overflow-wrap:anywhere}
 
+/* «Agenda una reunión» (debajo de «Conóceme») · actualización 23 */
+.persona-agenda{
+  display:flex;width:fit-content;align-items:center;gap:.35rem;margin:.5rem auto 0;padding:.4rem 1rem;border-radius:999px;
+  background:var(--lima);color:var(--marino);font-weight:600;font-size:.85rem;text-decoration:none;
+  box-shadow:0 3px 10px rgba(6,6,79,.12);transition:transform .15s,box-shadow .2s;
+}
+.persona-agenda:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(6,6,79,.18)}
+.persona-agenda:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px}
+.persona-conoce + .persona-agenda{margin-top:.45rem}
+
 /* ========================================
    PORTADA: «Agéndate» y accesos editables
 ======================================== */

@@ -41,6 +41,11 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 ## Signos de interrogación y revisión de textos · actualización 22
 - Los títulos que son preguntas llevan ¿ ?: «¿Qué hacemos?», «¿Quiénes somos?» (título de la pestaña y tarjeta), «¿Dónde estamos?», «¿Cómo se incorporará el contenido?» y las etiquetas de las fichas («¿Cómo me describiría?», «¿A quién puedes contactar?», «¿Qué hacemos?»). Los nombres del menú se dejan sin signos (Quiénes somos, Qué hacemos), como es costumbre en los menús.
 - Se corrigió la redacción de la descripción de IFMSA en `datos.json` (la versión que se ve es la de la pestaña de siglas del Sheets: allí también hay que corregirla).
+## Botón «Agenda una reunión» (página Equipo) · actualización 23
+- En la pestaña del **equipo** (`hojaEquipo`) se agrega la columna **F = Agenda**: Grupo | Nombre | Cargo | Foto | Correo | **Agenda**.
+- En Agenda va el enlace de la agenda de citas de Google Calendar de cada persona (por ejemplo `https://calendar.app.google/...`).
+- El botón aparece debajo de «Conóceme» solo en quienes tienen el enlace; si la casilla está vacía, no se muestra.
+- Cada integrante crea su propia agenda de citas desde su cuenta (Crear → Agenda de citas) y comparte el enlace.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

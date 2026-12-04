@@ -575,6 +575,18 @@
         var panel = perfil ? fichaPerfil(perfil) : null;
         if (panel) botonConoceme(c, panel);
 
+        /* «Agenda una reunión»: columna F (Agenda) de la pestaña del equipo,
+           con el enlace de la agenda de citas de Google Calendar de cada persona.
+           Va justo debajo de «Conóceme»; si la casilla está vacía, no aparece. */
+        if (p.agenda && /^https?:\/\//i.test(p.agenda)) {
+          var ag = document.createElement('a');
+          ag.className = 'persona-agenda';
+          ag.href = p.agenda; ag.target = '_blank'; ag.rel = 'noopener noreferrer';
+          ag.textContent = '📅 Agenda una reunión';
+          ag.setAttribute('aria-label', 'Agenda una reunión con ' + String(p.nombre).replace(/\*/g, ''));
+          if (panel) c.insertBefore(ag, panel); else c.appendChild(ag);
+        }
+
         fila.appendChild(c);
       });
       cont.appendChild(fila);
@@ -790,7 +802,7 @@
 
       if (document.getElementById('equipo')) {
         Promise.all([
-          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo']),
+          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda']),
           obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
         ]).then(function (r) { pintarEquipo(r[0], r[1]); });
       }
