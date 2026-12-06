@@ -1,41 +1,58 @@
 /* ACEMCAL | Menú principal con submenús desplegables.
    ÚNICO lugar donde se edita el menú: para agregar una página o un submenú nuevo, agrega una línea aquí.
-   Formato: ['Nombre', 'archivo.html']  o  ['Nombre', 'archivo.html', [ ['Subpágina', 'archivo.html'], ... ]] */
+   Formato: ['Nombre', '/pagina']  o  ['Nombre', '/pagina', [ ['Subpágina', '/pagina'], ... ]]
+   Las direcciones van SIN «.html» (www.acemcal.org/equipo). GitHub Pages abre equipo.html solo. */
 (function () {
   'use strict';
   var MENU = [
-    ['Inicio', 'index.html'],
-    ['Quiénes somos', 'quienes-somos.html'],
-    ['Equipo', 'equipo.html'],
-    ['Qué hacemos', 'que-hacemos.html'],
-    ['Actividades', 'actividades.html', [
-      ['Actividades', 'actividades.html'],
-      ['Participación y proyección', 'participacion.html']
+    ['Inicio', '/'],
+    ['Quiénes somos', '/quienes-somos'],
+    ['Equipo', '/equipo'],
+    ['Qué hacemos', '/que-hacemos'],
+    ['Actividades', '/actividades', [
+      ['Actividades', '/actividades'],
+      ['Participación y proyección', '/participacion']
     ]],
-    ['Instrúyete', 'instruyete.html', [
-      ['Inicio de Instrúyete', 'instruyete.html'],
-      ['Biblioteca', 'biblioteca.html'],
-      ['Diccionario', 'diccionario.html'],
-      ['ACEMCAL y ASCEMCOL', 'conoce.html'],
-      ['Preguntas', 'preguntas.html'],
-      ['Investiga', 'investiga.html'],
-      ['Práctica', 'practica.html'],
-      ['Oportunidades', 'oportunidades.html']
+    ['Instrúyete', '/instruyete', [
+      ['Inicio de Instrúyete', '/instruyete'],
+      ['Biblioteca', '/biblioteca'],
+      ['Diccionario', '/diccionario'],
+      ['ACEMCAL y ASCEMCOL', '/conoce'],
+      ['Preguntas', '/preguntas'],
+      ['Investiga', '/investiga'],
+      ['Práctica', '/practica'],
+      ['Oportunidades', '/oportunidades']
     ]],
-    ['Miembros', 'miembros.html', [
-      ['Zona de miembros', 'miembros.html'],
-      ['Portal de miembros', 'portal.html'],
-      ['Inscripción', 'inscripcion.html'],
-      ['Solicitar documentos', 'solicitudes.html']
+    ['Miembros', '/miembros', [
+      ['Zona de miembros', '/miembros'],
+      ['Portal de miembros', '/portal'],
+      ['Inscripción', '/inscripcion'],
+      ['Solicitar documentos', '/solicitudes']
     ]],
-    ['Contacto', 'contacto.html']
+    ['Contacto', '/contacto']
   ];
 
   var nav = document.querySelector('header.barra nav');
   if (!nav) return;
 
-  var actual = (location.pathname.split('/').pop() || 'index.html');
-  if (!/\.html$/.test(actual)) actual = actual === '' ? 'index.html' : actual + '.html';
+  /* Direcciones limpias: si alguien entra por un enlace viejo (equipo.html), la barra
+     del navegador muestra /equipo, sin recargar y sin perder ?parámetros ni #secciones. */
+  function sinHtml(ruta) {
+    return ruta.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  }
+  if (/\.html$/.test(location.pathname) && window.history && history.replaceState) {
+    history.replaceState(history.state, '', sinHtml(location.pathname) + location.search + location.hash);
+  }
+  /* Los enlaces internos que aún digan «.html» (por ejemplo, los escritos en el Sheets)
+     se limpian justo antes de abrirse. */
+  document.addEventListener('click', function (ev) {
+    var l = ev.target.closest && ev.target.closest('a[href]');
+    if (!l || l.origin !== location.origin || !/\.html$/.test(l.pathname)) return;
+    l.pathname = sinHtml(l.pathname);
+  }, true);
+
+  var actual = sinHtml(location.pathname).replace(/\/+$/, '') || '/';
+  if (actual.charAt(0) !== '/') actual = '/' + actual;
 
   function a(texto, href) {
     var e = document.createElement('a');

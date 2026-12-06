@@ -5,34 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Portal de miembros | ACEMCAL</title>
+<link rel="canonical" href="https://acemcal.org/portal">
 <meta name="description" content="Portal de miembros de ACEMCAL: tu perfil, tus membresías y tus puntos.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261117b">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261205b">
 <link rel="stylesheet" href="portal.css?v=2">
 </head>
 <body>
 
 <header class="barra">
   <div class="envoltura">
-    <a class="marca" href="index.html"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
     <nav aria-label="Principal">
-      <a href="index.html">Inicio</a>
-      <a href="quienes-somos.html">Quiénes somos</a>
-      <a href="equipo.html">Equipo</a>
-      <a href="que-hacemos.html">Qué hacemos</a>
-      <a href="actividades.html">Actividades</a>
-      <a href="instruyete.html">Instrúyete</a>
-      <a href="miembros.html">Miembros</a>
-      <a href="contacto.html">Contacto</a>
+      <a href="/">Inicio</a>
+      <a href="/quienes-somos">Quiénes somos</a>
+      <a href="/equipo">Equipo</a>
+      <a href="/que-hacemos">Qué hacemos</a>
+      <a href="/actividades">Actividades</a>
+      <a href="/instruyete">Instrúyete</a>
+      <a href="/miembros">Miembros</a>
+      <a href="/contacto">Contacto</a>
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261121a"></script>
+<script src="menu.js?v=20261205a"></script>
 
 <main>
   <div class="titulo-pagina">
@@ -45,10 +46,10 @@
   <section class="seccion-subnav">
     <div class="envoltura">
       <div class="subnav-miembros">
-        <a href="portal.html" aria-current="page">Portal de miembros</a>
-        <a href="miembros.html">Consultar puntos</a>
-        <a href="inscripcion.html">Inscribirme</a>
-        <a href="solicitudes.html">Solicitar documentos</a>
+        <a href="/portal" aria-current="page">Portal de miembros</a>
+        <a href="/miembros">Consultar puntos</a>
+        <a href="/inscripcion">Inscribirme</a>
+        <a href="/solicitudes">Solicitar documentos</a>
       </div>
     </div>
   </section>
@@ -67,15 +68,15 @@
 
       <div class="portal-caja" id="vista-sinacceso" hidden>
         <h2>No encontramos tu correo</h2>
-        <p>La cuenta <strong id="sin-correo"></strong> no está en la lista de miembros con membresía registrada. Si pagaste con otro correo, entra con ese. Si crees que es un error, escríbenos desde <a href="contacto.html">Contacto</a>.</p>
+        <p>La cuenta <strong id="sin-correo"></strong> no está en la lista de miembros con membresía registrada. Si pagaste con otro correo, entra con ese. Si crees que es un error, escríbenos desde <a href="/contacto">Contacto</a>.</p>
         <div class="portal-acciones"><button class="boton claro" data-salir type="button">Entrar con otra cuenta</button></div>
       </div>
 
       <div class="portal-caja" id="vista-consent" hidden>
         <h2>Autorización de datos personales</h2>
         <div class="portal-consent">
-          <p>Para mostrarte tu información, ACEMCAL trata tus datos personales (nombre, correo, semestre, membresías y puntos) conforme a la Ley 1581 de 2012 y a nuestra <a href="politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Se usan únicamente para gestionar tu membresía y tu participación en las actividades, y solo pueden verlos tú y la administración de ACEMCAL.</p>
-          <p>Puedes conocer, actualizar o pedir la supresión de tus datos, y revocar esta autorización, escribiendo desde <a href="contacto.html">Contacto</a>.</p>
+          <p>Para mostrarte tu información, ACEMCAL trata tus datos personales (nombre, correo, semestre, membresías y puntos) conforme a la Ley 1581 de 2012 y a nuestra <a href="/politica-privacidad" target="_blank" rel="noopener">política de privacidad</a>. Se usan únicamente para gestionar tu membresía y tu participación en las actividades, y solo pueden verlos tú y la administración de ACEMCAL.</p>
+          <p>Puedes conocer, actualizar o pedir la supresión de tus datos, y revocar esta autorización, escribiendo desde <a href="/contacto">Contacto</a>.</p>
           <label><input type="checkbox" id="chk-consent"> Sí, autorizo el tratamiento de mis datos personales.</label>
         </div>
         <div class="portal-acciones">
@@ -216,6 +217,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="portal-config.js?v=1"></script>
-<script src="portal.js?v=2"></script>
+<script src="portal.js?v=20261205a"></script>
 </body>
 </html>

@@ -39,13 +39,15 @@
     return '/imagenes/' + encodeURI(v);
   }
 
-  /* Enlaces internos: "/biblioteca/" o "biblioteca" se convierten en "/biblioteca.html"
-     (las páginas son archivos .html, no carpetas). Los enlaces externos no se tocan. */
+  /* Enlaces internos: "biblioteca", "/biblioteca/", "biblioteca.html" o "actividades.html#calendario"
+     se convierten en direcciones limpias: "/biblioteca", "/actividades#calendario".
+     "index" o "index.html" van a la portada "/". Los enlaces externos no se tocan. */
   function enlace(v) {
     v = clean(v);
     if (!v || /^(https?:|mailto:|tel:|#)/i.test(v)) return v;
-    const m = v.match(/^\/?([a-z0-9-]+)\/?$/i);
-    return m ? '/' + m[1] + '.html' : v;
+    const m = v.match(/^\/?([a-z0-9-]+)(?:\.html)?\/?(#[\w-]*)?$/i);
+    if (!m) return v;
+    return (m[1].toLowerCase() === 'index' ? '/' : '/' + m[1]) + (m[2] || '');
   }
   const cssUrl = u => 'url("' + String(u).replace(/"/g, '%22') + '")';
 

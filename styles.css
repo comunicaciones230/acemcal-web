@@ -830,8 +830,13 @@ a.tarjeta-contenido:hover{transform:translateY(-4px);box-shadow:var(--sombra-hov
    El cuerpo de la página queda con fondo blanco y limpio.
 ======================================== */
 
-/* Negritas con la misma tipografía de los títulos */
-strong{font-family:"Poppins",system-ui,sans-serif;font-weight:600}
+/* Negritas dentro del texto: misma letra del párrafo (Public Sans), solo más gruesa.
+   Las negritas que hacen de mini-título (pie de foto, pilar, actividad del calendario)
+   sí usan la letra de los títulos (Poppins). */
+strong,b{font-family:inherit;font-weight:600}
+figcaption > strong:first-child,
+.pilares-lista strong,
+.cal-item-cuerpo strong{font-family:"Poppins",system-ui,sans-serif}
 
 /* ========================================
    CABECERA IGUAL EN TODAS LAS PÁGINAS: figuritas arriba + línea azul.

@@ -46,6 +46,16 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 - En Agenda va el enlace de la agenda de citas de Google Calendar de cada persona (por ejemplo `https://calendar.app.google/...`).
 - El botón aparece debajo de «Conóceme» solo en quienes tienen el enlace; si la casilla está vacía, no se muestra.
 - Cada integrante crea su propia agenda de citas desde su cuenta (Crear → Agenda de citas) y comparte el enlace.
+## Direcciones sin «.html» · actualización 24
+- Ahora las páginas se ven como **acemcal.org/equipo**, **acemcal.org/actividades#calendario**, etc. Los archivos siguen llamándose `equipo.html`: GitHub Pages los abre igual con o sin la extensión.
+- Los enlaces viejos con `.html` (compartidos por WhatsApp, en Google o escritos en el Sheets) **siguen funcionando**; al abrirlos, la barra del navegador se limpia sola (lo hace `menu.js`).
+- En la columna Enlace de la pestaña «Tarjetas» se puede escribir `equipo`, `/equipo`, `equipo.html` o `actividades#calendario`: todo termina en la dirección limpia. `index` = portada.
+- En `menu.js` las páginas se escriben así: `['Equipo', '/equipo']`.
+- **Portal**: el inicio de sesión con Google sigue volviendo a `/portal.html` (la dirección ya autorizada en Supabase), así que no hay que cambiar nada allí.
+- Nuevos: `sitemap.xml` (lista de páginas para Google) y `robots.txt`. En Google Search Console → Sitemaps, envía `https://acemcal.org/sitemap.xml`. Cada página trae su etiqueta `canonical` con la dirección limpia.
+- Si se crea una página nueva, agrégala también a `sitemap.xml`.
+- **Negritas**: dentro de los párrafos ahora usan la misma letra del texto (Public Sans, grosor 600) en vez de Poppins. Las que hacen de mini-título (pie de foto, nombre del pilar, actividad del calendario) siguen en Poppins. Tipografía del sitio: Poppins en títulos y Public Sans en el texto.
+- Se eliminó `site.js`: ninguna página lo usaba (tenía un menú antiguo).
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

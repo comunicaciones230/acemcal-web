@@ -19,12 +19,12 @@
   });
   var VERSION = cfg.versionConsentimiento || '1';
 
-  function salir() { return sb.auth.signOut().then(function () { location.href = location.pathname; }); }
+  function salir() { return sb.auth.signOut().then(function () { location.href = '/portal'; }); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-salir]'), function (b) { b.addEventListener('click', salir); });
 
   $('btn-entrar').addEventListener('click', function () {
     texto('login-aviso', '');
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/portal.html' } })
       .then(function (r) { if (r.error) texto('login-aviso', 'No se pudo iniciar sesión. Intenta de nuevo.'); });
   });
 
