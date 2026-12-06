@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dona | ACEMCAL</title>
+<link rel="canonical" href="https://acemcal.org/dona">
+<meta name="description" content="Apoya a ACEMCAL con una donación: Nequi, Daviplata, llave Bre-B, transferencia o pago en línea.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261206x">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/quienes-somos">Quiénes somos</a>
+      <a href="/que-hacemos">Qué hacemos</a>
+      <a href="/actividades">Actividades</a>
+      <a href="/instruyete">Instrúyete</a>
+      <a href="/miembros">Miembros</a>
+      <a href="/contacto">Contacto</a>
+      <a href="/dona" aria-current="page">Dona</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261206x"></script>
+
+<main>
+  <div class="titulo-pagina centrado" data-fondo="dona">
+    <div class="envoltura">
+      <span class="etiqueta">APOYA A ACEMCAL</span>
+      <h1>Dona</h1>
+      <p>Tu aporte ayuda a llevar brigadas de salud a las comunidades, sostener la formación científica de los estudiantes y representar a Caldas en los eventos nacionales.</p>
+    </div>
+  </div>
+
+  <div class="cuerpo-pagina">
+
+  <section>
+    <div class="envoltura caja-centro">
+      <h2 class="centrado-h2">¿A qué se destinan las donaciones?</h2>
+      <div class="dona-destinos">
+        <div><span aria-hidden="true">🩺</span><h3>Brigadas de salud</h3><p>Salud en tu Barrio y el Campamento de Acción en Salud.</p></div>
+        <div><span aria-hidden="true">🔬</span><h3>Formación científica</h3><p>Talleres, simposios y espacios de investigación.</p></div>
+        <div><span aria-hidden="true">🤝</span><h3>Representación</h3><p>Participación de los estudiantes en los eventos de ASCEMCOL.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIOS DE DONACIÓN: pestaña «Tarjetas» del Sheets con Pagina = dona. Una fila por medio:
+       Titulo (Nequi, Daviplata, Llave Bre-B, Transferencia Bancolombia…), Descripcion (número, llave o datos de la cuenta),
+       Imagen (código QR, opcional), Enlace (link de pago en línea, opcional), Orden, Visible = SI.
+       Mientras no haya filas visibles, se muestra el aviso «Muy pronto». -->
+  <section class="fondo" id="como-donar">
+    <div class="envoltura caja-centro">
+      <h2 class="centrado-h2">¿Cómo donar?</h2>
+      <div data-tarjetas="dona" class="dona-medios" data-contenido-fijo>
+        <div class="dona-pronto">
+          <span aria-hidden="true">💙</span>
+          <h3>Muy pronto podrás donar desde aquí</h3>
+          <p>Estamos habilitando Nequi, Daviplata, llave Bre-B, transferencia bancaria y pago en línea. Mientras tanto, si quieres apoyarnos, escríbenos a <a href="mailto:acemcal@ucaldas.edu.co" data-dato="correo">acemcal@ucaldas.edu.co</a>.</p>
+        </div>
+      </div>
+      <p class="dona-nota">¿Necesitas una constancia de tu donación? Escríbenos a <a href="mailto:acemcal@ucaldas.edu.co" data-dato="correo">acemcal@ucaldas.edu.co</a> con el comprobante.</p>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261206x" defer></script>
+<script src="config.js?v=20261116i" defer></script>
+<script src="tarjetas.js?v=20261206x" defer></script>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-ACTUALIZACIÓN 27 (incluye 24, 25 y 26) · ARCHIVOS QUE HAY QUE BORRAR DEL REPOSITORIO
+ACTUALIZACIÓN 29 (incluye de la 24 a la 27) · ARCHIVOS QUE HAY QUE BORRAR DEL REPOSITORIO
 (En GitHub: abre cada archivo → ícono de los tres puntos «…» → Delete file → Commit changes)
 
 En la raíz del repositorio:
@@ -16,3 +16,6 @@ En la raíz del repositorio:
 
 Ojo: si en el Sheets alguna celda de Imagen escribe una de estas fotos con «/» delante
 (por ejemplo /CUMIS2025.jpg), cámbiala por el nombre de la copia que está en imagenes/.
+
+Si antes subiste una carpeta «mascotas» o imágenes sueltas como vpi.png, cbd.png o mascota-cepedec.png, ya no se usan: puedes borrarlas.
+Las mascotas se llaman mascota-vpi.png, mascota-cpedec.png, etc., y van directo en la carpeta imagenes.

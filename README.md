@@ -95,6 +95,25 @@ Las páginas viejas (`equipo`, `biblioteca`, `diccionario`, `conoce`, `preguntas
 - **Mascotas oficiales** (en `colores.js`, con su nombre, que aparece al pasar el cursor): VPI Lobito 🐺 · VPE Astronauta 🧑‍🚀 · SCOME Panda 🐼 · SCOPH Ivanaska (capibara) · SCORA Cora 🐰 · SCORP Tucán · CPEDEC Scio 🦁 · SCOPE Pingüi 🐧 · SCORE Búho 🦉 · DPM Doctopus 🐙 · DSM Koala 🐨 (con imagen) · CBD Heiko 🐉. Presidencia, Tesorería (local y nacional), Secretaría General y Fiscalía llevan su **insignia**; NPM lleva a Doctopus, como LPM. Un cargo nuevo sin imagen puede llevar el logo de ACEMCAL (`'logo'` en `colores.js`). DECOS: por definir.
 - **Imágenes de las mascotas** (ya cargadas: VPI, VPE, SCOME, SCOPH, SCORA, SCORP, CPEDEC, SCOPE, SCORE, DPM, CBD y DSM: todas tienen imagen; `mascota-arepito.png`, de ASCEMCOL, está lista por si se usa para la junta): guarda cada dibujo en `imagenes/mascota-<clave>.png` (por ejemplo `mascota-score.png`, `mascota-cbd.png`), directamente en la carpeta `imagenes`, sin subcarpetas y agrega la clave a `conImagen` en `colores.js`. La imagen reemplaza al emoji.
 - En la pestaña **Equipo** del Sheets se pueden agregar dos columnas opcionales: **G = Mascota** (un emoji, o el nombre de una imagen de `imagenes/`, o un enlace de Drive) y **H = Color** (`#RRGGBB`). Si están vacías, se usan las de `colores.js`.
+## Cargos completos en el equipo · actualización 27
+- En la pestaña Equipo, cada cargo va con su nombre completo y la sigla entre paréntesis, p. ej. «Oficial Local de Salud Pública (LPO)». La web toma el color y la mascota de la sigla.
+- La página de Comités encuentra el correo de cada oficial (en «¿A quién puedes contactar?») por la sigla entre paréntesis o por el nombre, aunque en Comités esté escrito un poco distinto («Johan Herrera Hernandez» / «Johan Herrera»).
+## Botones del equipo y pronunciación · actualización 27
+- Todas las tarjetas tienen los mismos botones, abajo y centrados: **Conóceme** (se despliega si la persona tiene fila en la pestaña `perfiles`; si no, queda gris) y **Agenda una reunión** (verde si hay enlace en la columna F; si no, gris «Agenda próximamente»).
+- **🔊 Escuchar** (debajo del cargo): si la columna **I · Pronunciación** de la pestaña Equipo trae una grabación (un archivo subido a `imagenes/`, p. ej. `voz-lora.mp3`, o un enlace de Google Drive compartido como «Cualquier persona con el enlace»), se reproduce. Si no, la voz del navegador lee el cargo completo y la sigla como se dice en la asociación. El botón muestra la pronunciación escrita (p. ej. «🔊 ele-pe-o»); se edita en `colores.js` → `ACEMCAL_PRONUNCIACION`.
+## Aviso de cookies · actualización 29
+- La web **no usa cookies de publicidad ni de seguimiento**. Solo se guarda la sesión del portal de miembros (Supabase) y si la persona ya cerró el aviso. Google Fonts, las imágenes de Drive y los formularios de Apps Script pueden usar cookies propias de Google.
+- En todas las páginas sale una franja abajo que **informa** (no bloquea) con el botón «Entendido»; al pulsarlo no vuelve a salir. Está en `menu.js`, al final. Si se cambia el texto de forma importante, sube `VERSION` a `'2'` para que vuelva a mostrarse a todos.
+- La política de privacidad tiene la sección **8. Cookies y almacenamiento** (`/politica-privacidad#cookies`), y el pie de todas las páginas, el enlace «Privacidad y cookies».
+- **Si algún día se agrega Google Analytics, Meta Pixel u otra herramienta de estadísticas o publicidad**, el aviso debe cambiar a uno que pida permiso ANTES de cargarla.
+## Página «Dona» · actualización 29
+- Nueva página **/dona** (botón verde «Dona» al final del menú): para qué se usan las donaciones y cómo donar.
+- Los medios de pago salen de la pestaña **Tarjetas** con **Pagina = dona** (filas 26 a 30, de plantilla, ocultas con Visible = NO): Nequi, Daviplata, Llave Bre-B, Transferencia bancaria y Pago en línea.
+  - **Descripcion**: número, llave o datos de la cuenta (`||` = salto de línea). Si trae un número, aparece el botón «Copiar» (en la llave Bre-B copia la primera línea, aunque sea un correo o un @alias).
+  - **Imagen**: código QR (archivo en `imagenes/` o enlace de Drive), opcional.
+  - **Enlace**: enlace de pago en línea (Wompi, PayU, Vaki…); aparece el botón «Donar en línea».
+  - Cambia **Visible** a **SI** en cada medio cuando tenga sus datos reales.
+- Mientras no haya ningún medio visible, la página muestra «Muy pronto podrás donar desde aquí» con el correo de contacto.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

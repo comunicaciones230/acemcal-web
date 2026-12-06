@@ -214,6 +214,52 @@
       return true;
     }
 
+    /* «Dona» (página /dona): una tarjeta por medio de pago (Nequi, Daviplata, llave Bre-B, transferencia, pago en línea).
+       Titulo = medio · Descripcion = número, llave o datos (botón «Copiar») · Imagen = código QR · Enlace = pago en línea. */
+    if (kind === 'dona') {
+      const lista = rows.slice().sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0));
+      target.replaceChildren();
+      lista.forEach(r => {
+        const card = make('div', 'dona-medio');
+        const cab = make('div', 'dona-cab');
+        cab.appendChild(make('span', 'dona-icono', r.icono || '💙'));
+        cab.appendChild(make('h3', '', r.titulo || 'Donación'));
+        card.appendChild(cab);
+        if (r.imagen) {
+          const img = make('img', 'dona-qr');
+          img.src = urlImagen(r.imagen, 600); img.alt = 'Código QR para donar con ' + (r.titulo || 'este medio'); img.loading = 'lazy';
+          img.onerror = () => img.remove();
+          card.appendChild(img);
+        }
+        if (r.descripcion) {
+          const d = make('p', 'dona-dato'); textoEnriquecido(d, r.descripcion); card.appendChild(d);
+          const plano = clean(r.descripcion).replace(/\*\*?|\|\|/g, ' ').replace(/\s+/g, ' ').trim();
+          /* «Copiar» solo si hay un número (celular, cuenta o llave numérica): copia el número sin espacios */
+          const num = (plano.match(/\d[\d\s.-]{6,}\d/) || [])[0];
+          /* Llave Bre-B: puede ser número, correo o alias (@acemcal): se copia la primera línea tal cual */
+          const llave = /llave|bre-?b/i.test(r.titulo || '') ? clean(String(r.descripcion).split(/\|\||\n/)[0]).replace(/\*/g, '') : '';
+          const copia = llave || (num ? num.replace(/[\s.-]/g, '') : '');
+          if (navigator.clipboard && copia) {
+            const b = make('button', 'dona-copiar', 'Copiar'); b.type = 'button';
+            b.addEventListener('click', () => {
+              navigator.clipboard.writeText(copia).then(() => {
+                b.textContent = '¡Copiado!'; b.classList.add('ok');
+                setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1800);
+              });
+            });
+            card.appendChild(b);
+          }
+        }
+        if (r.enlace && /^https?:/i.test(r.enlace)) {
+          const a = make('a', 'boton dona-pagar', 'Donar en línea →');
+          a.href = r.enlace; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          card.appendChild(a);
+        }
+        target.appendChild(card);
+      });
+      return true;
+    }
+
     /* «¿Qué quieres hacer hoy?» de la portada: una sola fila de accesos directos.
        Cada fila del Sheets = una tarjeta (Titulo, Descripcion, Icono, Enlace; Orden las ordena). */
     if (kind === 'accesos') {
@@ -292,7 +338,8 @@
     'portal': 'delegacioncumis2025.jpg',
     'inscripcion': 'delegacioncumis2025.jpg',
     'solicitudes': 'delegacioncumis2025.jpg',
-    'contacto': FOTO
+    'contacto': FOTO,
+    'dona': FOTO
   };
 
   function aplicarFondosPorDefecto(fondos) {

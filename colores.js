@@ -89,3 +89,21 @@ window.ACEMCAL_CARGOS = {
     return { clave: '', color: (window.ACEMCAL_COMITES && window.ACEMCAL_COMITES.base) || '#4BB9E8', mascota: '', nombre: '', imagen: '' };
   }
 };
+
+/* ===== PRONUNCIACIÓN de las siglas (botón 🔊 del equipo) =====
+   [cómo se escribe en el botón, cómo la lee la voz del navegador, otra forma válida (opcional)] */
+window.ACEMCAL_PRONUNCIACION = {
+  'VPI':    ['ve-pe-í',      've pe í'],
+  'VPE':    ['ve-pe-é',      've pe é'],
+  'NPM':    ['ene-pe-eme',   'ene pe eme'],
+  'LSM':    ['ele-ese-eme',  'ele ese eme'],
+  'LPO':    ['ele-pe-o',     'ele pe o'],
+  'LOME':   ['lo-me',        'lome',    'lo-mi'],
+  'LOCB':   ['lok-bi',       'loc bi',  'lok-bee'],
+  'LEO':    ['le-o',         'leo'],
+  'LORE':   ['lo-re',        'lore',    'lo-ri'],
+  'OLEDEC': ['o-le-dec',     'oledec'],
+  'LORA':   ['lo-ra',        'lora'],
+  'LORP':   ['lor-p',        'lor pe'],
+  'LPM':    ['ele-pe-eme',   'ele pe eme']
+};

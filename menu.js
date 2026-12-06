@@ -30,7 +30,8 @@
       ['Inscripción', '/inscripcion'],
       ['Solicitar documentos', '/solicitudes']
     ]],
-    ['Contacto', '/contacto']
+    ['Contacto', '/contacto'],
+    ['Dona', '/dona']
   ];
 
   var nav = document.querySelector('header.barra nav');
@@ -59,6 +60,7 @@
     var e = document.createElement('a');
     e.href = href; e.textContent = texto;
     if (href === actual) e.setAttribute('aria-current', 'page');   /* los enlaces a #secciones no se marcan */
+    if (href === '/dona') e.className = 'nav-dona';          /* «Dona» resalta como botón */
     return e;
   }
 
@@ -122,4 +124,44 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') items.forEach(function (o) { o.cerrar(); });
   });
+})();
+
+/* ACEMCAL | Aviso de cookies y enlace «Privacidad y cookies» en el pie · actualización 29
+   La web no usa cookies de publicidad ni de seguimiento: el aviso solo informa (no bloquea la página).
+   Al pulsar «Entendido» se recuerda en el navegador y no vuelve a salir. Si algún día se agregan
+   estadísticas o publicidad, hay que cambiar este aviso por uno que pida permiso antes de cargarlas. */
+(function () {
+  'use strict';
+  var CLAVE = 'acemcal-aviso-cookies', VERSION = '1';
+
+  function pie() {
+    var env = document.querySelector('footer .envoltura');
+    if (!env || env.querySelector('.pie-legal')) return;
+    var p = document.createElement('p'); p.className = 'pie-legal';
+    var a = document.createElement('a'); a.href = '/politica-privacidad#cookies'; a.textContent = 'Privacidad y cookies';
+    p.appendChild(a); env.appendChild(p);
+  }
+
+  function aviso() {
+    var visto = null;
+    try { visto = localStorage.getItem(CLAVE); } catch (e) { /* navegador sin almacenamiento: se muestra igual */ }
+    if (visto === VERSION || /politica-privacidad/.test(location.pathname)) return;
+    var caja = document.createElement('div');
+    caja.className = 'aviso-cookies'; caja.setAttribute('role', 'region'); caja.setAttribute('aria-label', 'Aviso de cookies');
+    var t = document.createElement('p');
+    t.innerHTML = '<span aria-hidden="true">🍪</span> Esta web <strong>no usa cookies de publicidad ni de seguimiento</strong>. ' +
+      'Solo guardamos lo necesario para que funcione el portal de miembros, y algunos servicios de Google que usamos pueden usar las suyas. ' +
+      '<a href="/politica-privacidad#cookies">Más información</a>';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'boton'; b.textContent = 'Entendido';
+    b.addEventListener('click', function () {
+      try { localStorage.setItem(CLAVE, VERSION); } catch (e) {}
+      caja.classList.add('saliendo');
+      setTimeout(function () { caja.remove(); }, 250);
+    });
+    caja.appendChild(t); caja.appendChild(b);
+    document.body.appendChild(caja);
+  }
+
+  function iniciar() { pie(); aviso(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

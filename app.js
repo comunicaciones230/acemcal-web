@@ -543,6 +543,58 @@
     contenedor.appendChild(panel);
   }
 
+  /* PRONUNCIACIÓN del cargo (botón 🔊 debajo del cargo).
+     · Si la columna I (Pronunciación) de la pestaña Equipo trae una grabación (archivo de /imagenes/ o enlace
+       de Google Drive), se reproduce esa grabación.
+     · Si no, la voz del navegador lee el cargo completo. */
+  var audioActual = null;
+  function urlAudio(v) {
+    v = String(v || '').trim();
+    var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || v.match(/[?&]id=([\w-]+)/);
+    if (m && /drive\.google/.test(v)) return 'https://drive.google.com/uc?export=download&id=' + m[1];
+    if (/^https?:\/\//i.test(v) || v.charAt(0) === '/') return v;
+    return v ? '/imagenes/' + encodeURI(v) : '';
+  }
+  function botonVoz(p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'persona-voz';
+    var cargo = String(p.cargo || '').replace(/\*/g, '');
+    /* Sigla al final del cargo, p. ej. «(LPO)», y su pronunciación (colores.js → ACEMCAL_PRONUNCIACION) */
+    var ms = cargo.match(/\(([A-ZÁÉÍÓÚ]{2,})\)\s*$/);
+    var sigla = ms ? ms[1].toUpperCase() : '';
+    var pron = (window.ACEMCAL_PRONUNCIACION || {})[sigla];
+    b.setAttribute('aria-label', 'Escuchar la pronunciación de ' + cargo);
+    b.title = pron ? sigla + ' se pronuncia «' + pron[0] + '»' + (pron[2] ? ' (también «' + pron[2] + '»)' : '') : 'Escuchar el cargo';
+    var ic = document.createElement('span'); ic.setAttribute('aria-hidden', 'true'); ic.textContent = '🔊';
+    b.appendChild(ic);
+    b.appendChild(document.createTextNode(' ' + (pron ? pron[0] : 'Escuchar')));
+    if (pron) b.classList.add('con-pronunciacion');
+    var audioUrl = urlAudio(p.audio);
+    b.addEventListener('click', function () {
+      if (audioActual) { audioActual.pause(); audioActual = null; }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      b.classList.add('sonando');
+      var fin = function () { b.classList.remove('sonando'); };
+      if (audioUrl) {
+        audioActual = new Audio(audioUrl);
+        audioActual.onended = fin; audioActual.onerror = function () { fin(); hablar(); };
+        audioActual.play().catch(function () { fin(); hablar(); });
+      } else hablar();
+      function hablar() {
+        if (!window.speechSynthesis) { fin(); return; }
+        /* El cargo completo y luego la sigla tal como se dice: «… Salud Pública. ele pe o» */
+        var texto = ms ? cargo.slice(0, ms.index).trim() + '. ' + (pron ? pron[1] : sigla.split('').join(' ')) : cargo;
+        var u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-CO'; u.rate = 0.95; u.onend = fin; u.onerror = fin;
+        var voces = window.speechSynthesis.getVoices();
+        var es = voces.filter(function (v) { return /^es/i.test(v.lang); });
+        if (es.length) u.voice = es.filter(function (v) { return /CO|419|MX|US/i.test(v.lang); })[0] || es[0];
+        window.speechSynthesis.speak(u);
+      }
+    });
+    return b;
+  }
+
   function pintarEquipo(lista, perfilesCrudos) {
     var cont = document.getElementById('equipo-lista');
     lista = (lista || []).filter(function (x) { return x.nombre; });
@@ -601,7 +653,10 @@
         }
         var cap = document.createElement('figcaption');
         var n = document.createElement('h4'); enriquecido(n, p.nombre); cap.appendChild(n);
-        if (p.cargo) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, p.cargo); cap.appendChild(r); }
+        if (p.cargo) {
+          var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, p.cargo); cap.appendChild(r);
+          cap.appendChild(botonVoz(p));
+        }
         if (p.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.correo)) {
           var m = document.createElement('p'); m.className = 'correo';
           var al = document.createElement('a'); al.href = 'mailto:' + p.correo;
@@ -612,18 +667,33 @@
 
         var perfil = buscarPerfil(p.nombre, perfiles);
         var panel = perfil ? fichaPerfil(perfil) : null;
-        if (panel) botonConoceme(c, panel);
-
-        /* «Agenda una reunión»: columna F (Agenda) de la pestaña del equipo,
-           con el enlace de la agenda de citas de Google Calendar de cada persona.
-           Va justo debajo de «Conóceme»; si la casilla está vacía, no aparece. */
+        /* BOTONES: todas las tarjetas tienen los mismos dos, siempre abajo y centrados.
+           · «Conóceme»: se despliega si la persona tiene perfil (pestaña perfiles); si no, queda gris e inactivo.
+           · «Agenda una reunión»: verde si hay enlace en la columna F (Agenda); si no, gris «Agenda próximamente». */
+        var acciones = document.createElement('div'); acciones.className = 'persona-acciones';
+        c.appendChild(acciones);
+        var quien = String(p.nombre || '').replace(/\*/g, '');
+        if (panel) {
+          botonConoceme(acciones, panel, null, c);
+          c.appendChild(panel);               /* el perfil se abre debajo de los botones, a todo el ancho */
+        } else {
+          var cn = document.createElement('button');
+          cn.type = 'button'; cn.className = 'persona-conoce inactivo'; cn.disabled = true;
+          cn.textContent = 'Conóceme'; cn.title = 'Perfil próximamente';
+          acciones.appendChild(cn);
+        }
         if (p.agenda && /^https?:\/\//i.test(p.agenda)) {
           var ag = document.createElement('a');
           ag.className = 'persona-agenda';
           ag.href = p.agenda; ag.target = '_blank'; ag.rel = 'noopener noreferrer';
           ag.textContent = '📅 Agenda una reunión';
-          ag.setAttribute('aria-label', 'Agenda una reunión con ' + String(p.nombre).replace(/\*/g, ''));
-          if (panel) c.insertBefore(ag, panel); else c.appendChild(ag);
+          ag.setAttribute('aria-label', 'Agenda una reunión con ' + quien);
+          acciones.appendChild(ag);
+        } else {
+          var ai = document.createElement('span');
+          ai.className = 'persona-agenda inactivo'; ai.setAttribute('aria-disabled', 'true');
+          ai.textContent = '📅 Agenda próximamente'; ai.title = 'Esta persona aún no tiene agenda de citas';
+          acciones.appendChild(ai);
         }
 
         fila.appendChild(c);
@@ -677,8 +747,11 @@
     var cargo = partes.length > 1 ? nombreClave(partes[partes.length - 1]) : '';
     var nombre = nombreClave(partes[0]);
     var i, porNombre = null;
+    /* El cargo puede estar escrito completo con la sigla al final, p. ej.
+       «Oficial Local de Salud Pública (LPO)» o «Vicepresidente de Asuntos Internos (VPI)»: también vale la sigla. */
+    var sigla = function (c) { var m = String(c || '').match(/\(([^)]+)\)\s*$/); return m ? nombreClave(m[1]) : ''; };
     for (i = 0; i < equipo.length; i++) {
-      if (cargo && nombreClave(equipo[i].cargo) === cargo) return equipo[i];
+      if (cargo && (nombreClave(equipo[i].cargo) === cargo || sigla(equipo[i].cargo) === cargo)) return equipo[i];
       if (!porNombre && nombre && nombreClave(equipo[i].nombre) === nombre) porNombre = equipo[i];
     }
     return porNombre;
@@ -880,7 +953,7 @@
 
       if (document.getElementById('equipo-lista')) {
         Promise.all([
-          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda', 'mascota', 'color']),
+          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda', 'mascota', 'color', 'audio']),
           obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
         ]).then(function (r) { pintarEquipo(r[0], r[1]); });
       }
