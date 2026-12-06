@@ -165,3 +165,206 @@
   function iniciar() { pie(); aviso(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+/* ACEMCAL | Accesibilidad · actualización 30
+   - Enlace «Saltar al contenido» para quien navega con teclado o lector de pantalla.
+   - Botón ♿ (abajo a la izquierda) con un panel: tamaño de letra, alto contraste, subrayar enlaces,
+     letra más espaciada, cursor grande, detener animaciones y leer la página en voz alta.
+   - Las preferencias se guardan en el navegador de cada persona (localStorage) y se aplican en todas las páginas.
+   - Enlace «Accesibilidad» en el pie de página, hacia /accesibilidad. */
+(function () {
+  'use strict';
+  var CLAVE = 'acemcal-accesibilidad';
+  var raiz = document.documentElement;
+  var TAMANOS = [100, 115, 130, 150];
+  var OPCIONES = [
+    ['contraste', 'Alto contraste', 'Texto negro, fondos lisos y bordes marcados'],
+    ['enlaces', 'Resaltar enlaces', 'Subraya y destaca todos los enlaces'],
+    ['legible', 'Letra más legible', 'Letra más ancha, con más espacio entre letras y renglones'],
+    ['cursor', 'Cursor grande', 'Un puntero del mouse más grande y visible'],
+    ['quieto', 'Detener animaciones', 'Quita los movimientos y transiciones']
+  ];
+
+  var pref = {};
+  try { pref = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { pref = {}; }
+
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(pref)); } catch (e) {} }
+  function aplicar() {
+    var t = TAMANOS[pref.tamano || 0] || 100;
+    raiz.style.fontSize = t === 100 ? '' : t + '%';
+    OPCIONES.forEach(function (o) { raiz.classList.toggle('a11y-' + o[0], !!pref[o[0]]); });
+  }
+  aplicar();   /* se aplica de inmediato, antes de que se vea la página, para evitar parpadeos */
+
+  /* ---------- Lectura en voz alta (SpeechSynthesis del navegador) ---------- */
+  var voz = window.speechSynthesis || null;
+  var leyendo = false, actual = null, cola = [], botonLeer = null;
+
+  function vozEspanol() {
+    var vs = voz.getVoices();
+    return vs.filter(function (v) { return /^es[-_]CO/i.test(v.lang); })[0] ||
+      vs.filter(function (v) { return /^es[-_](419|MX|US)/i.test(v.lang); })[0] ||
+      vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+  }
+  function marcar(el) {
+    if (actual) actual.classList.remove('a11y-leyendo');
+    actual = el || null;
+    if (actual) {
+      actual.classList.add('a11y-leyendo');
+      var r = actual.getBoundingClientRect();
+      if (r.top < 80 || r.bottom > innerHeight - 40) actual.scrollIntoView({ block: 'center', behavior: pref.quieto ? 'auto' : 'smooth' });
+    }
+  }
+  function detener() {
+    leyendo = false; cola = [];
+    if (voz) voz.cancel();
+    marcar(null);
+    if (botonLeer) { botonLeer.textContent = '🔊 Leer la página en voz alta'; botonLeer.setAttribute('aria-pressed', 'false'); }
+  }
+  function visible(el) {
+    if (el.closest('[hidden],[aria-hidden="true"],.a11y-panel,.aviso-cookies,script,style,nav')) return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function bloques() {
+    var main = document.querySelector('main') || document.body;
+    return Array.prototype.filter.call(
+      main.querySelectorAll('h1,h2,h3,h4,p,li,dt,dd,figcaption,blockquote,td,th,summary,label,.persona-cargo,.persona-nombre'),
+      function (el) {
+        if (!visible(el)) return false;
+        /* evita leer dos veces: si un bloque está dentro de otro que también se lee, se omite el de adentro */
+        var padre = el.parentElement && el.parentElement.closest('p,li,dd,blockquote,td,th,figcaption,summary,label');
+        return !padre && el.textContent.replace(/\s+/g, ' ').trim().length > 1;
+      });
+  }
+  function siguiente() {
+    if (!leyendo) return;
+    var el = cola.shift();
+    if (!el) { detener(); return; }
+    var texto = (el.nodeType === 1 ? (el.getAttribute('aria-label') || el.innerText || el.textContent) : String(el))
+      .replace(/\s+/g, ' ').trim();
+    if (!texto) { siguiente(); return; }
+    if (el.nodeType === 1) marcar(el);
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'es-CO'; u.rate = 1;
+    var v = vozEspanol(); if (v) u.voice = v;
+    u.onend = siguiente;
+    u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') siguiente(); };
+    voz.speak(u);
+  }
+  function leer() {
+    if (!voz) return;
+    if (leyendo) { detener(); return; }
+    var sel = String(window.getSelection ? window.getSelection() : '').trim();
+    cola = sel.length > 2 ? [sel] : bloques();
+    if (!cola.length) return;
+    leyendo = true; voz.cancel();
+    if (botonLeer) { botonLeer.textContent = '⏹ Detener la lectura'; botonLeer.setAttribute('aria-pressed', 'true'); }
+    siguiente();
+  }
+  addEventListener('pagehide', function () { if (voz) voz.cancel(); });
+
+  /* ---------- Panel ---------- */
+  function crearPanel() {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'a11y-boton';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'a11y-panel');
+    b.setAttribute('aria-label', 'Opciones de accesibilidad');
+    b.title = 'Opciones de accesibilidad';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2.2" fill="currentColor"/><path d="M4.5 8.2c2.4.7 4.9 1 7.5 1s5.1-.3 7.5-1M12 9.2v5.3m0 0-3 6.6m3-6.6 3 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    var p = document.createElement('div');
+    p.className = 'a11y-panel'; p.id = 'a11y-panel'; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'a11y-titulo');
+
+    var h = '<div class="a11y-cabeza"><h2 id="a11y-titulo">Accesibilidad</h2>' +
+      '<button type="button" class="a11y-cerrar" aria-label="Cerrar las opciones de accesibilidad">✕</button></div>' +
+      '<div class="a11y-grupo"><span class="a11y-etiqueta" id="a11y-tam-etq">Tamaño de la letra</span>' +
+      '<div class="a11y-tamanos" role="group" aria-labelledby="a11y-tam-etq">' +
+      '<button type="button" data-tam="-1" aria-label="Letra más pequeña">A−</button>' +
+      '<output class="a11y-tam-valor" aria-live="polite"></output>' +
+      '<button type="button" data-tam="1" aria-label="Letra más grande">A+</button></div></div>' +
+      '<div class="a11y-opciones">';
+    OPCIONES.forEach(function (o) {
+      h += '<button type="button" class="a11y-op" data-op="' + o[0] + '" aria-pressed="false">' +
+        '<strong>' + o[1] + '</strong><span>' + o[2] + '</span></button>';
+    });
+    h += '</div>';
+    if (voz) h += '<button type="button" class="a11y-leer" aria-pressed="false">🔊 Leer la página en voz alta</button>' +
+      '<p class="a11y-nota">Si seleccionas un texto antes de pulsar, se lee solo ese texto.</p>';
+    h += '<div class="a11y-pie"><button type="button" class="a11y-reset">Restablecer</button>' +
+      '<a href="/accesibilidad">Más sobre accesibilidad</a></div>';
+    p.innerHTML = h;
+
+    var valor = p.querySelector('.a11y-tam-valor');
+    function refrescar() {
+      valor.textContent = (TAMANOS[pref.tamano || 0] || 100) + ' %';
+      p.querySelector('[data-tam="-1"]').disabled = !(pref.tamano > 0);
+      p.querySelector('[data-tam="1"]').disabled = (pref.tamano || 0) >= TAMANOS.length - 1;
+      Array.prototype.forEach.call(p.querySelectorAll('.a11y-op'), function (x) {
+        x.setAttribute('aria-pressed', pref[x.getAttribute('data-op')] ? 'true' : 'false');
+      });
+    }
+    function abrir(v) {
+      p.hidden = !v; b.setAttribute('aria-expanded', v ? 'true' : 'false');
+      if (v) p.querySelector('.a11y-cerrar').focus(); else b.focus();
+    }
+
+    b.addEventListener('click', function () { abrir(p.hidden); });
+    p.querySelector('.a11y-cerrar').addEventListener('click', function () { abrir(false); });
+    p.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { ev.stopPropagation(); abrir(false); } });
+    document.addEventListener('click', function (ev) {
+      if (!p.hidden && !p.contains(ev.target) && !b.contains(ev.target)) { p.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+    });
+    Array.prototype.forEach.call(p.querySelectorAll('[data-tam]'), function (x) {
+      x.addEventListener('click', function () {
+        pref.tamano = Math.max(0, Math.min(TAMANOS.length - 1, (pref.tamano || 0) + Number(x.getAttribute('data-tam'))));
+        guardar(); aplicar(); refrescar();
+      });
+    });
+    Array.prototype.forEach.call(p.querySelectorAll('.a11y-op'), function (x) {
+      x.addEventListener('click', function () {
+        var k = x.getAttribute('data-op'); pref[k] = !pref[k];
+        guardar(); aplicar(); refrescar();
+      });
+    });
+    p.querySelector('.a11y-reset').addEventListener('click', function () {
+      pref = {}; guardar(); aplicar(); refrescar(); detener();
+    });
+    botonLeer = p.querySelector('.a11y-leer');
+    if (botonLeer) botonLeer.addEventListener('click', leer);
+
+    refrescar();
+    document.body.appendChild(b);
+    document.body.appendChild(p);
+
+    /* En celular, si está el aviso de cookies, el botón sube para no quedar tapado */
+    function hayAviso() { document.body.classList.toggle('con-aviso-cookies', !!document.querySelector('.aviso-cookies')); }
+    hayAviso();
+    if (window.MutationObserver) new MutationObserver(hayAviso).observe(document.body, { childList: true });
+  }
+
+  function saltar() {
+    var main = document.querySelector('main');
+    if (!main || document.querySelector('.a11y-saltar')) return;
+    if (!main.id) main.id = 'contenido';
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    var s = document.createElement('a');
+    s.className = 'a11y-saltar'; s.href = '#' + main.id; s.textContent = 'Saltar al contenido';
+    document.body.insertBefore(s, document.body.firstChild);
+  }
+
+  function pie() {
+    var env = document.querySelector('footer .envoltura');
+    if (!env) return;
+    var legal = env.querySelector('.pie-legal');
+    if (!legal) { legal = document.createElement('p'); legal.className = 'pie-legal'; env.appendChild(legal); }
+    if (legal.querySelector('a[href="/accesibilidad"]')) return;
+    if (legal.childNodes.length) legal.appendChild(document.createTextNode(' · '));
+    var a = document.createElement('a'); a.href = '/accesibilidad'; a.textContent = 'Accesibilidad';
+    legal.appendChild(a);
+  }
+
+  function iniciar() { saltar(); crearPanel(); pie(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();

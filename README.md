@@ -123,3 +123,11 @@ Las páginas viejas (`equipo`, `biblioteca`, `diccionario`, `conoce`, `preguntas
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos
 Pestaña «Tarjetas» del Sheets: Pagina = nombre de la página (actividades, cronograma, comites…), Seccion = `Fondo`, Imagen = archivo o enlace de Drive.
+
+## Accesibilidad · actualización 30
+- **Botón ♿** (abajo a la izquierda, en todas las páginas). Abre un panel con: tamaño de letra (100 a 150 %), alto contraste, resaltar enlaces, letra más legible, cursor grande, detener animaciones y **leer la página en voz alta** (usa la voz del navegador; si se selecciona un texto, lee solo ese texto). Cada visitante elige; se guarda en su navegador.
+- **Saltar al contenido**: enlace oculto que aparece al pulsar Tab, para teclado y lectores de pantalla.
+- **Página nueva `/accesibilidad`** (`accesibilidad.html`): apoyos para personas ciegas o con baja visión y para personas sordas o con baja audición (todo por escrito, Centro de Relevo para LSC), cómo pedir un apoyo para una actividad (correo con asunto «Accesibilidad») y referentes legales.
+- Enlace «Accesibilidad» en el pie de todas las páginas y tarjeta nueva en Contacto.
+- Todo vive en `menu.js` (al final) y `styles.css` (bloque «ACCESIBILIDAD · actualización 30»). No hay que tocar el Sheets.
+- Para que la web siga siendo accesible: toda imagen nueva del Sheets debe tener **Título** (se usa como descripción), los videos deben llevar subtítulos y los PDF importantes, una versión en texto.
