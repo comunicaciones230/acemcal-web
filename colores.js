@@ -91,19 +91,25 @@ window.ACEMCAL_CARGOS = {
 };
 
 /* ===== PRONUNCIACIÓN de las siglas (botón 🔊 del equipo) =====
-   [cómo se escribe en el botón, cómo la lee la voz del navegador, otra forma válida (opcional)] */
+   afi:   transcripción en el Alfabeto Fonético Internacional (español de Colombia: «v» = [b], seseo, ɾ = r simple,
+          ˈ = sílaba tónica, ˌ = acento secundario, . = separación de sílabas). Es lo que muestra el botón.
+   leer:  cómo se lee en letras (aparece al pasar el cursor).
+   voz:   lo que dice la voz automática del navegador.
+   otra:  otra forma válida (opcional). */
 window.ACEMCAL_PRONUNCIACION = {
-  'VPI':    ['ve-pe-í',      've pe í'],
-  'VPE':    ['ve-pe-é',      've pe é'],
-  'NPM':    ['ene-pe-eme',   'ene pe eme'],
-  'LSM':    ['ele-ese-eme',  'ele ese eme'],
-  'LPO':    ['ele-pe-o',     'ele pe o'],
-  'LOME':   ['lo-me',        'lome',    'lo-mi'],
-  'LOCB':   ['lok-bi',       'loc bi',  'lok-bee'],
-  'LEO':    ['le-o',         'leo'],
-  'LORE':   ['lo-re',        'lore',    'lo-ri'],
-  'OLEDEC': ['o-le-dec',     'oledec'],
-  'LORA':   ['lo-ra',        'lora'],
-  'LORP':   ['lor-p',        'lor pe'],
-  'LPM':    ['ele-pe-eme',   'ele pe eme']
+  'VPI':      { afi: '/be.peˈi/',         leer: 've-pe-í',      voz: 've pe í' },
+  'VPE':      { afi: '/be.peˈe/',         leer: 've-pe-é',      voz: 've pe é' },
+  'NPM':      { afi: '/ˌe.ne.peˈe.me/',   leer: 'ene-pe-eme',   voz: 'ene pe eme' },
+  'LSM':      { afi: '/ˌe.leˌe.seˈe.me/', leer: 'ele-ese-eme',  voz: 'ele ese eme' },
+  'LPO':      { afi: '/ˌe.le.peˈo/',      leer: 'ele-pe-o',     voz: 'ele pe o' },
+  'LOME':     { afi: '/ˈlo.me/',          leer: 'lo-me',        voz: 'lome',   otra: 'lo-mi /ˈlo.mi/' },
+  'LOCB':     { afi: '/lokˈbi/',          leer: 'lok-bi',       voz: 'loc bi', otra: 'lok-bee' },
+  'LEO':      { afi: '/ˈle.o/',           leer: 'le-o',         voz: 'leo' },
+  'LORE':     { afi: '/ˈlo.ɾe/',          leer: 'lo-re',        voz: 'lore',   otra: 'lo-ri /ˈlo.ɾi/' },
+  'OLEDEC':   { afi: '/o.leˈdek/',        leer: 'o-le-dec',     voz: 'oledec' },
+  'LORA':     { afi: '/ˈlo.ɾa/',          leer: 'lo-ra',        voz: 'lora' },
+  'LORP':     { afi: '/ˈloɾp/',           leer: 'lor-p',        voz: 'lor pe' },
+  'LPM':      { afi: '/ˌe.le.peˈe.me/',   leer: 'ele-pe-eme',   voz: 'ele pe eme' },
+  /* Palabras que aparecen DENTRO de los cargos y la voz debe decir de cierta forma */
+  'ASCEMCOL': { afi: '/as.semˈkol/',      leer: 'as-cem-col',   voz: 'as cem col' }
 };

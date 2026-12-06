@@ -1539,8 +1539,7 @@ body.zona-miembros .boton.claro:hover{box-shadow:inset 0 0 0 1.5px var(--cielo);
 .persona-voz.sonando span{animation:latido .8s ease-in-out infinite}
 @keyframes latido{50%{transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.persona-voz.sonando span{animation:none}}
-.persona-voz.con-pronunciacion{font-style:italic;letter-spacing:.01em}
-.persona-voz.con-pronunciacion span{font-style:normal}
+.persona-voz .afi{font-family:"Public Sans","Segoe UI","Noto Sans","DejaVu Sans","Lucida Sans Unicode",sans-serif;font-weight:500;letter-spacing:.02em}
 
 /* ========================================
    AVISO DE COOKIES y enlace legal del pie · actualización 29

@@ -562,13 +562,17 @@
     /* Sigla al final del cargo, p. ej. «(LPO)», y su pronunciación (colores.js → ACEMCAL_PRONUNCIACION) */
     var ms = cargo.match(/\(([A-ZÁÉÍÓÚ]{2,})\)\s*$/);
     var sigla = ms ? ms[1].toUpperCase() : '';
-    var pron = (window.ACEMCAL_PRONUNCIACION || {})[sigla];
+    var PRON = window.ACEMCAL_PRONUNCIACION || {};
+    var pron = PRON[sigla];
     b.setAttribute('aria-label', 'Escuchar la pronunciación de ' + cargo);
-    b.title = pron ? sigla + ' se pronuncia «' + pron[0] + '»' + (pron[2] ? ' (también «' + pron[2] + '»)' : '') : 'Escuchar el cargo';
+    b.title = pron ? sigla + ' se pronuncia «' + pron.leer + '» · AFI ' + pron.afi + (pron.otra ? ' (también «' + pron.otra + '»)' : '') : 'Escuchar el cargo';
     var ic = document.createElement('span'); ic.setAttribute('aria-hidden', 'true'); ic.textContent = '🔊';
     b.appendChild(ic);
-    b.appendChild(document.createTextNode(' ' + (pron ? pron[0] : 'Escuchar')));
-    if (pron) b.classList.add('con-pronunciacion');
+    if (pron) {
+      var fon = document.createElement('span'); fon.className = 'afi'; fon.lang = 'es-fonipa'; fon.textContent = pron.afi;
+      b.appendChild(document.createTextNode(' ')); b.appendChild(fon);
+      b.classList.add('con-pronunciacion');
+    } else b.appendChild(document.createTextNode(' Escuchar'));
     var audioUrl = urlAudio(p.audio);
     b.addEventListener('click', function () {
       if (audioActual) { audioActual.pause(); audioActual = null; }
@@ -583,7 +587,11 @@
       function hablar() {
         if (!window.speechSynthesis) { fin(); return; }
         /* El cargo completo y luego la sigla tal como se dice: «… Salud Pública. ele pe o» */
-        var texto = ms ? cargo.slice(0, ms.index).trim() + '. ' + (pron ? pron[1] : sigla.split('').join(' ')) : cargo;
+        var texto = ms ? cargo.slice(0, ms.index).trim() + '. ' + (pron ? pron.voz : sigla.split('').join(' ')) : cargo;
+        /* Palabras con pronunciación propia dentro del cargo (p. ej. ASCEMCOL → «as cem col») */
+        Object.keys(PRON).forEach(function (k) {
+          if (k !== sigla) texto = texto.replace(new RegExp('\\b' + k + '\\b', 'g'), PRON[k].voz);
+        });
         var u = new SpeechSynthesisUtterance(texto);
         u.lang = 'es-CO'; u.rate = 0.95; u.onend = fin; u.onerror = fin;
         var voces = window.speechSynthesis.getVoices();
