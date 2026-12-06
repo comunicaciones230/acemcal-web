@@ -1,4 +1,4 @@
-ACTUALIZACIÓN 26 (incluye 24 y 25) · ARCHIVOS QUE HAY QUE BORRAR DEL REPOSITORIO
+ACTUALIZACIÓN 27 (incluye 24, 25 y 26) · ARCHIVOS QUE HAY QUE BORRAR DEL REPOSITORIO
 (En GitHub: abre cada archivo → ícono de los tres puntos «…» → Delete file → Commit changes)
 
 En la raíz del repositorio:

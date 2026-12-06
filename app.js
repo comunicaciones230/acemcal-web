@@ -558,15 +558,51 @@
       if (k) { var h = document.createElement('h3'); h.className = 'grupo-titulo'; h.textContent = k; cont.appendChild(h); }
       var fila = document.createElement('div'); fila.className = 'equipo-grid';
       g.grupos[k].forEach(function (p) {
-        var c = document.createElement('figure'); c.className = 'persona';
+        var c = document.createElement('figure'); c.className = 'persona persona-tarjeta';
+
+        /* Color y mascota del cargo (colores.js → ACEMCAL_CARGOS). La pestaña Equipo puede
+           cambiarlos: columna G = Mascota (emoji, imagen o enlace de Drive), H = Color (#RRGGBB). */
+        var rol = window.ACEMCAL_CARGOS ? window.ACEMCAL_CARGOS.de(p.cargo) : { color: '', mascota: '' };
+        var color = /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : rol.color;
+        if (color) c.style.setProperty('--rol', color);
+        if (rol.clave) c.setAttribute('data-cargo', rol.clave);
+        var banda = document.createElement('div'); banda.className = 'persona-banda'; banda.setAttribute('aria-hidden', 'true');
+        c.appendChild(banda);
+        /* Mascota: 1) la de la columna G del Sheets (emoji, imagen o enlace); 2) la imagen
+           /imagenes/mascotas/<cargo>.png; 3) el emoji de colores.js. Si la imagen no existe, queda el emoji. */
+        var propia = (p.mascota || '').trim();
+        var esImg = function (v) { return /\.(png|jpe?g|webp|gif|svg)$/i.test(v) || /^https?:\/\//i.test(v); };
+        var emoji = propia && !esImg(propia) ? propia : (rol.mascota || '');
+        var imgMasc = propia && esImg(propia) ? propia : (propia ? '' : (rol.imagen || ''));
+        if (emoji || imgMasc) {
+          var mk = document.createElement('span'); mk.className = 'persona-mascota';
+          if (rol.esLogo) { mk.title = 'ACEMCAL · Junta directiva'; mk.classList.add('es-logo'); }
+          else if (rol.esInsignia) { mk.title = 'Insignia de ' + String(p.cargo || '').replace(/\*/g, ''); mk.classList.add('es-insignia'); }
+          else if (rol.nombre) { mk.title = rol.nombre + (rol.clave ? ' · mascota de ' + rol.clave.toUpperCase().replace('CEPEDEC', 'CPEDEC') : ''); }
+          mk.setAttribute('aria-hidden', 'true');
+          if (emoji) mk.textContent = emoji;
+          if (imgMasc) {
+            var mi = new Image(); mi.alt = '';
+            mi.onload = function () { mk.textContent = ''; mk.classList.add('con-imagen'); mk.appendChild(mi); };
+            mi.onerror = function () { if (!emoji) mk.remove(); };
+            mi.src = urlImagen(imgMasc);
+          }
+          c.appendChild(mk);
+        }
+
         var im = foto(p.foto, 'persona-foto', p.nombre || 'Integrante de ACEMCAL', p.nombre);
         if (im) c.appendChild(im);
+        else {
+          var ini = document.createElement('div'); ini.className = 'persona-foto persona-inicial';
+          ini.textContent = iniciales(p.nombre); c.appendChild(ini);
+        }
         var cap = document.createElement('figcaption');
         var n = document.createElement('h4'); enriquecido(n, p.nombre); cap.appendChild(n);
         if (p.cargo) { var r = document.createElement('p'); r.className = 'meta'; enriquecido(r, p.cargo); cap.appendChild(r); }
         if (p.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.correo)) {
           var m = document.createElement('p'); m.className = 'correo';
-          var al = document.createElement('a'); al.href = 'mailto:' + p.correo; al.textContent = p.correo;
+          var al = document.createElement('a'); al.href = 'mailto:' + p.correo;
+          al.textContent = p.correo.replace('@', '@\u200b');   /* si no cabe, corta justo después de la @ */
           m.appendChild(al); cap.appendChild(m);
         }
         c.appendChild(cap);
@@ -591,7 +627,24 @@
       });
       cont.appendChild(fila);
     });
+    igualarTarjetas();
+    cont.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', igualarLuego); i.addEventListener('error', igualarLuego); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(igualarLuego);
   }
+
+  /* Todas las tarjetas del equipo del mismo alto: el de la más alta (sin contar las que tienen
+     «Conóceme» abierto, que crecen solas). Se recalcula al cargar fotos y al cambiar el tamaño. */
+  function igualarTarjetas() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#equipo-lista .persona-tarjeta'));
+    if (!cards.length) return;
+    cards.forEach(function (c) { c.style.minHeight = ''; });
+    var alto = 0;
+    cards.forEach(function (c) { if (!c.classList.contains('con-perfil-abierto')) alto = Math.max(alto, c.offsetHeight); });
+    cards.forEach(function (c) { c.style.minHeight = alto + 'px'; });
+  }
+  var esperaIgualar;
+  function igualarLuego() { clearTimeout(esperaIgualar); esperaIgualar = setTimeout(igualarTarjetas, 120); }
+  window.addEventListener('resize', igualarLuego);
 
   /* PILARES de cada comité: pestaña «Pilares» del Sheets (la llena cada comité local).
      Columnas, en este orden: Comité | Pilar | Descripción. UNA FILA POR PILAR (un comité puede tener varias).
@@ -824,7 +877,7 @@
 
       if (document.getElementById('equipo-lista')) {
         Promise.all([
-          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda']),
+          obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda', 'mascota', 'color']),
           obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
         ]).then(function (r) { pintarEquipo(r[0], r[1]); });
       }

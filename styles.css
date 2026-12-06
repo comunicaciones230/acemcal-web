@@ -1461,3 +1461,57 @@ body.zona-miembros .boton.claro:hover{box-shadow:inset 0 0 0 1.5px var(--cielo);
   .pasos-fila li{display:flex;align-items:center;gap:.75rem;text-align:left;padding:.7rem .9rem}
   .pasos-fila li::before{margin:0;flex:none}
 }
+
+/* ========================================
+   EQUIPO · tarjetas del mismo tamaño con el color y la mascota de cada cargo (actualización 27)
+   El color sale de colores.js (ACEMCAL_CARGOS) o de la columna H de la pestaña Equipo.
+======================================== */
+.equipo-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2rem 1.5rem;align-items:stretch;padding:18px 12px 0 0}
+.persona-tarjeta{--rol:#292960;position:relative;display:flex;flex-direction:column;align-items:center;
+  padding:0 1rem 1.2rem;background:#fff;border:1px solid var(--borde);border-radius:20px;box-shadow:var(--sombra);
+  overflow:visible;transition:transform .2s,box-shadow .2s}
+.persona-tarjeta:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+/* Franja de color con las figuritas de las páginas, en blanco y suaves */
+.persona-banda{position:absolute;inset:0 0 auto 0;height:96px;background:var(--rol);overflow:hidden;border-radius:19px 19px 0 0}
+.persona-banda::before{content:"";position:absolute;inset:0;background-image:var(--figuritas);background-size:300px 300px;
+  filter:grayscale(1) invert(1) brightness(1.6);mix-blend-mode:screen;opacity:.5}
+.persona-banda::after{content:"";position:absolute;inset:auto 0 0 0;height:28px;background:linear-gradient(transparent,rgba(0,0,0,.12))}
+/* Foto montada sobre la franja, con aro blanco y un toque del color del cargo */
+.persona-tarjeta .persona-foto{position:relative;z-index:1;width:132px;height:132px;margin:30px auto 0;
+  border:5px solid #fff !important;box-shadow:0 0 0 3px var(--rol),0 8px 18px rgba(6,6,79,.18)}
+.persona-tarjeta .persona-inicial{background:var(--bruma);color:var(--rol)}
+/* Mascota: flota sobre la esquina superior derecha y se sale un poco de la tarjeta (sin círculo) */
+.persona-mascota{position:absolute;z-index:3;top:-20px;right:-12px;display:flex;align-items:flex-end;justify-content:center;
+  font-size:3.2rem;line-height:1;filter:drop-shadow(0 6px 8px rgba(6,6,79,.28));transition:transform .25s ease;
+  transform-origin:50% 100%;pointer-events:auto}
+.persona-mascota img{display:block;height:84px;width:auto;max-width:104px;object-fit:contain}
+.persona-tarjeta:hover .persona-mascota{transform:translateY(-4px) rotate(-6deg)}
+/* Logo de ACEMCAL (junta sin mascota): en un círculo blanco para que se lea sobre el azul */
+.persona-mascota.es-logo{top:-14px;right:-10px;width:66px;height:66px;align-items:center;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 3px var(--rol)}
+.persona-mascota.es-logo img{height:54px;max-width:54px}
+/* Insignias de la junta (Presidencia, Tesorería, Secretaría General) */
+.persona-mascota.es-insignia{top:-16px;right:-12px;
+  filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 6px 8px rgba(6,6,79,.3))}
+.persona-mascota.es-insignia img{height:76px;width:76px;max-width:none}
+@media(prefers-reduced-motion:reduce){.persona-tarjeta:hover .persona-mascota{transform:none}}
+.persona-tarjeta figcaption{width:100%;display:flex;flex-direction:column;align-items:center;flex:1}
+.persona-tarjeta h4{margin:.85rem 0 .35rem;font-size:1.08rem;line-height:1.25}
+/* Cargo: etiqueta con el color del cargo; todas reservan dos líneas para que las tarjetas queden parejas */
+.persona-tarjeta .meta{display:flex;align-items:center;justify-content:center;min-height:2.9em;margin:0;padding:.3rem .8rem;
+  border-radius:12px;background:color-mix(in srgb,var(--rol) 11%,#fff);color:var(--rol);font-weight:600;font-size:.86rem;line-height:1.3}
+.persona-tarjeta .correo{margin:.6rem 0 0;font-size:.84rem;overflow-wrap:normal;word-break:normal}
+.persona-tarjeta .correo a{overflow-wrap:normal}
+/* Botones siempre abajo, alineados entre tarjetas */
+.persona-tarjeta .persona-conoce{margin:1rem auto 0}
+.persona-tarjeta .persona-perfil{width:100%;border-top-color:var(--rol) !important}
+.persona-tarjeta.con-perfil-abierto .persona-conoce{background:var(--rol);border-color:var(--rol)}
+.persona-tarjeta .persona-agenda{background:color-mix(in srgb,var(--lima) 85%,#fff)}
+@media(max-width:560px){.equipo-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.6rem .9rem;padding:16px 8px 0 0}
+  .persona-tarjeta{padding:0 .6rem 1rem}.persona-tarjeta .persona-foto{width:104px;height:104px}
+  .persona-banda{height:80px}.persona-mascota{top:-16px;right:-8px;font-size:2.5rem}
+  .persona-mascota.es-insignia img{height:58px;width:58px}
+  .persona-mascota.es-logo{width:52px;height:52px}.persona-mascota.es-logo img{height:42px;max-width:42px}
+  .persona-tarjeta .persona-agenda{font-size:.76rem;padding:.38rem .75rem;white-space:nowrap}
+  .persona-tarjeta .correo{font-size:.78rem}.persona-mascota img{height:62px;max-width:72px}
+  .persona-tarjeta .meta{font-size:.8rem;padding:.25rem .5rem}}
