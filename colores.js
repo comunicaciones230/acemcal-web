@@ -35,7 +35,7 @@ var AZUL_ASCEMCOL = '#292960';   /* Space Cadet: color oficial de la ASCEMCOL */
 window.ACEMCAL_CARGOS = {
   lista: [
     /* [clave, palabras que se buscan en el cargo, color, emoji, nombre de la mascota]
-       La imagen de cada mascota va en /imagenes/mascotas/<clave>.png (fondo transparente, ~200 px)
+       La imagen de cada mascota va en /imagenes/mascota-<clave>.png (fondo transparente, ~200 px)
        y su clave se anota en «conImagen» (abajo). Mientras no tenga imagen, se muestra el emoji.
        Si no hay emoji ni imagen, la esquina queda vacía.
        Junta: Presidencia, Tesorería (local y nacional), Secretaría General y Fiscalía llevan su insignia; NPM lleva
@@ -61,7 +61,7 @@ window.ACEMCAL_CARGOS = {
     ['cbd',          ['locb', 'cbd'],                      null, '🐉', 'Heiko'],
     ['decos',        ['decos'],                            null, '', '']
   ],
-  /* Cargos que YA tienen su imagen en /imagenes/mascotas/ (p. ej. ['score', 'cbd']) */
+  /* Cargos que YA tienen su imagen en /imagenes/ (mascota-<clave>.png) (p. ej. ['score', 'cbd']) */
   conImagen: ['vpi', 'vpe', 'scome', 'scoph', 'scora', 'scorp', 'cepedec', 'scope', 'dpm', 'cbd', 'dsm'],
   /* Imagen de la esquina. Sexto dato: 'logo' = logo de ACEMCAL; 'insignia' = insignia propia;
      'insignia:otra' o 'imagen:otra' = usa la imagen de otro cargo (p. ej. Tesorería Nacional → tesoreria). */
@@ -69,8 +69,8 @@ window.ACEMCAL_CARGOS = {
     var x = r[5] || '';
     if (x === 'logo') return '/logo.png';
     var otra = x.split(':')[1];
-    if (otra) return 'mascotas/' + otra + '.png';
-    if (x === 'insignia' || this.conImagen.indexOf(r[0]) > -1) return 'mascotas/' + r[0] + '.png';
+    if (otra) return 'mascota-' + otra + '.png';
+    if (x === 'insignia' || this.conImagen.indexOf(r[0]) > -1) return 'mascota-' + r[0] + '.png';
     return '';
   },
   /* Devuelve { clave, color, mascota, nombre, imagen } para un texto de cargo, p. ej. «Vicepresidente de Asuntos Internos (VPI)» */

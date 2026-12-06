@@ -569,7 +569,7 @@
         var banda = document.createElement('div'); banda.className = 'persona-banda'; banda.setAttribute('aria-hidden', 'true');
         c.appendChild(banda);
         /* Mascota: 1) la de la columna G del Sheets (emoji, imagen o enlace); 2) la imagen
-           /imagenes/mascotas/<cargo>.png; 3) el emoji de colores.js. Si la imagen no existe, queda el emoji. */
+           /imagenes/mascota-<cargo>.png; 3) el emoji de colores.js (solo si el cargo no tiene imagen). */
         var propia = (p.mascota || '').trim();
         var esImg = function (v) { return /\.(png|jpe?g|webp|gif|svg)$/i.test(v) || /^https?:\/\//i.test(v); };
         var imgMasc = propia && esImg(propia) ? propia : (propia ? '' : (rol.imagen || ''));
