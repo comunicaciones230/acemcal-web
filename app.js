@@ -580,7 +580,7 @@
           var mk = document.createElement('span'); mk.className = 'persona-mascota';
           if (rol.esLogo) { mk.title = 'ACEMCAL · Junta directiva'; mk.classList.add('es-logo'); }
           else if (rol.esInsignia) { mk.title = 'Insignia de ' + String(p.cargo || '').replace(/\*/g, ''); mk.classList.add('es-insignia'); }
-          else if (rol.nombre) { mk.title = rol.nombre + (rol.clave ? ' · mascota de ' + rol.clave.toUpperCase().replace('CEPEDEC', 'CPEDEC') : ''); }
+          else if (rol.nombre) { mk.title = rol.nombre + (rol.clave ? ' · mascota de ' + rol.clave.toUpperCase() : ''); }
           mk.setAttribute('aria-hidden', 'true');
           if (emoji) mk.textContent = emoji;
           if (imgMasc) {

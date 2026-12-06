@@ -10,7 +10,7 @@ window.ACEMCAL_COMITES = {
     'scope':    '#197FC0',   /* CPRII-SCOPE */
     'score':    '#354091',
     'scome':    '#5E8EAB',   /* CPEM-SCOME */
-    'cepedec':  '#CFAA04',   /* CPEDEC / OLEDEC */
+    'cpedec':   '#CFAA04',   /* CPEDEC / OLEDEC */
     'oledec':   '#CFAA04',
     'scoph':    '#EC8400',   /* CPAIS-SCOPH */
     'scora':    '#BD1C1E',
@@ -20,7 +20,8 @@ window.ACEMCAL_COMITES = {
     'dpm':      '#2D9280',
     'dsm':      '#9932CC'
   },
-  alias: { 'cpedec': 'cepedec', 'cpriiscope': 'scope', 'cpemscome': 'scome', 'cpaisscoph': 'scoph' },
+  alias: { 'cepedec': 'cpedec',   /* por si en el Sheets quedó escrito «CEPEDEC» */
+           'cpriiscope': 'scope', 'cpemscome': 'scome', 'cpaisscoph': 'scoph' },
   base: '#4BB9E8'
 };
 
@@ -53,7 +54,7 @@ window.ACEMCAL_CARGOS = {
     ['scoph',        ['lpo', 'scoph'],                     null, '🦫', 'Ivanaska'],   /* capibara (no hay emoji) */
     ['scora',        ['lora', 'scora'],                    null, '🐰', 'Cora'],
     ['scorp',        ['lorp', 'scorp'],                    null, '🦜', 'Tucán'],      /* tucán (no hay emoji) */
-    ['cepedec',      ['oledec', 'cpedec', 'cepedec'],      null, '🦁', 'Scio'],
+    ['cpedec',       ['oledec', 'cpedec', 'cepedec'],      null, '🦁', 'Scio'],
     ['scope',        ['leo', 'scope'],                     null, '🐧', 'Pingüi'],
     ['score',        ['lore', 'score'],                    null, '🦉', 'Búho'],
     ['dpm',          ['lpm', 'dpm'],                       null, '🐙', 'Doctopus'],
@@ -62,7 +63,7 @@ window.ACEMCAL_CARGOS = {
     ['decos',        ['decos'],                            null, '', '']
   ],
   /* Cargos que YA tienen su imagen en /imagenes/ (mascota-<clave>.png) (p. ej. ['score', 'cbd']) */
-  conImagen: ['vpi', 'vpe', 'scome', 'scoph', 'scora', 'scorp', 'cepedec', 'scope', 'dpm', 'cbd', 'dsm'],
+  conImagen: ['vpi', 'vpe', 'scome', 'scoph', 'scora', 'scorp', 'cpedec', 'scope', 'score', 'dpm', 'cbd', 'dsm'],
   /* Imagen de la esquina. Sexto dato: 'logo' = logo de ACEMCAL; 'insignia' = insignia propia;
      'insignia:otra' o 'imagen:otra' = usa la imagen de otro cargo (p. ej. Tesorería Nacional → tesoreria). */
   imagenDe: function (r) {
