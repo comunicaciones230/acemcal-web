@@ -114,6 +114,11 @@ Las páginas viejas (`equipo`, `biblioteca`, `diccionario`, `conoce`, `preguntas
   - **Enlace**: enlace de pago en línea (Wompi, PayU, Vaki…); aparece el botón «Donar en línea».
   - Cambia **Visible** a **SI** en cada medio cuando tenga sus datos reales.
 - Mientras no haya ningún medio visible, la página muestra «Muy pronto podrás donar desde aquí» con el correo de contacto.
+## Política de tratamiento de datos · actualización 29
+- `/politica-privacidad` es ahora la **política de tratamiento de datos personales** que exige la Ley 1581 de 2012 y el Decreto 1377 de 2013: responsable y contacto, área que atiende (Secretaría General), datos y finalidades de cada servicio de la web, datos sensibles y menores, autorización, proveedores (Google y Supabase, con servidores fuera de Colombia), plazos de conservación, derechos, procedimiento con plazos legales, seguridad, cookies y vigencia. Está alineada con el «Manual de protección de datos personales de ACEMCAL».
+- Las casillas de autorización de **Inscripción** y **Solicitudes** enlazan a la política.
+- **Portal**: el texto de autorización menciona los proveedores, y `versionConsentimiento` en `portal-config.js` pasó a `'2026-2'`: cada miembro vuelve a aceptar la política la próxima vez que entra. Súbela otra vez cada vez que la política cambie en algo importante.
+- Si cambia la política, actualiza también su fecha de vigencia (punto 13 y el subtítulo de la página).
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

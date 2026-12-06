@@ -1586,3 +1586,21 @@ header.barra nav a.nav-dona[aria-current]{background:var(--marino);color:#fff}
 .dona-pagar{margin:.2rem 0 0;border-radius:999px}
 .dona-nota{text-align:center;color:var(--suave);font-size:.9rem;margin:1.4rem 0 0}
 @media(max-width:760px){.dona-destinos{grid-template-columns:1fr}}
+
+/* ========================================
+   POLÍTICA DE TRATAMIENTO DE DATOS · actualización 29
+======================================== */
+.politica-texto{max-width:860px}
+.politica-texto h2{font-size:1.3rem;margin:2.2rem 0 .8rem;scroll-margin-top:90px}
+.politica-texto p,.politica-texto li{line-height:1.7}
+.politica-indice{display:block;background:var(--bruma);border-radius:16px;padding:1.1rem 1.4rem;margin:0 0 1rem}
+.politica-indice strong{display:block;font-family:"Poppins",system-ui,sans-serif;color:var(--marino)}
+.politica-indice ol{margin:.5rem 0 0;padding-left:1.3rem;columns:2;column-gap:2rem}
+.politica-indice a{color:var(--marino)}
+.tabla-politica{overflow-x:auto;margin:.8rem 0 1rem;border:1px solid var(--borde);border-radius:12px}
+.tabla-politica table{min-width:0;width:100%;font-size:.93rem}
+.tabla-politica th,.tabla-politica td{vertical-align:top;padding:.7rem .9rem}
+.tabla-politica thead th{background:var(--bruma);color:var(--marino);font-size:.88rem}
+.tabla-politica th[scope=row]{background:var(--bruma);color:var(--marino);font-weight:600;width:32%;font-family:"Poppins",system-ui,sans-serif;font-size:.88rem}
+@media(max-width:600px){.politica-indice ol{columns:1}.tabla-politica table{min-width:560px}}
+.check-estado a{color:var(--marino);font-weight:600}
