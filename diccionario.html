@@ -1,30 +1,15 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diccionario médico | ACEMCAL</title><link rel="canonical" href="https://acemcal.org/diccionario"><meta name="description" content="Consulta siglas, abreviaturas y conceptos médicos."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=20261205b"><link rel="stylesheet" href="instruyete.css?v=20261116i"></head><body>
-<header class="barra"><div class="envoltura"><a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a><nav aria-label="Principal">
-      <a href="/">Inicio</a><a href="/quienes-somos">Quiénes somos</a><a href="/equipo">Equipo</a><a href="/que-hacemos">Qué hacemos</a><a href="/actividades">Actividades</a><a href="/instruyete" aria-current="page">Instrúyete</a><a href="/miembros">Miembros</a>
-<a href="/contacto">Contacto</a></nav></div></header>
-<script src="menu.js?v=20261205a"></script>
-<main><div class="titulo-pagina" data-fondo="diccionario"><div class="envoltura"><span class="etiqueta">INSTRÚYETE CON ACEMCAL</span><h1>Diccionario médico</h1><p>Porque para aprender Medicina, primero debemos comprender su lenguaje.</p><nav class="subnav" aria-label="Secciones de Instrúyete"><a href="/instruyete">Inicio</a><a href="/biblioteca">Biblioteca</a><a href="/diccionario" aria-current="page">Diccionario</a><a href="/conoce">ACEMCAL y ASCEMCOL</a><a href="/preguntas">Preguntas</a><a href="/investiga">Investiga</a><a href="/practica">Práctica</a><a href="/oportunidades">Oportunidades</a></nav></div></div>
-
-  <div class="cuerpo-pagina">
-
-  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = diccionario) -->
-  <section class="seccion-tarjetas">
-    <div class="envoltura">
-      <div data-tarjetas="diccionario"></div>
-    </div>
-  </section>
-
-<section><div class="envoltura"><h2>Busca una sigla o concepto</h2><p class="texto">Este diccionario podrá crecer con aportes de estudiantes y docentes. Escribe una palabra, abreviatura o sigla para filtrar las entradas disponibles.</p><label for="filtro-diccionario"><strong>Buscar en el diccionario</strong></label><input class="busqueda" id="filtro-diccionario" type="search" placeholder="Ej. SNC, frecuencia cardíaca, presión arterial…" autocomplete="off"><div id="entradas-diccionario" aria-live="polite">
-<div class="termino"><h3>FC — Frecuencia cardíaca</h3><p>Número de veces que el corazón late en un minuto.</p></div>
-<div class="termino"><h3>FR — Frecuencia respiratoria</h3><p>Número de ciclos respiratorios que una persona realiza en un minuto.</p></div>
-<div class="termino"><h3>IMC — Índice de masa corporal</h3><p>Indicador que relaciona el peso y la estatura mediante el cálculo peso (kg) / estatura² (m²).</p></div>
-<div class="termino"><h3> SNC — Sistema nervioso central</h3><p>Conjunto formado por el encéfalo y la médula espinal.</p></div>
-<div class="termino"><h3>TA — Tensión arterial</h3><p>Expresión utilizada para referirse a la presión que ejerce la sangre sobre las paredes arteriales.</p></div>
-</div><p id="sin-resultados" hidden>No encontramos coincidencias. Puedes sugerir esta palabra para incluirla en una próxima actualización.</p><div class="panel-info"><strong>Importante</strong><p>Las definiciones son orientativas y tienen fines educativos. Las siglas pueden variar según el contexto clínico; verifica siempre su significado en la fuente o documento correspondiente.</p></div></div></section>
-  </div>
-  </main>
-<footer><div class="envoltura"><p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p><div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div></div></footer>
-<script>const filtro=document.getElementById('filtro-diccionario');const entradas=[...document.querySelectorAll('#entradas-diccionario .termino')];const sinResultados=document.getElementById('sin-resultados');filtro.addEventListener('input',()=>{const q=filtro.value.trim().toLocaleLowerCase('es');let visibles=0;entradas.forEach(e=>{const coincide=e.textContent.toLocaleLowerCase('es').includes(q);e.hidden=!coincide;if(coincide)visibles++;});sinResultados.hidden=visibles!==0;});</script><script src="app.js?v=20261116i" defer></script>
-<script src="config.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261205a" defer></script>
-</body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diccionario | ACEMCAL</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/instruyete#diccionario">
+<link rel="canonical" href="https://acemcal.org/instruyete">
+<script>location.replace('/instruyete#diccionario');</script>
+</head>
+<body>
+<p>Esta sección ahora está en <a href="/instruyete#diccionario">Instrúyete</a>.</p>
+</body>
+</html>

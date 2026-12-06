@@ -6,22 +6,23 @@
   'use strict';
   var MENU = [
     ['Inicio', '/'],
-    ['Quiénes somos', '/quienes-somos'],
-    ['Equipo', '/equipo'],
+    ['Quiénes somos', '/quienes-somos', [
+      ['Equipo', '/quienes-somos#equipo'],
+      ['Identidad y trayectoria', '/quienes-somos#identidad'],
+      ['¿Qué nos rige?', '/quienes-somos#normativa'],
+      ['¿A qué pertenecemos?', '/quienes-somos#afiliaciones']
+    ]],
     ['Qué hacemos', '/que-hacemos'],
     ['Actividades', '/actividades', [
       ['Actividades', '/actividades'],
       ['Participación y proyección', '/participacion']
     ]],
     ['Instrúyete', '/instruyete', [
-      ['Inicio de Instrúyete', '/instruyete'],
-      ['Biblioteca', '/biblioteca'],
-      ['Diccionario', '/diccionario'],
-      ['ACEMCAL y ASCEMCOL', '/conoce'],
-      ['Preguntas', '/preguntas'],
-      ['Investiga', '/investiga'],
-      ['Práctica', '/practica'],
-      ['Oportunidades', '/oportunidades']
+      ['Biblioteca', '/instruyete#biblioteca'],
+      ['Diccionario', '/instruyete#diccionario'],
+      ['Preguntas y práctica', '/instruyete#preguntas'],
+      ['Investiga', '/instruyete#investiga'],
+      ['Oportunidades', '/instruyete#oportunidades']
     ]],
     ['Miembros', '/miembros', [
       ['Zona de miembros', '/miembros'],
@@ -57,7 +58,7 @@
   function a(texto, href) {
     var e = document.createElement('a');
     e.href = href; e.textContent = texto;
-    if (href === actual) e.setAttribute('aria-current', 'page');
+    if (href === actual) e.setAttribute('aria-current', 'page');   /* los enlaces a #secciones no se marcan */
     return e;
   }
 
@@ -67,7 +68,7 @@
   MENU.forEach(function (m, i) {
     if (!m[2]) { nav.appendChild(a(m[0], m[1])); return; }
 
-    var activo = m[2].some(function (s) { return s[1] === actual; });
+    var activo = m[2].some(function (s) { return s[1].split('#')[0] === actual; });
     var item = document.createElement('div');
     item.className = 'nav-item' + (activo ? ' activo' : '');
 

@@ -1,6 +1,6 @@
 # acemcal-web
 
-## Equipo y Comités (hojas de Google)
+## Equipo y Comités (hojas de Google) — el equipo ahora se ve en Quiénes somos (#equipo)
 Crea una pestaña por página, publícala (Archivo → Compartir → Publicar en la web → CSV) y pega su enlace en `datos.json`.
 El ORDEN de columnas (fila 1 = encabezados, no se lee) debe ser:
 - **hojaEquipo**: Grupo | Nombre | Cargo | Foto  (Grupo: "Junta directiva" o "Consejo directivo")
@@ -56,6 +56,39 @@ Columnas, en este ORDEN (fila 1 = encabezados, no se lee): **Nombre | Apodo | C�
 - Si se crea una página nueva, agrégala también a `sitemap.xml`.
 - **Negritas**: dentro de los párrafos ahora usan la misma letra del texto (Public Sans, grosor 600) en vez de Poppins. Las que hacen de mini-título (pie de foto, nombre del pilar, actividad del calendario) siguen en Poppins. Tipografía del sitio: Poppins en títulos y Public Sans en el texto.
 - Se eliminó `site.js`: ninguna página lo usaba (tenía un menú antiguo).
+## Reorganización: Instrúyete en una página, Equipo en Quiénes somos · actualización 25
+**Páginas del sitio (11):** Inicio · Quiénes somos · Qué hacemos · Actividades · Participación y proyección · Instrúyete · Miembros · Portal · Inscripción · Solicitudes · Contacto (+ Política de privacidad).
+Las páginas viejas (`equipo`, `biblioteca`, `diccionario`, `conoce`, `preguntas`, `practica`, `investiga`, `oportunidades`, `comites`, `afiliaciones`, `cronograma`) son archivos mínimos que redirigen a su sección nueva, para no romper enlaces viejos ni los de Google. No tienen contenido: no hay que editarlas.
+
+**Quiénes somos** (`/quienes-somos`), en este orden:
+1. `#identidad`: Pagina = `institucional` (Identidad, Misión, Visión, Principios).
+2. `#trayectoria`: Pagina = `historia`.
+3. `#normativa` **¿Qué nos rige?** (nuevo): Pagina = `normativa`. Una fila por documento (Estatutos de ACEMCAL; Estatutos y reglamentos de ASCEMCOL…). En **Enlace** pega el PDF de Google Drive (compartido como «Cualquier persona con el enlace → Lector»): la tarjeta mostrará «Ver documento →». Mientras no haya filas, salen las dos tarjetas de respaldo de `datos.json`, sin enlace.
+4. `#afiliaciones` **¿A qué pertenecemos?**: Pagina = `afiliaciones` (igual que antes).
+5. `#equipo` **Nuestro equipo**: pestaña del equipo + «Conóceme» + «Agenda una reunión» (igual que antes). Fotos/tarjetas extra con Pagina = `equipo`.
+
+**Instrúyete** (`/instruyete`): secciones `#biblioteca`, `#diccionario`, `#preguntas` (Preguntas y práctica), `#investiga`, `#oportunidades`.
+- Cada sección conserva su zona del Sheets: Pagina = `biblioteca`, `diccionario`, `conoce`, `preguntas`, `practica`, `investiga`, `oportunidades`. Cuando una sección recibe tarjetas desde el Sheets, su lista provisional de temas («Próximamente») desaparece sola.
+- **Diccionario**: está recogido (se abre con un clic, o solo si se entra por `/instruyete#diccionario`). Un solo buscador para los términos médicos (escritos en `instruyete.html`) y las siglas de ACEMCAL/ASCEMCOL (pestaña de siglas, `hojaSiglas`). Antes el buscador del diccionario médico no funcionaba.
+- Las filas del Sheets con Pagina = `instruyete` (hoy, la galería de fotos de actividades) se muestran al final de la página, antes de «¿Quieres aportar?».
+- En la columna Enlace se puede seguir escribiendo `biblioteca`, `equipo`, `conoce`…: el sitio los lleva directo a su sección nueva.
+
+**Pautas para publicar en Instrúyete** (antes eran avisos visibles en las páginas):
+- Recursos: título, descripción y enlace; solo materiales de acceso legal, con autoría citada y enlace verificado.
+- Preguntas: respuesta correcta, explicación de cada opción y bibliografía.
+- Oportunidades: entidad organizadora, fechas de apertura y cierre, requisitos, modalidad, enlace oficial y fecha de actualización.
+
+**Depuración**
+- Se eliminaron 8 imágenes de la raíz: 7 eran copias exactas de fotos que ya están en `imagenes/` y `fondo-iconos.png` no se usaba. `consejodirectivo.jpeg` pasó a `imagenes/`. **Todas las fotos van en `imagenes/`** y en el Sheets se escriben solo con su nombre.
+- Las fotos de más de 400 KB se redujeron a 1600 px y se les quitaron los metadatos (incluida la ubicación GPS del celular): de 26,6 MB a 3,8 MB, **con el mismo nombre de archivo**. Antes de subir fotos nuevas, conviene reducirlas igual (o subirlas a Drive).
+- `instruyete.css` se unió a `styles.css`. En `datos.json` se quitó la lista `afiliaciones`, que no se usaba.
+## Equipo primero y nueva zona de miembros · actualización 26
+- **Quiénes somos** empieza ahora por **Nuestro equipo** (`#equipo`), justo debajo de la cabecera; después vienen Identidad, Trayectoria, ¿Qué nos rige? y ¿A qué pertenecemos? El menú sigue el mismo orden.
+- **Zona de miembros** (Miembros, Portal, Inscripción y Solicitudes): las cuatro páginas comparten la misma cabecera con foto, las mismas pestañas centradas (👤 Mi portal · ⭐ Consultar puntos · ✍️ Inscribirme · 📄 Solicitar documentos) y un fondo limpio para que los recuadros resalten. Todo va centrado y dentro de recuadros con la franja de colores del logo.
+  - `/miembros` es la puerta de entrada: cuatro accesos y, debajo, la consulta de puntos (`/miembros#puntos`).
+  - **Portal**: recuadro de entrada con el logo y botón «Entrar con Google»; al entrar, un saludo con las iniciales de la persona, sus puntos en grande, sus membresías y el detalle de puntos (en celular, cada fila se ve como una tarjetita). Se agregó `tarjetas.js` al portal para que tenga la foto de cabecera y el menú de celular, como las demás páginas.
+  - La foto de cabecera de estas cuatro páginas es `delegacioncumis2025.jpg`; se cambia con una fila «Fondo» en el Sheets (Pagina = miembros, portal, inscripcion o solicitudes).
+- No cambió nada de la lógica: el portal (Supabase), la consulta de puntos y los formularios (Apps Script) funcionan igual.
 ## Menú
 Para agregar páginas o submenús, edita SOLO la lista `MENU` al inicio de `menu.js`.
 ## Imágenes de los títulos

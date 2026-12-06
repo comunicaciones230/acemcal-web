@@ -7,7 +7,7 @@
   <title>¿Quiénes somos? | ACEMCAL</title>
 <link rel="canonical" href="https://acemcal.org/quienes-somos">
 
-  <meta name="description" content="Conoce la identidad, misión, visión y trayectoria de ACEMCAL, fundada en 1987 en la Universidad de Caldas.">
+  <meta name="description" content="Identidad, trayectoria, estatutos, afiliaciones (ASCEMCOL e IFMSA) y equipo de ACEMCAL, fundada en 1987 en la Universidad de Caldas.">
 
   <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261205b">
+  <link rel="stylesheet" href="styles.css?v=20261206a">
 </head>
 
 <body data-tarjetas="institucional">
@@ -33,7 +33,6 @@
     <nav aria-label="Principal">
       <a href="/">Inicio</a>
       <a href="/quienes-somos" aria-current="page">Quiénes somos</a>
-      <a href="/equipo">Equipo</a>
       <a href="/que-hacemos">Qué hacemos</a>
       <a href="/actividades">Actividades</a>
       <a href="/instruyete">Instrúyete</a>
@@ -43,134 +42,88 @@
 
   </div>
 </header>
-<script src="menu.js?v=20261205a"></script>
+<script src="menu.js?v=20261206a"></script>
 
 <main>
-
   <section class="hero-institucional" data-fondo="quienes-somos">
     <div class="envoltura">
-
-      <span class="sobrelinea">
-        Asociación Científica · Universidad de Caldas
-      </span>
-
-      <h1>
-        Una historia que nos une.
-        Una ciencia que nos mueve.
-      </h1>
-
-      <p>
-        Desde 1987, construimos espacios de formación científica,
-        liderazgo estudiantil y compromiso con las necesidades
-        de salud de nuestras comunidades.
-      </p>
-
+      <span class="sobrelinea">Asociación Científica · Universidad de Caldas</span>
+      <h1>Una historia que nos une. Una ciencia que nos mueve.</h1>
+      <p>Desde 1987 construimos espacios de formación científica, liderazgo estudiantil y compromiso con la salud de nuestras comunidades.</p>
+      <nav class="subnav" aria-label="Secciones de Quiénes somos">
+        <a href="#equipo">Equipo</a>
+        <a href="#identidad">Identidad</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#normativa">¿Qué nos rige?</a>
+        <a href="#afiliaciones">¿A qué pertenecemos?</a>
+      </nav>
     </div>
   </section>
 
   <div class="cuerpo-pagina">
 
-  <section>
+  <!-- 1. EQUIPO (va primero: somos quienes hacen esto posible): pestaña del equipo + «Conóceme» + «Agenda una reunión».
+       Imágenes administrables con Pagina = equipo. -->
+  <section id="equipo" class="seccion-equipo">
     <div class="envoltura">
+      <span class="etiqueta">QUIENES LO HACEN POSIBLE</span>
+      <h2>Nuestro equipo</h2>
+      <p class="texto">La junta directiva y el consejo directivo de ACEMCAL: las personas que hacen posible cada actividad. Conócelas y agenda una reunión con quien necesites.</p>
+      <div data-tarjetas="equipo"></div>
+      <div id="equipo-lista">
+        <p class="texto">Pronto publicaremos aquí a la junta directiva y al consejo directivo.</p>
+      </div>
+    </div>
+  </section>
 
+  <!-- 2. IDENTIDAD: tarjetas del Sheets con Pagina = institucional (Identidad, Misión, Visión, Principios) -->
+  <section id="identidad" class="fondo">
+    <div class="envoltura">
       <h2>Conoce nuestra identidad</h2>
-
-      <p class="historia-intro">
-        La Asociación Científica de Estudiantes de Medicina
-        de la Universidad de Caldas (ACEMCAL) es una organización
-        estudiantil, académica y científica, sin ánimo de lucro,
-        autónoma, democrática y no partidista, reconocida por
-        la Universidad de Caldas.
-
-        Fundada en 1987, cuenta con una trayectoria dedicada
-        al fortalecimiento de la formación científica y la
-        vocación social de los estudiantes de Medicina.
-      </p>
-
       <div data-tarjetas="institucional" class="tarjetas-administradas">
         <p class="texto">Cargando contenidos institucionales…</p>
       </div>
-
+      <p class="lema">Ciencia médica con calidad humana.</p>
     </div>
   </section>
 
-  <section class="fondo">
+  <!-- 3. TRAYECTORIA: Pagina = historia -->
+  <section id="trayectoria">
     <div class="envoltura">
-
       <span class="etiqueta">NUESTRA TRAYECTORIA</span>
-
       <h2>Desde 1987 construyendo historia</h2>
-
-      <p class="historia-intro">
-        Nuestra historia hace parte de la construcción
-        del movimiento científico estudiantil colombiano.
-        ACEMCAL fue una de las asociaciones pioneras en los
-        procesos que dieron origen a ASCEMCOL.
-      </p>
-
       <div data-tarjetas="historia" class="tarjetas-administradas">
         <p class="texto">Cargando nuestra historia…</p>
       </div>
-
     </div>
   </section>
 
-  <section>
+  <!-- 4. ¿QUÉ NOS RIGE?: Pagina = normativa. En la columna Enlace va el PDF de cada documento
+       (enlace de Google Drive compartido como «Cualquier persona con el enlace → Lector»). -->
+  <section id="normativa" class="fondo">
     <div class="envoltura">
-
-      <h2>Una asociación con vocación social</h2>
-
-      <p class="texto">
-        Creemos en una medicina que integra el conocimiento
-        científico y clínico con una comprensión humanista
-        de las personas y de las realidades sociales.
-
-        Por eso promovemos la investigación, la educación médica,
-        el liderazgo, el bienestar y el trabajo con las comunidades.
-      </p>
-
-      <p class="lema">
-        Ciencia médica con calidad humana.
-      </p>
-
+      <h2>¿Qué nos rige?</h2>
+      <p class="texto">Nos regimos por nuestros estatutos, que aprueba y reforma la Asamblea General, y por los estatutos y reglamentos de ASCEMCOL, la organización nacional de la que hacemos parte.</p>
+      <div data-tarjetas="normativa" class="tarjetas-administradas"></div>
     </div>
   </section>
 
-  <!-- AFILIACIONES (antes página aparte).
-       Las tarjetas y la imagen «Tejiendo red» siguen saliendo del Sheets: Pagina = afiliaciones. -->
+  <!-- 5. ¿A QUÉ PERTENECEMOS?: tarjetas e imagen «Tejiendo red» con Pagina = afiliaciones -->
   <section id="afiliaciones">
     <div class="envoltura">
-
       <span class="etiqueta">ARTICULACIÓN · COOPERACIÓN · PROYECCIÓN</span>
-
-      <h2>Afiliaciones y vínculos institucionales</h2>
-
-      <p class="texto">
-        ACEMCAL hace parte de una comunidad científica. Nuestra participación
-        en organizaciones y espacios de cooperación amplía las oportunidades
-        académicas, científicas y formativas de sus integrantes, facilita el
-        trabajo colaborativo y la participación en iniciativas de alcance
-        nacional e internacional.
-      </p>
-
+      <h2>¿A qué pertenecemos?</h2>
+      <p class="texto">Somos miembro fundador de ASCEMCOL, la organización nacional de sociedades científicas de estudiantes de Medicina. A través de ella hacemos parte de la IFMSA, la federación internacional con la que se gestionan los intercambios.</p>
       <div data-tarjetas="afiliaciones" class="tarjetas-grid">
         <p class="texto">Cargando afiliaciones…</p>
       </div>
-
-      <p class="texto">
-        Creemos en la importancia de construir redes, compartir experiencias
-        y fortalecer el movimiento científico estudiantil mediante la
-        cooperación entre organizaciones.
-      </p>
-
-      <p class="lema">
-        Crecer juntos también es construir ciencia.
-      </p>
-
+      <p class="lema">Crecer juntos también es construir ciencia.</p>
     </div>
   </section>
+
+
   </div>
-  </main>
+</main>
 
 <footer>
   <div class="envoltura">
@@ -192,8 +145,8 @@
 </footer>
 
 <script src="config.js?v=20261116i" defer></script>
-<script src="app.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261205a" defer></script>
+<script src="app.js?v=20261206a" defer></script>
+<script src="tarjetas.js?v=20261206a" defer></script>
 
 </body>
 </html>

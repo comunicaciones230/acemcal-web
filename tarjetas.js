@@ -42,12 +42,22 @@
   /* Enlaces internos: "biblioteca", "/biblioteca/", "biblioteca.html" o "actividades.html#calendario"
      se convierten en direcciones limpias: "/biblioteca", "/actividades#calendario".
      "index" o "index.html" van a la portada "/". Los enlaces externos no se tocan. */
+  /* Páginas que se fusionaron con otra: el enlace va directo a su sección nueva. */
+  const MOVIDAS = {
+    equipo: '/quienes-somos#equipo', afiliaciones: '/quienes-somos#afiliaciones',
+    comites: '/que-hacemos#nuestros-comites', cronograma: '/actividades#calendario',
+    biblioteca: '/instruyete#biblioteca', diccionario: '/instruyete#diccionario', conoce: '/instruyete#diccionario',
+    preguntas: '/instruyete#preguntas', practica: '/instruyete#preguntas',
+    investiga: '/instruyete#investiga', oportunidades: '/instruyete#oportunidades'
+  };
   function enlace(v) {
     v = clean(v);
     if (!v || /^(https?:|mailto:|tel:|#)/i.test(v)) return v;
     const m = v.match(/^\/?([a-z0-9-]+)(?:\.html)?\/?(#[\w-]*)?$/i);
     if (!m) return v;
-    return (m[1].toLowerCase() === 'index' ? '/' : '/' + m[1]) + (m[2] || '');
+    const slug = m[1].toLowerCase();
+    if (MOVIDAS[slug] && !m[2]) return MOVIDAS[slug];
+    return (slug === 'index' ? '/' : '/' + slug) + (m[2] || '');
   }
   const cssUrl = u => 'url("' + String(u).replace(/"/g, '%22') + '")';
 
@@ -90,7 +100,8 @@
         img.onerror = () => img.remove();
         card.insertBefore(img, card.firstChild);
       }
-      if (r.enlace) card.appendChild(make('span', 'tarjeta-ir', 'Explorar espacio →'));
+      if (r.enlace) card.appendChild(make('span', 'tarjeta-ir',
+        /drive\.google|docs\.google|\.pdf(\?|#|$)/i.test(r.enlace) ? 'Ver documento →' : 'Explorar espacio →'));
       grid.appendChild(card);
     });
     return grid;
@@ -271,16 +282,16 @@
      o quita la línea para que vuelva a verse con las figuritas médicas.
      Si en el Sheets hay una fila «Fondo» para esa página, la del Sheets manda. */
   const FOTO = 'bannerprincipal.jpg';
-  /* Los archivos de la carpeta /imagenes/ se escriben solo con su nombre;
-     los que están en la raíz del repositorio llevan "/" delante. */
+  /* Todas las fotos van en la carpeta /imagenes/ y se escriben solo con su nombre. */
   const FONDOS_POR_DEFECTO = {
-    'equipo': '/COMITEORGANIZADORCECIM2025.jpg',
-    'comites': FOTO,
     'que-hacemos': FOTO,
-    'actividades': '/ActividadesSM.jpg',
-    'participacion': '/ActividadesSM.jpg',
+    'actividades': 'actividadmajenodelestres.jpg',
+    'participacion': 'actividadmajenodelestres.jpg',
     'instruyete': FOTO,
-    'miembros': '/CUMIS2025.jpg',
+    'miembros': 'delegacioncumis2025.jpg',
+    'portal': 'delegacioncumis2025.jpg',
+    'inscripcion': 'delegacioncumis2025.jpg',
+    'solicitudes': 'delegacioncumis2025.jpg',
     'contacto': FOTO
   };
 

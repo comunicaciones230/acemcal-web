@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205b">
+<link rel="stylesheet" href="styles.css?v=20261206a">
 </head>
-<body>
+<body class="zona-miembros">
 
 <header class="barra">
   <div class="envoltura">
@@ -22,7 +22,6 @@
     <nav aria-label="Principal">
       <a href="/">Inicio</a>
       <a href="/quienes-somos">Quiénes somos</a>
-      <a href="/equipo">Equipo</a>
       <a href="/que-hacemos">Qué hacemos</a>
       <a href="/actividades">Actividades</a>
       <a href="/instruyete">Instrúyete</a>
@@ -31,31 +30,27 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261205a"></script>
+<script src="menu.js?v=20261206a"></script>
 
 <main>
-  <div class="titulo-pagina centrado" data-fondo="inscripcion">
+  <div class="titulo-pagina centrado cab-miembros" data-fondo="inscripcion">
     <div class="envoltura">
+      <span class="etiqueta">ZONA DE MIEMBROS</span>
       <h1>Inscripción</h1>
-      <p>Únete a ACEMCAL como nuevo miembro.</p>
+      <p>Únete a ACEMCAL como nuevo miembro. Solo toma un par de minutos.</p>
+      <nav class="subnav subnav-zona" aria-label="Zona de miembros">
+        <a href="/portal"><span aria-hidden="true">👤</span> Mi portal</a>
+        <a href="/miembros#puntos"><span aria-hidden="true">⭐</span> Consultar puntos</a>
+        <a href="/inscripcion" aria-current="page"><span aria-hidden="true">✍️</span> Inscribirme</a>
+        <a href="/solicitudes"><span aria-hidden="true">📄</span> Solicitar documentos</a>
+      </nav>
     </div>
   </div>
 
   <div class="cuerpo-pagina">
 
-  <section class="seccion-subnav centrada">
-    <div class="envoltura">
-      <div class="subnav-miembros">
-        <a href="/portal">Portal de miembros</a>
-        <a href="/miembros">Consultar puntos</a>
-        <a href="/inscripcion" aria-current="page">Inscribirme</a>
-        <a href="/solicitudes">Solicitar documentos</a>
-      </div>
-    </div>
-  </section>
-
   <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = inscripcion) -->
-  <section class="seccion-tarjetas">
+  <section class="seccion-tarjetas seccion-miembros">
     <div class="envoltura">
       <div data-tarjetas="inscripcion"></div>
     </div>
@@ -66,9 +61,9 @@
       <h2>Únete a ACEMCAL</h2>
       <p>Completa el formulario y recibiremos tu inscripción como nuevo miembro de la asociación.</p>
       <ol class="pasos-fila">
-        <li>Escribe tus datos</li>
-        <li>Acepta el tratamiento de datos</li>
-        <li>Pulsa <strong>Enviar inscripción</strong></li>
+        <li><span>Escribe tus datos</span></li>
+        <li><span>Acepta el tratamiento de datos</span></li>
+        <li><span>Pulsa <strong>Enviar inscripción</strong></span></li>
       </ol>
 
       <div class="marco-app marco-form">
@@ -117,9 +112,9 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116i" defer></script>
+<script src="app.js?v=20261206a" defer></script>
 <script src="config.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261205a" defer></script>
+<script src="tarjetas.js?v=20261206a" defer></script>
 
 <script>
 /* Inscripción: envía los datos a la aplicación de Apps Script (URL en config.js) */

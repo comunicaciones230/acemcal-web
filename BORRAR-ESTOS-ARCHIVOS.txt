@@ -1,0 +1,18 @@
+ACTUALIZACIÓN 26 (incluye 24 y 25) · ARCHIVOS QUE HAY QUE BORRAR DEL REPOSITORIO
+(En GitHub: abre cada archivo → ícono de los tres puntos «…» → Delete file → Commit changes)
+
+En la raíz del repositorio:
+- site.js                 (ya no lo usa ninguna página)
+- instruyete.css          (sus estilos pasaron a styles.css)
+- 83bbbc82-eb74-4c99-800c-0b812ea3d54c.jpg   (copia de imagenes/83bbbc82-...jpg)
+- ee7cea81-7bfe-45c1-8c9d-58a5ed5f9c07.jpg   (copia de imagenes/asambleageneralordinaria2024.jpg)
+- ActividadesSM.jpg                          (copia de imagenes/actividadmajenodelestres.jpg)
+- CECIM2026.jpg                              (copia de imagenes/postercecim2026.jpg)
+- COMITEORGANIZADORCECIM2025.jpg             (copia de imagenes/comiteorganizadorcecim2026.jpg)
+- CUMIS2025.jpg                              (copia de imagenes/delegacioncumis2025.jpg)
+- asambleageneral2025.jpg                    (copia de imagenes/asambleageneralordinaria2025.jpg)
+- consejodirectivo.jpeg                      (se movió a imagenes/consejodirectivo.jpeg, viene en el zip)
+- fondo-iconos.png                           (no se usaba)
+
+Ojo: si en el Sheets alguna celda de Imagen escribe una de estas fotos con «/» delante
+(por ejemplo /CUMIS2025.jpg), cámbiala por el nombre de la copia que está en imagenes/.

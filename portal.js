@@ -35,6 +35,10 @@
 
   function pintar(persona, membresias, puntos, correo) {
     texto('p-nombre', persona.nombre);
+    /* Iniciales en el círculo del saludo (p. ej. «María Fernanda López» → «MF») */
+    var av = $('p-avatar');
+    if (av) av.textContent = String(persona.nombre || '').trim().split(/\s+/).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
     texto('p-sub', [correo, persona.semestre ? 'Semestre ' + persona.semestre : ''].filter(Boolean).join(' · '));
 
     var total = puntos.reduce(function (s, x) { return s + Number(x.puntos || 0); }, 0);

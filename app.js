@@ -544,7 +544,7 @@
   }
 
   function pintarEquipo(lista, perfilesCrudos) {
-    var cont = document.getElementById('equipo');
+    var cont = document.getElementById('equipo-lista');
     lista = (lista || []).filter(function (x) { return x.nombre; });
     if (!cont || !lista.length) return;
 
@@ -737,24 +737,46 @@
     });
   }
 
-  function activarFiltro() {
-    var filtro = document.getElementById('filtro-siglas');
+  /* DICCIONARIO (Instrúyete): un solo buscador para los términos médicos y las siglas
+     de ACEMCAL/ASCEMCOL. El panel está recogido; se abre solo si se entra por #diccionario
+     o si alguien escribe en el buscador. */
+  function filtrarDiccionario() {
+    var filtro = document.getElementById('filtro-diccionario');
     if (!filtro) return;
-
-    var vacio = document.getElementById('sin-resultados-siglas');
-
-    filtro.addEventListener('input', function () {
-      var q = norm(filtro.value.trim());
+    var q = norm(filtro.value.trim());
+    var total = 0;
+    document.querySelectorAll('.diccionario .dic-grupo').forEach(function (g) {
       var visibles = 0;
-
-      document.querySelectorAll('#entradas-siglas .termino').forEach(function (e) {
-        var ok = norm(e.textContent).indexOf(q) !== -1;
+      g.querySelectorAll('.termino').forEach(function (e) {
+        var ok = !q || norm(e.textContent).indexOf(q) !== -1;
         e.hidden = !ok;
         if (ok) visibles++;
       });
-
-      if (vacio) vacio.hidden = visibles !== 0;
+      g.hidden = visibles === 0;
+      total += visibles;
     });
+    var vacio = document.getElementById('sin-resultados');
+    if (vacio) vacio.hidden = total !== 0;
+  }
+
+  function contarDiccionario() {
+    var c = document.querySelector('[data-dic-cuenta]');
+    if (!c) return;
+    var n = document.querySelectorAll('.diccionario .termino').length;
+    c.textContent = n ? '· ' + n + ' entradas' : '';
+  }
+
+  function activarFiltro() {
+    var filtro = document.getElementById('filtro-diccionario');
+    var panel = document.getElementById('diccionario-panel');
+    if (!filtro || !panel) return;
+    filtro.addEventListener('input', filtrarDiccionario);
+    function abrirSiHash() {
+      if (location.hash === '#diccionario') panel.open = true;
+    }
+    abrirSiHash();
+    window.addEventListener('hashchange', abrirSiHash);
+    contarDiccionario();
   }
 
   texto('[data-dato="anio"]', String(new Date().getFullYear()));
@@ -800,7 +822,7 @@
         ).then(pintarActividades);
       }
 
-      if (document.getElementById('equipo')) {
+      if (document.getElementById('equipo-lista')) {
         Promise.all([
           obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda']),
           obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
@@ -820,7 +842,7 @@
           d.hojaSiglas,
           d.siglas,
           ['sigla', 'nombre', 'descripcion', 'categoria']
-        ).then(pintarSiglas);
+        ).then(function (l) { pintarSiglas(l); contarDiccionario(); filtrarDiccionario(); });
       }
     })
     .catch(function (error) {

@@ -62,20 +62,6 @@
       "categoria": "Eventos"
     }
   ],
-  "afiliaciones": [
-    {
-      "sigla": "ASCEMCOL",
-      "nombre": "ASCEMCOL",
-      "descripcion": "ACEMCAL hizo parte de las asociaciones pioneras que participaron en los procesos que dieron origen a la organización nacional.",
-      "categoria": "Nacional"
-    },
-    {
-      "sigla": "IFMSA",
-      "nombre": "IFMSA",
-      "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA. A través de la ASCEMCOL, se coordinan los procesos de internacionalización, relacionados con intercambios de investigación y/o profesionales.",
-      "categoria": "Internacional"
-    }
-  ],
   "tarjetasRespaldo": {
     "institucional": [
       {
@@ -174,78 +160,6 @@
         "visible": "SI"
       }
     ],
-    "instruyete": [
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "1",
-        "titulo": "Biblioteca académica",
-        "descripcion": "Libros, apuntes, guías, artículos científicos y materiales de apoyo.",
-        "icono": "📚",
-        "enlace": "/biblioteca.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "2",
-        "titulo": "Diccionario médico",
-        "descripcion": "Siglas, abreviaturas, conceptos y términos de la formación médica.",
-        "icono": "🔎",
-        "enlace": "/diccionario.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "3",
-        "titulo": "Conoce ACEMCAL y ASCEMCOL",
-        "descripcion": "Recursos para comprender nuestra asociación y el movimiento científico estudiantil.",
-        "icono": "🧭",
-        "enlace": "/conoce.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "4",
-        "titulo": "Pon a prueba tus conocimientos",
-        "descripcion": "Bancos de preguntas, cuestionarios y casos para fortalecer el razonamiento.",
-        "icono": "🧠",
-        "enlace": "/preguntas.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "5",
-        "titulo": "Investiga con ACEMCAL",
-        "descripcion": "Proyectos, semilleros, convocatorias y oportunidades de investigación.",
-        "icono": "🔬",
-        "enlace": "/investiga.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "6",
-        "titulo": "Aprende en la práctica",
-        "descripcion": "Materiales para conectar las ciencias básicas con la clínica.",
-        "icono": "🩺",
-        "enlace": "/practica.html",
-        "visible": "SI"
-      },
-      {
-        "pagina": "instruyete",
-        "seccion": "Espacios académicos",
-        "orden": "7",
-        "titulo": "Oportunidades académicas",
-        "descripcion": "Cursos, congresos, becas y convocatorias de interés.",
-        "icono": "🌱",
-        "enlace": "/oportunidades.html",
-        "visible": "SI"
-      }
-    ],
     "afiliaciones": [
       {
         "pagina": "afiliaciones",
@@ -264,6 +178,26 @@
         "descripcion": "ACEMCAL mantiene su afiliación a la IFMSA.",
         "icono": "🌎",
         "visible": "SI"
+      }
+    ],
+    "normativa": [
+      {
+        "pagina": "normativa",
+        "seccion": "Documentos",
+        "orden": "1",
+        "titulo": "Estatutos de ACEMCAL",
+        "icono": "📜",
+        "descripcion": "Definen la naturaleza de la asociación, sus órganos de gobierno y los derechos y deberes de sus miembros.",
+        "visible": "si"
+      },
+      {
+        "pagina": "normativa",
+        "seccion": "Documentos",
+        "orden": "2",
+        "titulo": "Estatutos y reglamentos de ASCEMCOL",
+        "icono": "🤝",
+        "descripcion": "Las normas de la organización nacional de la que ACEMCAL es miembro fundador.",
+        "visible": "si"
       }
     ]
   }

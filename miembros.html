@@ -12,13 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205b">
-<style>
-.banner-portal{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between;background:#eaf6fc;border:1px solid #dcebf5;border-radius:16px;padding:1.2rem 1.4rem;margin:1rem 0}
-.banner-portal h2{margin:0 0 .3rem;font-size:1.25rem}.banner-portal p{margin:0;color:var(--suave);max-width:46rem}
-</style>
+<link rel="stylesheet" href="styles.css?v=20261206a">
 </head>
-<body>
+<body class="zona-miembros">
 
 <header class="barra">
   <div class="envoltura">
@@ -26,7 +22,6 @@
     <nav aria-label="Principal">
       <a href="/">Inicio</a>
       <a href="/quienes-somos">Quiénes somos</a>
-      <a href="/equipo">Equipo</a>
       <a href="/que-hacemos">Qué hacemos</a>
       <a href="/actividades">Actividades</a>
       <a href="/instruyete">Instrúyete</a>
@@ -35,65 +30,79 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261205a"></script>
+<script src="menu.js?v=20261206a"></script>
 
 <main>
-  <div class="titulo-pagina" data-fondo="miembros">
+  <div class="titulo-pagina centrado cab-miembros" data-fondo="miembros">
     <div class="envoltura">
+      <span class="etiqueta">ZONA DE MIEMBROS</span>
       <h1>Zona de miembros</h1>
-      <p>Consulta cuántos puntos tienes en ACEMCAL.</p>
+      <p>Todo lo que necesitas como miembro de ACEMCAL, en un solo lugar.</p>
+      <nav class="subnav subnav-zona" aria-label="Zona de miembros">
+        <a href="/portal"><span aria-hidden="true">👤</span> Mi portal</a>
+        <a href="/miembros#puntos" aria-current="page"><span aria-hidden="true">⭐</span> Consultar puntos</a>
+        <a href="/inscripcion"><span aria-hidden="true">✍️</span> Inscribirme</a>
+        <a href="/solicitudes"><span aria-hidden="true">📄</span> Solicitar documentos</a>
+      </nav>
     </div>
   </div>
 
   <div class="cuerpo-pagina">
 
-  <section class="seccion-subnav">
-    <div class="envoltura">
-      <div class="subnav-miembros">
-        <a href="/portal">Portal de miembros</a>
-        <a href="/miembros" aria-current="page">Consultar puntos</a>
-        <a href="/inscripcion">Inscribirme</a>
-        <a href="/solicitudes">Solicitar documentos</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- IMÁGENES Y TARJETAS ADMINISTRABLES (Google Sheets: Pagina = miembros) -->
-  <section class="seccion-tarjetas">
+  <section class="seccion-miembros">
     <div class="envoltura">
       <div data-tarjetas="miembros"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="envoltura">
-      <div class="banner-portal">
-        <div><h2>Portal de miembros</h2><p>Entra con tu cuenta de Google para ver tu perfil, tus membresías y el detalle de tus puntos.</p></div>
-        <a class="boton" href="/portal">Entrar al portal</a>
+      <h2 class="centrado-h2">¿Qué necesitas hacer?</h2>
+      <div class="accesos-miembros">
+        <a class="acceso-miembro" href="/portal">
+          <span class="acceso-icono c1" aria-hidden="true">👤</span>
+          <h3>Mi portal</h3>
+          <p>Entra con Google y mira tu perfil, tus membresías y el detalle de tus puntos.</p>
+          <span class="acceso-ir">Entrar al portal →</span>
+        </a>
+        <a class="acceso-miembro" href="#puntos">
+          <span class="acceso-icono c2" aria-hidden="true">⭐</span>
+          <h3>Consultar puntos</h3>
+          <p>Revisa rápido tus puntos con tu código SIA, tu correo o tu nombre.</p>
+          <span class="acceso-ir">Consultar →</span>
+        </a>
+        <a class="acceso-miembro" href="/inscripcion">
+          <span class="acceso-icono c3" aria-hidden="true">✍️</span>
+          <h3>Inscribirme</h3>
+          <p>¿Aún no eres miembro? Llena el formulario y únete a ACEMCAL.</p>
+          <span class="acceso-ir">Inscribirme →</span>
+        </a>
+        <a class="acceso-miembro" href="/solicitudes">
+          <span class="acceso-icono c4" aria-hidden="true">📄</span>
+          <h3>Solicitar documentos</h3>
+          <p>Pide certificados y avales con la anticipación que necesitan.</p>
+          <span class="acceso-ir">Solicitar →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="envoltura consulta-puntos">
-      <div class="consulta-texto">
-        <h2>Consulta tus puntos</h2>
-        <ol class="pasos-consulta">
-          <li>Escribe tu <strong>código SIA</strong>, tu <strong>correo</strong> o tu <strong>nombre completo</strong>.</li>
-          <li>Pulsa el botón para consultar.</li>
-          <li>Verás tus <strong>puntos</strong> y si cumples para postularte.</li>
-        </ol>
+  <section id="puntos" class="seccion-miembros">
+    <div class="envoltura caja-centro">
+      <div class="caja-miembros">
+        <div class="caja-cab">
+          <span class="acceso-icono c2" aria-hidden="true">⭐</span>
+          <div>
+            <h2>Consulta tus puntos</h2>
+            <p>Escribe tu <strong>código SIA</strong>, tu <strong>correo</strong> o tu <strong>nombre completo</strong> y pulsa consultar. Verás tus puntos y si cumples para postularte.</p>
+          </div>
+        </div>
+        <div class="marco-app marco-puntos">
+          <iframe id="app-puntos" title="Consulta de puntos de ACEMCAL" loading="lazy" hidden></iframe>
+          <p id="app-aviso" class="aviso-app">Muy pronto: la consulta de puntos estará disponible aquí.</p>
+        </div>
         <p class="nota-consulta">¿No se ve el formulario? <a id="abrir-app" href="#" target="_blank" rel="noopener noreferrer">Ábrelo en una pestaña nueva</a>.</p>
       </div>
-
-      <div class="marco-app">
-        <iframe id="app-puntos" title="Consulta de puntos de ACEMCAL" loading="lazy" hidden></iframe>
-        <p id="app-aviso" class="aviso-app">Muy pronto: la consulta de puntos estará disponible aquí.</p>
-      </div>
     </div>
   </section>
+
   </div>
-  </main>
+</main>
 
 <footer>
   <div class="envoltura">
@@ -102,9 +111,9 @@
   </div>
 </footer>
 
-<script src="app.js?v=20261116i" defer></script>
+<script src="app.js?v=20261206a" defer></script>
 <script src="config.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261205a" defer></script>
+<script src="tarjetas.js?v=20261206a" defer></script>
 
 <script>
 /* Pone la aplicación de puntos dentro de la página (la URL se define en config.js) */

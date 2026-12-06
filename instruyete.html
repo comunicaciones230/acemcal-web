@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instrúyete con ACEMCAL</title>
 <link rel="canonical" href="https://acemcal.org/instruyete">
-  <meta name="description" content="Espacio académico de ACEMCAL para aprender, consultar recursos e investigar.">
+  <meta name="description" content="Biblioteca, diccionario de siglas, preguntas y práctica, investigación y oportunidades académicas para estudiantes de Medicina.">
 
   <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -15,11 +15,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261205b">
-  <link rel="stylesheet" href="instruyete.css?v=20261116i">
+  <link rel="stylesheet" href="styles.css?v=20261206a">
+
 </head>
 
-<body data-tarjetas="instruyete">
+<body>
 
 <header class="barra">
   <div class="envoltura">
@@ -31,7 +31,6 @@
     <nav aria-label="Principal">
       <a href="/">Inicio</a>
       <a href="/quienes-somos">Quiénes somos</a>
-      <a href="/equipo">Equipo</a>
       <a href="/que-hacemos">Qué hacemos</a>
       <a href="/actividades">Actividades</a>
       <a href="/instruyete" aria-current="page">Instrúyete</a>
@@ -40,7 +39,7 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261205a"></script>
+<script src="menu.js?v=20261206a"></script>
 
 <main>
 
@@ -48,96 +47,154 @@
     <div class="envoltura">
       <span class="etiqueta">FORMACIÓN · CIENCIA · CONOCIMIENTO</span>
       <h1>Instrúyete con ACEMCAL</h1>
-      <p>
-        Un espacio para aprender, descubrir, compartir conocimiento
-        y acercarse a la investigación médica.
-      </p>
+      <p>Recursos para estudiar, un diccionario de siglas, práctica, investigación y oportunidades académicas, todo en un solo lugar.</p>
+      <nav class="subnav" aria-label="Secciones de Instrúyete">
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#diccionario">Diccionario</a>
+        <a href="#preguntas">Preguntas y práctica</a>
+        <a href="#investiga">Investiga</a>
+        <a href="#oportunidades">Oportunidades</a>
+      </nav>
     </div>
   </div>
 
   <div class="cuerpo-pagina">
 
-  <section>
+  <!-- Cada sección conserva su zona administrable del Sheets (pestaña «Tarjetas», columna Pagina):
+       biblioteca · diccionario · conoce · preguntas · practica · investiga · oportunidades.
+       Las listas de temas («Próximamente») se reemplazan solas cuando el Sheets trae tarjetas. -->
+
+  <section id="biblioteca">
     <div class="envoltura">
+      <h2>Biblioteca académica</h2>
+      <p class="texto">Materiales de consulta para acompañar tu formación, organizados por tipo y por área.</p>
+      <div data-tarjetas="biblioteca"></div>
+      <ul class="temas" aria-label="Lo que tendrá la biblioteca">
+        <li>Libros y textos de referencia</li>
+        <li>Apuntes y resúmenes</li>
+        <li>Guías de estudio</li>
+        <li>Artículos científicos</li>
+        <li>Atlas e imágenes</li>
+        <li>Material audiovisual</li>
+      </ul>
+      <p class="temas-pronto">Próximamente</p>
+    </div>
+  </section>
 
-      <div class="portal-intro">
+  <section id="diccionario" class="fondo">
+    <div class="envoltura">
+      <h2>Diccionario</h2>
+      <p class="texto">Términos médicos y las siglas de ACEMCAL, ASCEMCOL e IFMSA en un mismo buscador.</p>
+      <div data-tarjetas="diccionario"></div>
+      <div data-tarjetas="conoce"></div>
 
-        <div>
-          <h2>El conocimiento también se construye en comunidad</h2>
+      <details class="diccionario" id="diccionario-panel">
+        <summary>
+          <span class="dic-abrir">Abrir el diccionario</span>
+          <span class="dic-cerrar">Recoger el diccionario</span>
+          <span class="dic-cuenta" data-dic-cuenta></span>
+        </summary>
 
-          <p class="texto">
-            Aquí encontrarás recursos para acompañar tu formación
-            como estudiante de Medicina: materiales de consulta,
-            herramientas para estudiar, explicaciones de términos
-            médicos y oportunidades para participar en procesos
-            de investigación.
-          </p>
+        <label for="filtro-diccionario"><strong>Buscar una sigla, un nombre o un concepto</strong></label>
+        <input class="busqueda" id="filtro-diccionario" type="search" placeholder="Ej. SNC, CUMIS, frecuencia cardíaca…" autocomplete="off">
 
-          <p class="lema">
-            Aprender, compartir y transformar.
-          </p>
+        <div class="dic-grupo">
+          <h3>Términos médicos</h3>
+          <div id="entradas-diccionario" aria-live="polite">
+            <div class="termino"><h3>FC — Frecuencia cardíaca</h3><p>Número de veces que el corazón late en un minuto.</p></div>
+            <div class="termino"><h3>FR — Frecuencia respiratoria</h3><p>Número de ciclos respiratorios que una persona realiza en un minuto.</p></div>
+            <div class="termino"><h3>IMC — Índice de masa corporal</h3><p>Indicador que relaciona el peso y la estatura mediante el cálculo peso (kg) / estatura² (m²).</p></div>
+            <div class="termino"><h3>SNC — Sistema nervioso central</h3><p>Conjunto formado por el encéfalo y la médula espinal.</p></div>
+            <div class="termino"><h3>TA — Tensión arterial</h3><p>Expresión utilizada para referirse a la presión que ejerce la sangre sobre las paredes arteriales.</p></div>
+          </div>
         </div>
 
-        <div class="intro-arte" aria-hidden="true">
-          <div class="simbolo">📚</div>
-          <h3>Tu espacio académico</h3>
-          <p>
-            Explora los recursos y construye tu propio camino
-            de aprendizaje.
-          </p>
+        <div class="dic-grupo">
+          <h3>ACEMCAL, ASCEMCOL y sus siglas</h3>
+          <!-- Se llena con la pestaña de siglas del Sheets (hojaSiglas en datos.json) -->
+          <div id="entradas-siglas" aria-live="polite"></div>
         </div>
 
-      </div>
+        <p id="sin-resultados" hidden>No encontramos coincidencias. Escríbenos y la agregamos en una próxima actualización.</p>
+        <p class="dic-nota">Las definiciones son orientativas y tienen fines educativos. Las siglas pueden variar según el contexto clínico.</p>
+      </details>
+    </div>
+  </section>
 
+  <section id="preguntas">
+    <div class="envoltura">
+      <h2>Preguntas y práctica</h2>
+      <p class="texto">Bancos de preguntas, casos clínicos y recursos para llevar lo que estudias a situaciones reales.</p>
+      <div data-tarjetas="preguntas"></div>
+      <div data-tarjetas="practica"></div>
+      <ul class="temas" aria-label="Lo que tendrá Preguntas y práctica">
+        <li>Ciencias básicas</li>
+        <li>Patología y microbiología</li>
+        <li>Farmacología</li>
+        <li>Áreas clínicas</li>
+        <li>Casos clínicos</li>
+        <li>Simulacros y repasos</li>
+        <li>Examen físico</li>
+        <li>Habilidades y procedimientos</li>
+        <li>Integración básico-clínica</li>
+      </ul>
+      <p class="temas-pronto">Próximamente</p>
+      <p class="dic-nota">Son recursos de formación: no reemplazan la supervisión docente, los protocolos institucionales ni el juicio clínico.</p>
+    </div>
+  </section>
+
+  <section id="investiga" class="fondo">
+    <div class="envoltura">
+      <h2>Investiga con ACEMCAL</h2>
+      <p class="texto">Queremos acercarte a la investigación científica, darte herramientas para dar los primeros pasos y divulgar lo que se investiga desde ACEMCAL.</p>
+      <div data-tarjetas="investiga"></div>
+      <ul class="temas" aria-label="Lo que tendrá Investiga">
+        <li>Cómo empezar a investigar</li>
+        <li>Proyectos en curso</li>
+        <li>Semilleros y grupos</li>
+        <li>Convocatorias de investigación</li>
+        <li>Publica y divulga</li>
+        <li>Formación investigativa</li>
+      </ul>
+      <p class="temas-pronto">Próximamente</p>
+      <p class="lema">Investigar es aprender a preguntar.</p>
+    </div>
+  </section>
+
+  <section id="oportunidades">
+    <div class="envoltura">
+      <h2>Oportunidades académicas</h2>
+      <p class="texto">Congresos, cursos, becas y convocatorias para ampliar tu formación.</p>
+      <div data-tarjetas="oportunidades"></div>
+      <ul class="temas" aria-label="Lo que tendrá Oportunidades">
+        <li>Congresos y encuentros</li>
+        <li>Cursos y talleres</li>
+        <li>Becas y movilidad</li>
+        <li>Convocatorias científicas</li>
+      </ul>
+      <p class="temas-pronto">Próximamente</p>
+    </div>
+  </section>
+
+  <!-- GALERÍA de Instrúyete: filas del Sheets con Pagina = instruyete (Galería, Banner o tarjetas).
+       Si no hay filas, esta sección no se muestra. -->
+  <section class="seccion-tarjetas" id="galeria-instruyete">
+    <div class="envoltura">
+      <div data-tarjetas="instruyete"></div>
     </div>
   </section>
 
   <section class="fondo">
     <div class="envoltura">
-
-      <h2>Explora nuestros espacios</h2>
-
-      <p class="texto">
-        Selecciona el área que te interesa. Cada espacio cuenta
-        con su propia página y podrá crecer con nuevos contenidos.
-      </p>
-
-      <div class="tarjetas-portal tarjetas-grid" data-tarjetas="instruyete">
-        <p class="texto">Cargando espacios académicos…</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section>
-    <div class="envoltura">
-
-      <h2>Un espacio construido por estudiantes</h2>
-
-      <p class="texto">
-        Instrúyete con ACEMCAL busca reunir y facilitar el acceso
-        a recursos útiles para la comunidad estudiantil. Si tienes
-        material académico, una propuesta educativa o quieres
-        compartir una oportunidad, puedes acercarte a la Asociación
-        para contribuir a este espacio.
-      </p>
-
       <div class="panel-info">
         <strong>¿Quieres aportar?</strong>
-
-        <p>
-          La biblioteca y las demás secciones podrán incorporar
-          nuevos recursos a medida que los equipos responsables
-          los organicen y validen. La publicación de materiales
-          debe respetar los derechos de autor y las condiciones
-          de uso de cada documento.
-        </p>
+        <p>Si tienes material académico, una propuesta educativa o una oportunidad para compartir, escríbenos a <a href="mailto:acemcal@ucaldas.edu.co" data-dato="correo">acemcal@ucaldas.edu.co</a>. Publicamos solo materiales que respeten los derechos de autor.</p>
       </div>
-
     </div>
   </section>
+
   </div>
-  </main>
+</main>
 
 <footer>
   <div class="envoltura">
@@ -157,8 +214,8 @@
 </footer>
 
 <script src="config.js?v=20261116i" defer></script>
-<script src="app.js?v=20261116i" defer></script>
-<script src="tarjetas.js?v=20261205a" defer></script>
+<script src="app.js?v=20261206a" defer></script>
+<script src="tarjetas.js?v=20261206a" defer></script>
 
 </body>
 </html>
