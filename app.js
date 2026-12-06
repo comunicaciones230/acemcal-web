@@ -572,8 +572,10 @@
            /imagenes/mascotas/<cargo>.png; 3) el emoji de colores.js. Si la imagen no existe, queda el emoji. */
         var propia = (p.mascota || '').trim();
         var esImg = function (v) { return /\.(png|jpe?g|webp|gif|svg)$/i.test(v) || /^https?:\/\//i.test(v); };
-        var emoji = propia && !esImg(propia) ? propia : (rol.mascota || '');
         var imgMasc = propia && esImg(propia) ? propia : (propia ? '' : (rol.imagen || ''));
+        /* El emoji solo se usa cuando el cargo NO tiene imagen. Si la imagen no carga, la esquina queda limpia
+           (los emojis se ven distintos en cada computador y no deben reemplazar a los dibujos oficiales). */
+        var emoji = imgMasc ? '' : (propia && !esImg(propia) ? propia : (rol.mascota || ''));
         if (emoji || imgMasc) {
           var mk = document.createElement('span'); mk.className = 'persona-mascota';
           if (rol.esLogo) { mk.title = 'ACEMCAL · Junta directiva'; mk.classList.add('es-logo'); }
@@ -583,9 +585,10 @@
           if (emoji) mk.textContent = emoji;
           if (imgMasc) {
             var mi = new Image(); mi.alt = '';
-            mi.onload = function () { mk.textContent = ''; mk.classList.add('con-imagen'); mk.appendChild(mi); };
-            mi.onerror = function () { if (!emoji) mk.remove(); };
-            mi.src = urlImagen(imgMasc);
+            mi.onload = function () { mk.classList.add('con-imagen'); mk.appendChild(mi); };
+            mi.onerror = (function (caja) { return function () { caja.remove(); }; })(mk);
+            /* Ruta absoluta (/imagenes/...) para que funcione desde cualquier página */
+            mi.src = /^(https?:)?\/\//.test(imgMasc) || imgMasc.charAt(0) === '/' ? urlImagen(imgMasc) : '/imagenes/' + encodeURI(imgMasc);
           }
           c.appendChild(mk);
         }
