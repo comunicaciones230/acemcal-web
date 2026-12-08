@@ -779,12 +779,31 @@
     });
   }
 
+  /* ================== respaldo de imágenes dentro de los dibujos ==================
+     Si un ícono de /imagenes/iconos/ no está en el repositorio (p. ej. la carpeta no se subió),
+     el avión, las nubes, el alfiler y el globo se cargan desde jsDelivr en vez de verse rotos. */
+  var CDN3D = 'https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/';
+  function respaldoDibujos(raiz) {
+    Array.prototype.forEach.call((raiz || document).querySelectorAll('svg image'), function (im) {
+      var h = im.getAttribute('href') || '';
+      var m = h.match(/^\/imagenes\/iconos\/([0-9a-f-]+)\.webp$/);
+      if (!m || im.dataset.revisada) return;
+      im.dataset.revisada = '1';
+      var prueba = new Image();
+      prueba.onerror = function () { im.setAttribute('href', CDN3D + m[1] + '.webp'); };
+      prueba.src = h;
+    });
+  }
+  window.ACEMCAL_RESPALDO_DIBUJOS = respaldoDibujos;
+  if (window.MutationObserver) new MutationObserver(function () { respaldoDibujos(); }).observe(document.documentElement, { childList: true, subtree: true });
+
   /* ================== arranque ================== */
   /* paginaComite debe correr ANTES que tarjetas.js (pone data-tarjetas="comite-<clave>"): este archivo va antes en el HTML */
   if (document.getElementById('espacio-comite')) paginaComite();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { iniciarResto(); });
   else iniciarResto();
   function iniciarResto() {
+    respaldoDibujos();
     var el2 = document.getElementById('elige-comite-lista'); if (el2) selector(el2, '');
     botonesComites();
     contactosIntercambios();
