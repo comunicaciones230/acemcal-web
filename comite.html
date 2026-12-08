@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comités | ACEMCAL</title>
+<link rel="canonical" href="https://acemcal.org/comite">
+<meta name="description" content="Espacio de cada comité de ACEMCAL: mascota, pilares, actividades y publicaciones.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261207e">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/quienes-somos">Quiénes somos</a>
+      <a href="/que-hacemos" aria-current="page">Qué hacemos</a>
+      <a href="/actividades">Actividades</a>
+      <a href="/instruyete">Instrúyete</a>
+      <a href="/miembros">Miembros</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261207e"></script>
+
+<main id="espacio-comite">
+  <!-- ESPACIO DE CADA COMITÉ · actualización 32 · /comite?c=scora (scome, scope, score, scora, scoph, scorp, cpedec, dpm, dsm, cbd)
+       Color y mascota: colores.js · Nombre, descripción y foto: pestaña de comités · Pilares: pestaña pilares ·
+       Líder: pestaña equipo · Actividades: pestaña cronograma · Publicaciones: «Tarjetas» con Pagina = comite-scora (espacios.js). -->
+  <section class="comite-hero">
+    <div class="envoltura">
+      <div class="comite-hero-texto">
+        <a class="volver" href="/que-hacemos#elige-comite">← Todos los comités</a>
+        <span class="comite-sigla" id="comite-sigla">Comités</span>
+        <h1 id="comite-nombre">Elige un comité</h1>
+        <p id="comite-desc">Cada comité de ACEMCAL tiene su espacio, su mascota y sus campañas.</p>
+        <p class="comite-saludo" id="comite-saludo"></p>
+      </div>
+      <div class="comite-mascota" id="comite-mascota"></div>
+    </div>
+  </section>
+
+  <div class="cuerpo-pagina">
+
+  <section class="solo-comite" id="seccion-lider-proximas">
+    <div class="envoltura comite-dos">
+      <div>
+        <span class="etiqueta">AGÉNDATE</span>
+        <h2>Próximas actividades</h2>
+        <div id="comite-proximas"><p class="comite-sin-act">Cargando el cronograma…</p></div>
+        <div id="proximas" data-max="0" hidden></div>
+        <a class="boton-pill" href="/actividades#calendario">Ver el calendario completo</a>
+      </div>
+      <aside class="comite-lider" id="comite-lider" hidden></aside>
+    </div>
+  </section>
+
+  <section class="solo-comite fondo" id="seccion-pilares">
+    <div class="envoltura">
+      <span class="etiqueta">NUESTROS PILARES</span>
+      <h2>¿Qué hacemos?</h2>
+      <div class="pilares-grid" id="comite-pilares"><p class="texto">Cargando los pilares del comité…</p></div>
+    </div>
+  </section>
+
+  <section class="solo-comite" id="publicaciones">
+    <div class="envoltura">
+      <span class="etiqueta">CAMPAÑAS · MATERIALES · NOTICIAS</span>
+      <h2>Publicaciones del comité</h2>
+      <div id="comite-publicaciones" data-tarjetas="comite"></div>
+    </div>
+  </section>
+
+  <section id="otros-comites" class="fondo">
+    <div class="envoltura">
+      <h2 class="otros-titulo">Visita otro comité</h2>
+      <div class="elige-grid" id="comite-otros"></div>
+    </div>
+  </section>
+
+  </div>
+  </main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261206y" defer></script>
+<script src="config.js?v=20261117b" defer></script>
+<script src="colores.js?v=20261207m" defer></script>
+<script src="proximas.js?v=20261207a" defer></script>
+<script src="espacios.js?v=20261207e" defer></script>
+<script src="tarjetas.js?v=20261207e" defer></script>
+<script src="latido.js?v=20261207e" defer></script>
+</body>
+</html>

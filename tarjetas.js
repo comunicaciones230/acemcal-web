@@ -186,9 +186,17 @@
     return grid;
   }
 
+  /* Actualización 32: herramientas compartidas con espacios.js (zonas con diseño propio) */
+  window.ACEMCAL_UTIL = { make, urlImagen, enlace, texto: textoEnriquecido, norm, clean, tipoSeccion };
+
   /* ---------- Zona completa ---------- */
   function renderZona(target, rows, kind) {
     rows = rows.filter(r => tipoSeccion(r.seccion) !== 'fondo');
+    /* Zonas con diseño propio (espacios.js): descubre, que-hacemos, programas, historia,
+       plazas, intercambistas, intercambios y comite-<clave>. Se dibujan aunque el Sheets venga vacío. */
+    const Z = window.ACEMCAL_ZONAS || {};
+    const propia = target && (Z[norm(kind)] || (/^comite-/.test(norm(kind)) && Z['comite-*']));
+    if (propia) { try { return propia(target, rows, norm(kind)) !== false; } catch (e) { console.error('Zona ' + kind + ':', e); } }
     if (!target || !rows.length) return false;
 
     /* «Lo que hacemos» de la portada: cuatro recuadros con título y una frase.

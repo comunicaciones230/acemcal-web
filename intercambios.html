@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercambios | ACEMCAL</title>
+<link rel="canonical" href="https://acemcal.org/intercambios">
+<meta name="description" content="Plazas de intercambio clínico (SCOPE) y de investigación (SCORE) e historias de los estudiantes de ACEMCAL que ya se fueron.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261207e">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/quienes-somos">Quiénes somos</a>
+      <a href="/que-hacemos" aria-current="page">Qué hacemos</a>
+      <a href="/actividades">Actividades</a>
+      <a href="/instruyete">Instrúyete</a>
+      <a href="/miembros">Miembros</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261207e"></script>
+
+<main>
+  <!-- INTERCAMBIOS · actualización 32. Todo se administra en la pestaña «Tarjetas» del Sheets:
+       Pagina = plazas · intercambistas · intercambios (Seccion = Pasos o Preguntas). Detalle en el README. -->
+  <section class="inter-hero">
+    <div class="envoltura">
+      <div class="inter-hero-texto">
+        <span class="sobrelinea">Intercambios IFMSA · a través de ASCEMCOL</span>
+        <h1>Tu próxima rotación puede ser en otro país.</h1>
+        <p>Rotaciones clínicas e intercambios de investigación en hospitales y laboratorios del mundo, de la mano de SCOPE y SCORE.</p>
+        <div class="inter-botones">
+          <a class="boton" href="#plazas">Ver plazas</a>
+          <a class="boton claro" href="#viajeros">Historias de intercambio</a>
+        </div>
+      </div>
+      <div class="globo" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="globo-svg">
+          <defs>
+            <radialGradient id="g-mar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7fd3f5"/><stop offset="1" stop-color="#1d6fa3"/></radialGradient>
+            <clipPath id="g-clip"><circle cx="200" cy="200" r="150"/></clipPath>
+          </defs>
+          <circle cx="200" cy="200" r="150" fill="url(#g-mar)"/>
+          <g clip-path="url(#g-clip)"><g class="globo-tierra" fill="#99CC0B" opacity=".9">
+            <path d="M60 120c30-20 70-10 90 10s10 50-20 60-40 40-30 70-30 30-50 0-20-110 10-140z"/>
+            <path d="M200 90c40-10 90 0 110 30s-10 40-40 40-30 30-60 20-40-30-30-60 10-25 20-30z"/>
+            <path d="M230 210c30 0 60 20 60 50s-30 60-60 50-40-40-30-70 10-30 30-30z"/>
+            <path d="M460 120c30-20 70-10 90 10s10 50-20 60-40 40-30 70-30 30-50 0-20-110 10-140z"/>
+            <path d="M600 90c40-10 90 0 110 30s-10 40-40 40-30 30-60 20-40-30-30-60 10-25 20-30z"/>
+            <path d="M630 210c30 0 60 20 60 50s-30 60-60 50-40-40-30-70 10-30 30-30z"/>
+          </g></g>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          <ellipse cx="200" cy="200" rx="185" ry="70" fill="none" stroke="#F4D03A" stroke-width="2" stroke-dasharray="6 8" class="globo-orbita"/>
+        </svg>
+        <span class="globo-avion">✈️</span>
+        <span class="globo-pin p1">📍</span><span class="globo-pin p2">📍</span><span class="globo-pin p3">📍</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cuerpo-pagina">
+
+  <!-- Tipos de intercambio + quién te orienta (pestaña equipo: LEO y LORE) -->
+  <section id="tipos">
+    <div class="envoltura">
+      <span class="etiqueta">DOS FORMAS DE IRTE</span>
+      <h2>¿Qué tipo de intercambio buscas?</h2>
+      <div class="tipos-grid" id="intercambio-contactos"></div>
+    </div>
+  </section>
+
+  <!-- PLAZAS: Pagina = plazas. Una fila por plaza: Titulo = «País · Ciudad», Icono = bandera (🇧🇷),
+       Seccion = tipo (SCOPE o SCORE), Descripcion = especialidad/proyecto, cupos y requisitos, Fecha = periodo, Enlace = más información. -->
+  <section id="plazas" class="fondo">
+    <div class="envoltura">
+      <span class="etiqueta">DESTINOS</span>
+      <h2>Plazas disponibles</h2>
+      <div data-tarjetas="plazas"></div>
+    </div>
+  </section>
+
+  <!-- INTERCAMBISTAS: Pagina = intercambistas. Una fila por persona (CON SU AUTORIZACIÓN para publicar nombre, foto y testimonio):
+       Titulo = nombre, Seccion = destino «País · Ciudad», Icono = bandera, Fecha = año, Descripcion = testimonio, Imagen = foto, Enlace = opcional. -->
+  <section id="viajeros">
+    <div class="envoltura">
+      <span class="etiqueta">ELLOS YA SE FUERON</span>
+      <h2>Historias de intercambio</h2>
+      <p class="texto">Estudiantes de ACEMCAL que ya rotaron o investigaron en otro país.</p>
+      <div data-tarjetas="intercambistas"></div>
+    </div>
+  </section>
+
+  <!-- CÓMO APLICAR: Pagina = intercambios. Seccion = Pasos (Titulo, Descripcion, Icono, Orden) o Preguntas (Titulo = pregunta, Descripcion = respuesta). -->
+  <section id="aplicar" class="fondo">
+    <div class="envoltura">
+      <span class="etiqueta">PASO A PASO</span>
+      <h2>¿Cómo aplicar?</h2>
+      <div data-tarjetas="intercambios"></div>
+    </div>
+  </section>
+
+  </div>
+  </main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261206y" defer></script>
+<script src="config.js?v=20261117b" defer></script>
+<script src="colores.js?v=20261207m" defer></script>
+<script src="espacios.js?v=20261207e" defer></script>
+<script src="tarjetas.js?v=20261207e" defer></script>
+<script src="latido.js?v=20261207e" defer></script>
+</body>
+</html>

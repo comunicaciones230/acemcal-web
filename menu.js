@@ -12,7 +12,12 @@
       ['¿Qué nos rige?', '/quienes-somos#normativa'],
       ['¿A qué pertenecemos?', '/quienes-somos#afiliaciones']
     ]],
-    ['Qué hacemos', '/que-hacemos'],
+    ['Qué hacemos', '/que-hacemos', [
+      ['Nuestros ejes', '/que-hacemos#ejes'],
+      ['Programas y eventos', '/que-hacemos#programas'],
+      ['Comités', '/que-hacemos#elige-comite'],
+      ['Intercambios', '/intercambios']
+    ]],
     ['Actividades', '/actividades', [
       ['Actividades', '/actividades'],
       ['Participación y proyección', '/participacion']

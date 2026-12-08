@@ -20,7 +20,9 @@
   /* ---------- 1. APARICIÓN AL BAJAR ---------- */
   var SELECTOR = [
     'main section > .envoltura > h2', '.caja-proximas', '.ig-grid', '.acceso', 'dl.acciones > div',
-    '.cifra', '.tarjeta-contenido', '.prox-tarjeta', '.persona-tarjeta', '.desfile-cab'
+    '.cifra', '.tarjeta-contenido', '.prox-tarjeta', '.persona-tarjeta', '.desfile-cab',
+    /* actualización 32 */
+    '.descubre-tile', '.prog', '.elige', '.pase', '.viajero', '.paso', '.pub', '.pilar', '.tipo-intercambio', '.cact', '.faq-item', '.comite'
   ].join(',');
   var vistos = typeof WeakSet === 'function' ? new WeakSet() : null;
   var obsRevelar = IO ? new IntersectionObserver(function (entradas) {
@@ -207,7 +209,7 @@
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     document.addEventListener('pointermove', function (e) {
       if (quieto()) return;
-      var t = e.target.closest && e.target.closest('.acceso, .portada-acceso, dl.acciones > div, .cifra');
+      var t = e.target.closest && e.target.closest('.acceso, .portada-acceso, dl.acciones > div, .cifra, .descubre-tile, .pase');
       if (!t) return;
       var r = t.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;

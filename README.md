@@ -141,3 +141,30 @@ Pestaña «Tarjetas» del Sheets: Pagina = nombre de la página (actividades, cr
 - **Todas las páginas:** las secciones y tarjetas aparecen suavemente al bajar (también las que llegan del Sheets), y las tarjetas se inclinan un poco hacia el cursor (solo con mouse).
 - **Accesibilidad:** con «Detener animaciones» (botón ♿) o con «reducir movimiento» del celular o computador, todo queda quieto: las cifras muestran su número final, el desfile se vuelve una cuadrícula y no hay chispa ni latido.
 - `proximas.js` ahora comparte el cronograma con `latido.js` (`window.ACEMCAL_CRONOGRAMA` y el evento `acemcal:cronograma`). Nada cambió en el Sheets.
+## Espacios dinámicos · actualización 32
+Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuevos valores en la columna **Pagina**. No hay que crear pestañas nuevas ni publicar CSV. Columnas de siempre: Pagina | Seccion | Orden | Titulo | Descripcion | Imagen | Icono | Enlace | Fecha | Visible. Archivo nuevo: **`espacios.js`**; estilos en el bloque «ESPACIOS DINÁMICOS · actualización 32» de `styles.css`. Si el Sheets no trae filas, cada espacio muestra un contenido de respaldo o una invitación, nunca un hueco.
+
+**Portada**
+- Se quitó **«Presentación»** (Pagina = `inicio`): repetía «¿Qué quieres hacer hoy?». Esas filas ya no se muestran (se pueden dejar en Visible = NO).
+- **«Lo que hacemos»** se cambió por **«Descubre ACEMCAL»**: un mosaico animado hacia los espacios (comités, intercambios, programas, historia). Opcional: Pagina = `descubre` (Titulo, Descripcion, Icono, Enlace, Imagen, Orden) para cambiar los recuadros. Las filas con Pagina = `hacemos` ya no se usan en la portada.
+
+**Qué hacemos** (`/que-hacemos`)
+- **Nuestros ejes** (`#ejes`): los cuatro bloques ahora son pestañas. Siguen saliendo de Pagina = `que-hacemos` (Seccion = Bloque). En la Descripcion, cada línea que empieza con `- ` sale como etiqueta; si lleva la sigla entre paréntesis, p. ej. `- Salud en tu Barrio (STB)`, la etiqueta lleva a su tarjeta en Programas. Los enlaces viejos `#formacion`, `#proyeccion`… abren su pestaña.
+- **Programas y eventos** (`#programas`): tarjetas que se voltean, con filtro por tipo. Pagina = `programas`: Seccion = categoría (`Programas propios`, `Eventos nacionales`…), Titulo = `Nombre (SIGLA)`, Descripcion = qué es (sale al voltear), Icono, Imagen (foto del frente), Enlace, Orden. Mientras no haya filas, salen los 10 de siempre (STB, CAS, NERS, Jornadas, Simposios, CAMPIS, CUMIS, CNA, RCD, CCIER) **sin descripción: hay que escribírsela en el Sheets**. Si el cronograma tiene una actividad con la sigla en el nombre (p. ej. «CUMIS Barichara»), la tarjeta muestra su próxima fecha.
+- **Elige tu comité** (`#elige-comite`): las mascotas llevan al espacio de cada comité. Además, cada tarjeta de comité tiene el botón «Entrar al espacio de …».
+
+**Espacio de cada comité** (`/comite?c=scora`; claves: `scome`, `scope`, `score`, `scora`, `scoph`, `scorp`, `cpedec`, `dpm`, `dsm`, `cbd`)
+- Se arma solo con lo que ya existe: color y mascota (`colores.js`), nombre, descripción y foto de cabecera (pestaña de comités), pilares (pestaña `pilares`), quién lo lidera con botones Escribir y Agendar (pestaña Equipo, por la sigla del cargo) y sus próximas actividades (pestaña `cronograma`, columna Comité).
+- **Publicaciones del comité**: Pagina = `comite-scora` (o la clave del comité). Una fila por publicación: Seccion = tipo (`Campaña`, `Infografía`, `Artículo`, `Video`…), Titulo, Descripcion, Imagen, Enlace (Instagram, Drive, PDF…), Fecha, Icono. Orden mayor = más reciente (sale primero). Con varios tipos aparece un filtro.
+- Para que cada comité publique lo suyo sin tocar lo demás, la Secretaría puede darle a cada oficial acceso de edición a la hoja (o recibir el material por correo y cargarlo).
+- `/comite` sin `?c=` muestra el selector de comités.
+
+**Intercambios** (`/intercambios`, en el menú dentro de «Qué hacemos»)
+- **Tipos**: SCOPE y SCORE con sus mascotas; «Te orienta» sale de la pestaña Equipo (LEO y LORE).
+- **Plazas disponibles**: Pagina = `plazas`. Una fila por plaza: Titulo = `País · Ciudad`, Icono = bandera (🇧🇷), Seccion = `SCOPE` o `SCORE`, Descripcion = especialidad o proyecto, cupos y requisitos, Fecha = periodo, Enlace = más información. Con buscador y filtro. Sin filas: aviso de próxima convocatoria.
+- **Historias de intercambio**: Pagina = `intercambistas`. Titulo = nombre, Seccion = destino `País · Ciudad`, Icono = bandera, Fecha = año, Descripcion = testimonio, Imagen = foto, Enlace (opcional). **Solo con autorización escrita de la persona** para publicar su nombre, foto y testimonio (Ley 1581; el botón «Cuéntanos tu historia» ya pide esa autorización en el correo).
+- **¿Cómo aplicar?**: Pagina = `intercambios`, Seccion = `Pasos` (Titulo, Descripcion, Icono, Orden) o `Preguntas` (Titulo = pregunta, Descripcion = respuesta). Sin filas salen 5 pasos y 4 preguntas generales: **revísalos con SCOPE y SCORE** y ajústalos en el Sheets.
+
+**Quiénes somos · Trayectoria**: línea de tiempo que se llena al bajar. Sigue saliendo de Pagina = `historia` (Fecha = año, Titulo, Descripcion, Icono, Imagen opcional, Enlace). Un título como «1987 · Fundación de ACEMCAL» se separa solo en año y título. Al final, una invitación a egresados y miembros a compartir recuerdos (correo con asunto «Historia de ACEMCAL»), para reconstruir la historia (fecha exacta de fundación, fundadores, eventos). **Cada hito nuevo es una fila más** (CNA, CUMIS, simposios, brigadas…).
+
+`sitemap.xml` incluye `/intercambios` y los 10 espacios de comité. `tarjetas.js` ahora deja que `espacios.js` dibuje estas zonas (`window.ACEMCAL_ZONAS`).

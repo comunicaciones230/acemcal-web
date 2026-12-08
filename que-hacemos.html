@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207latido">
+<link rel="stylesheet" href="styles.css?v=20261207e">
 </head>
 <body>
 
@@ -30,22 +30,26 @@
     </nav>
   </div>
 </header>
-<script src="menu.js?v=20261206a11y"></script>
+<script src="menu.js?v=20261207e"></script>
 
 <main>
   <div class="titulo-pagina" data-fondo="que-hacemos">
     <div class="envoltura">
       <h1>¿Qué hacemos?</h1>
       <p>Formación, investigación, proyección social y representación estudiantil, a través de nuestros comités y divisiones.</p>
-      <nav class="subnav" aria-label="Secciones de Qué hacemos"><a href="#formacion">Lo que hacemos</a><a href="#nuestros-comites">Comités y divisiones</a></nav>
+      <nav class="subnav" aria-label="Secciones de Qué hacemos"><a href="#ejes">Nuestros ejes</a><a href="#programas">Programas y eventos</a><a href="#elige-comite">Comités</a><a href="/intercambios">Intercambios</a></nav>
     </div>
   </div>
 
   <div class="cuerpo-pagina">
 
-  <!-- 1) LO QUE HACEMOS (Google Sheets: Pagina = que-hacemos; si no hay filas, se queda lo escrito aquí) -->
-  <section class="seccion-tarjetas">
+  <!-- 1) NUESTROS EJES en pestañas · actualización 32 (Sheets: Pagina = que-hacemos, Seccion = Bloque; espacios.js)
+       En la Descripcion, las líneas que empiezan con «- » salen como etiquetas; si llevan sigla entre paréntesis,
+       p. ej. «- Salud en tu Barrio (STB)», la etiqueta lleva a su tarjeta en Programas y eventos. -->
+  <section class="seccion-tarjetas" id="ejes">
     <div class="envoltura">
+      <span class="etiqueta">CUATRO EJES, UNA MISMA VOCACIÓN</span>
+      <h2>¿Cómo trabajamos?</h2>
       <div data-tarjetas="que-hacemos" data-contenido-fijo>
       <div class="bloque cielo" id="formacion">
         <h2>Formación</h2>
@@ -71,11 +75,35 @@
     </div>
   </section>
 
-  <!-- 2) COMITÉS Y DIVISIONES (antes página aparte).
+  <!-- 2) PROGRAMAS Y EVENTOS · actualización 32 (Sheets: Pagina = programas; espacios.js)
+       Una fila por programa: Seccion = categoría (p. ej. «Programas propios», «Eventos nacionales»),
+       Titulo = «Nombre (SIGLA)», Descripcion = qué es (sale al voltear la tarjeta), Icono, Imagen (foto del frente), Enlace, Orden.
+       Si el cronograma tiene una actividad con la sigla en su nombre (p. ej. «CUMIS Barichara»), la tarjeta muestra la próxima fecha. -->
+  <section id="programas" class="fondo">
+    <div class="envoltura">
+      <span class="etiqueta">EN COMUNIDAD Y EN RED</span>
+      <h2>Programas y eventos</h2>
+      <p class="texto">Lo que organizamos en ACEMCAL y los encuentros nacionales en los que participamos. Toca cada tarjeta para conocerla.</p>
+      <div data-tarjetas="programas"></div>
+      <div id="proximas" data-max="0" hidden></div>
+    </div>
+  </section>
+
+  <!-- ELIGE TU COMITÉ · actualización 32: cada mascota lleva al espacio del comité (/comite?c=scora) -->
+  <section id="elige-comite" class="elige-seccion">
+    <div class="envoltura">
+      <span class="etiqueta">CADA COMITÉ, SU ESPACIO</span>
+      <h2>Elige tu comité</h2>
+      <p class="texto">Cada comité tiene su mascota, su espacio, sus campañas y sus actividades. Entra al que más te mueva.</p>
+      <div class="elige-grid" id="elige-comite-lista"></div>
+    </div>
+  </section>
+
+  <!-- 3) COMITÉS Y DIVISIONES (antes página aparte).
        Imágenes y tarjetas: Sheets, Pagina = comites · Lista: pestaña de comités · Pilares: pestaña «pilares» -->
   <section id="nuestros-comites">
     <div class="envoltura">
-      <h2>Nuestros comités y divisiones</h2>
+      <h2>Conoce a cada comité y división</h2>
       <p class="texto">Cada comité y división de ACEMCAL desarrolla una parte de lo que hacemos. Conócelos y mira cómo participar.</p>
 
       <div data-tarjetas="comites"></div>
@@ -97,7 +125,10 @@
 
 <script src="app.js?v=20261206y" defer></script>
 <script src="config.js?v=20261117b" defer></script>
-<script src="tarjetas.js?v=20261206x" defer></script>
-<script src="latido.js?v=20261207a" defer></script>
+<script src="colores.js?v=20261207m" defer></script>
+<script src="proximas.js?v=20261207a" defer></script>
+<script src="espacios.js?v=20261207e" defer></script>
+<script src="tarjetas.js?v=20261207e" defer></script>
+<script src="latido.js?v=20261207e" defer></script>
 </body>
 </html>
