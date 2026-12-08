@@ -684,7 +684,9 @@
     ]).then(function (r) {
       var com = r[0].filter(function (x) { return claveDe(x.nombre) === clave; })[0];
       if (com) {
-        if (nom) nom.textContent = plano(com.nombre).replace(/\s*\([^)]*\)\s*$/, '') || nom.textContent;
+        /* Si en la pestaña Comités el nombre es solo la sigla («SCORA»), se deja el tema («Salud sexual y reproductiva») */
+        var nombreLargo = plano(com.nombre).replace(/\s*\([^)]*\)\s*$/, '');
+        if (nom && nombreLargo && norm(nombreLargo) !== norm(i.sigla)) nom.textContent = nombreLargo;
         var d = document.getElementById('comite-desc');
         if (d && com.descripcion) { d.textContent = ''; rico(d, com.descripcion); }
         if (com.imagen) { var h = document.querySelector('.comite-hero'); if (h) { h.style.setProperty('--foto', 'url("' + img(com.imagen, 1600) + '")'); h.classList.add('con-foto'); } }
