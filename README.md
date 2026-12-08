@@ -131,3 +131,13 @@ Pestaña «Tarjetas» del Sheets: Pagina = nombre de la página (actividades, cr
 - Enlace «Accesibilidad» en el pie de todas las páginas y tarjeta nueva en Contacto.
 - Todo vive en `menu.js` (al final) y `styles.css` (bloque «ACCESIBILIDAD · actualización 30»). No hay que tocar el Sheets.
 - Para que la web siga siendo accesible: toda imagen nueva del Sheets debe tener **Título** (se usa como descripción), los videos deben llevar subtítulos y los PDF importantes, una versión en texto.
+## Latido: portada animada · actualización 31
+- **Archivo nuevo `latido.js`** (va en todas las páginas con contenido) y bloque **«LATIDO · actualización 31»** al final de `styles.css`. Si `latido.js` falla, la página se ve igual que antes: todo es decorativo.
+- **Portada:**
+  - El título y los botones entran suaves; el logo **late** como un corazón; una **chispa de luz recorre la línea del electrocardiograma** sin parar.
+  - **ACEMCAL en cifras** (debajo de la portada): los números suben solos al aparecer. Se editan en `index.html` (`data-hasta="196"`). La cifra de **actividades del año** se calcula sola con la pestaña `cronograma` (si no hay ninguna, no se muestra). Si una cifra no está confirmada, borra su bloque `<div class="cifra">…</div>`.
+  - **Cuenta regresiva** dentro de «Agéndate»: días, horas, minutos y segundos para la próxima actividad del cronograma, con el color de su comité. Toma la hora de la columna **Hora** (`2:00 p. m.`, `14:00`, `8 am`); si no hay hora, cuenta hasta las 8:00 a. m. de ese día.
+  - **Desfile de mascotas**: las mascotas de los comités pasan en fila; al pasar el cursor (o tocarlas en el celular) saltan y saludan («¡Hola! Soy Cora, de SCORA.»). Salen solas de `colores.js` (`ACEMCAL_CARGOS` → `conImagen`): **una mascota nueva con imagen en `imagenes/mascota-<clave>.png` aparece sola en el desfile**.
+- **Todas las páginas:** las secciones y tarjetas aparecen suavemente al bajar (también las que llegan del Sheets), y las tarjetas se inclinan un poco hacia el cursor (solo con mouse).
+- **Accesibilidad:** con «Detener animaciones» (botón ♿) o con «reducir movimiento» del celular o computador, todo queda quieto: las cifras muestran su número final, el desfile se vuelve una cuadrícula y no hay chispa ni latido.
+- `proximas.js` ahora comparte el cronograma con `latido.js` (`window.ACEMCAL_CRONOGRAMA` y el evento `acemcal:cronograma`). Nada cambió en el Sheets.

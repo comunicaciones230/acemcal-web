@@ -18,7 +18,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261206a11y">
+<link rel="stylesheet" href="styles.css?v=20261207latido">
 </head>
 
 <body data-tarjetas="inicio">
@@ -106,6 +106,8 @@
       </defs>
 
       <path d="M0 55 H330 L360 55 L378 20 L402 80 L424 4 L446 70 L462 55 H700 L730 55 L748 28 L770 74 L792 10 L814 66 L830 55 H1200"/>
+      <!-- Actualización 31: chispa que recorre la línea una y otra vez (latido.js / styles.css «LATIDO») -->
+      <path class="pulso-chispa" d="M0 55 H330 L360 55 L378 20 L402 80 L424 4 L446 70 L462 55 H700 L730 55 L748 28 L770 74 L792 10 L814 66 L830 55 H1200"/>
     </svg>
 
   </div>
@@ -123,6 +125,30 @@
     </div>
   </section>
 
+  <!-- ACEMCAL EN CIFRAS · actualización 31
+       Los números suben solos al aparecer en pantalla (latido.js).
+       - data-hasta: el número final. CÁMBIALO AQUÍ cuando cambie.
+       - data-auto="cronograma-anio": se calcula solo con las actividades del año en la pestaña «cronograma».
+       Si una cifra no está confirmada, borra su <div class="cifra">…</div> completo. -->
+  <section class="cifras" aria-label="ACEMCAL en cifras">
+    <div class="envoltura">
+      <div class="cifras-grid">
+        <div class="cifra" style="--c:#4BB9E8">
+          <span class="cifra-num" data-hasta="196" data-sufijo="+">196+</span>
+          <span class="cifra-txt">miembros en nuestra comunidad</span>
+        </div>
+        <div class="cifra" style="--c:#99CC0B">
+          <span class="cifra-num" data-hasta="11">11</span>
+          <span class="cifra-txt">comités y divisiones trabajando</span>
+        </div>
+        <div class="cifra" style="--c:#F4D03A" hidden>
+          <span class="cifra-num" data-auto="cronograma-anio" data-hasta="0">—</span>
+          <span class="cifra-txt">actividades en el cronograma de <span data-dato="anio">2026</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- AGÉNDATE: las próximas 3 actividades, tomadas del cronograma (proximas.js) -->
   <section class="agendate">
     <div class="envoltura">
@@ -134,6 +160,8 @@
             <a class="boton-pill" href="/actividades#calendario">Ver calendario</a>
           </div>
         </div>
+        <!-- Cuenta regresiva a la próxima actividad · actualización 31 (latido.js). Se oculta si no hay próximas. -->
+        <div class="cuenta-regresiva" id="cuenta-regresiva" hidden aria-live="off"></div>
         <div id="proximas" data-max="3">
           <p class="prox-vacio">Pronto publicaremos aquí las próximas actividades. Mientras tanto, puedes revisar el calendario completo.</p>
         </div>
@@ -161,6 +189,22 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- DESFILE DE MASCOTAS · actualización 31
+       Se llena solo con las mascotas de colores.js (ACEMCAL_CARGOS → conImagen) y sus imágenes de /imagenes/.
+       Al pasar el cursor (o tocar en el celular) cada mascota salta y se presenta. -->
+  <section class="desfile" id="mascotas" aria-labelledby="desfile-titulo">
+    <div class="envoltura">
+      <div class="desfile-cab">
+        <h2 id="desfile-titulo">¿Ya conoces a nuestras mascotas?</h2>
+        <p>Cada comité tiene la suya. Pasa el cursor o tócalas para saludarlas.</p>
+      </div>
+    </div>
+    <div class="desfile-pista" id="desfile-pista"></div>
+    <div class="envoltura desfile-pie">
+      <a class="boton" href="/que-hacemos#nuestros-comites">Conoce los comités</a>
     </div>
   </section>
 
@@ -272,10 +316,11 @@
 </footer>
 <script src="config.js?v=20261117a" defer></script>
 <script src="colores.js?v=20261206y" defer></script>
-<script src="proximas.js?v=20261206p" defer></script>
+<script src="proximas.js?v=20261207a" defer></script>
 <script src="instagram.js?v=20261204a" defer></script>
 <script src="app.js?v=20261206y" defer></script>
 <script src="tarjetas.js?v=20261206x" defer></script>
+<script src="latido.js?v=20261207a" defer></script>
 
 </body>
 </html>

@@ -201,6 +201,9 @@
 
   /* ---- Pintado ---- */
   function pintar(todas) {
+    /* Actualización 31: comparte el cronograma con latido.js (cuenta regresiva y cifras de la portada) */
+    window.ACEMCAL_CRONOGRAMA = todas;
+    try { document.dispatchEvent(new CustomEvent('acemcal:cronograma', { detail: todas })); } catch (e) {}
     var hoy = clave(new Date());
     var lista = todas.filter(function (e) { return clave(e.fin) >= hoy; });
     anuncio(lista);

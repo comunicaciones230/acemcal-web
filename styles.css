@@ -1707,3 +1707,117 @@ html.a11y-contraste .a11y-tamanos button,html.a11y-contraste .a11y-cerrar{border
 html.a11y-contraste .a11y-op{border-color:#000}
 html.a11y-contraste .cuerpo-pagina,html.a11y-contraste section{background-image:none!important}
 @media(hover:none){.a11y-op[data-op="cursor"]{display:none}}
+
+/* ========================================
+   LATIDO · actualización 31
+   Portada animada: chispa en el electrocardiograma, logo que late, cifras, cuenta regresiva,
+   desfile de mascotas, aparición al bajar e inclinación de tarjetas. Lógica en latido.js.
+   Todo se apaga con «Detener animaciones» (♿) o con «reducir movimiento» del sistema.
+======================================== */
+
+/* --- Portada: título que entra, logo que late, chispa que recorre el pulso --- */
+.portada h1{animation:latido-sube .9s cubic-bezier(.2,.8,.2,1) both}
+.portada h1 + p{animation:latido-sube .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.portada .envoltura > div > .boton{animation:latido-sube .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.portada .portada-acceso{animation:latido-sube .9s .45s cubic-bezier(.2,.8,.2,1) both}
+.portada .portada-acceso.puntos{animation-delay:.55s}
+.portada .logo-normal,.portada .logo-negativo{animation:latido-corazon 2.4s ease-in-out 1.2s infinite;transform-origin:50% 55%}
+@keyframes latido-sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes latido-corazon{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.045)}16%{transform:scale(.99)}24%{transform:scale(1.03)}}
+
+.pulso .pulso-chispa{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:70 1900;stroke-dashoffset:70;filter:drop-shadow(0 0 6px #4BB9E8) drop-shadow(0 0 12px #99CC0B);
+  opacity:.95;animation:latido-chispa 3.6s cubic-bezier(.45,.05,.55,.95) 3.4s infinite}
+@keyframes latido-chispa{from{stroke-dashoffset:70}to{stroke-dashoffset:-1900}}
+
+/* --- Aparición al bajar (latido.js pone .revelar y luego .visto) --- */
+.con-latido .revelar{opacity:0;transform:translateY(28px) scale(.98);
+  transition:opacity .7s ease var(--retraso,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--retraso,0ms)}
+.con-latido .revelar.visto{opacity:1;transform:none}
+
+/* --- Tarjetas que se inclinan hacia el cursor, con un brillo que sigue al mouse --- */
+.acceso,.portada .portada-acceso,dl.acciones > div,.cifra{position:relative;transform-style:preserve-3d}
+.inclinada{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px)!important;transition:transform .08s linear!important}
+.acceso::after,dl.acciones > div::after,.cifra::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(75,185,232,.16),transparent 65%)}
+.inclinada::after{opacity:1}
+
+/* --- ACEMCAL en cifras --- */
+.cifras{padding:2.2rem 0 .6rem}
+.cifras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.cifra{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:1.4rem 1.2rem 1.2rem;text-align:center;box-shadow:var(--sombra);overflow:hidden}
+.cifra::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.cifra[hidden]{display:none}
+.cifra-num{display:block;font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;color:var(--marino);font-variant-numeric:tabular-nums}
+.cifra-txt{display:block;margin-top:.35rem;color:var(--suave);font-size:.95rem}
+@media (max-width:560px){.cifras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* --- Cuenta regresiva (dentro de Agéndate) --- */
+.cuenta-regresiva{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin:0 0 1rem;padding:1rem 1.2rem;border-radius:16px;
+  background:linear-gradient(120deg,var(--marino),#15157a);color:#fff;position:relative;overflow:hidden;border-left:6px solid var(--c,#4BB9E8)}
+.cuenta-regresiva[hidden]{display:none}
+.cuenta-regresiva::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);
+  transform:translateX(-100%);animation:latido-barrido 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes latido-barrido{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.cr-texto{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.cr-etiqueta{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--sol);font-weight:600}
+.cr-nombre{font-family:Poppins,sans-serif;font-size:1.15rem;line-height:1.25}
+.cr-comite{font-size:.85rem;opacity:.85}
+.cr-reloj{display:flex;gap:.5rem}
+.cr-bloque{display:flex;flex-direction:column;align-items:center;min-width:3.4rem;padding:.45rem .3rem;border-radius:12px;background:rgba(255,255,255,.1)}
+.cr-valor{font-family:Poppins,sans-serif;font-weight:700;font-size:1.55rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cr-valor.tic{animation:latido-tic .35s ease-out}
+.cr-unidad{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+@keyframes latido-tic{from{transform:translateY(-6px);opacity:.3}to{transform:none;opacity:1}}
+@media (max-width:560px){.cuenta-regresiva{flex-direction:column;align-items:stretch}.cr-reloj{justify-content:space-between}.cr-bloque{flex:1;min-width:0}}
+
+/* --- Desfile de mascotas --- */
+.desfile{padding:2.5rem 0 1.5rem;overflow:hidden}
+.desfile[hidden]{display:none}
+.desfile-cab{text-align:center;max-width:640px;margin:0 auto 1rem}
+.desfile-cab p{color:var(--suave)}
+.desfile-pista{display:flex;width:max-content;padding:3.2rem 0 1rem}
+.desfile-pista:not(.en-marcha){width:auto;justify-content:center}
+.desfile-pista:not(.en-marcha) .desfile-fila{flex-wrap:wrap;justify-content:center}
+.desfile-fila{display:flex;gap:1.4rem;margin:0;padding:0 .7rem;list-style:none}
+.desfile-pista.en-marcha .desfile-fila{animation:latido-desfile var(--duracion,40s) linear infinite}
+.desfile-pista.en-marcha:hover .desfile-fila,.desfile-pista.en-marcha:focus-within .desfile-fila{animation-play-state:paused}
+@keyframes latido-desfile{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.mascota{flex:none}
+.mascota-boton{position:relative;display:flex;flex-direction:column;align-items:center;width:150px;padding:1rem .6rem .9rem;border:1px solid var(--borde);border-radius:24px;
+  background:#fff;box-shadow:var(--sombra);cursor:pointer;font:inherit;color:var(--marino);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.mascota-boton::before{content:"";position:absolute;left:18%;right:18%;bottom:0;height:5px;border-radius:5px 5px 0 0;background:var(--c)}
+.mascota-aura{position:absolute;top:12px;width:96px;height:96px;border-radius:50%;background:var(--c);opacity:.13;transition:transform .3s,opacity .3s}
+.mascota img{position:relative;width:96px;height:96px;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.mascota:nth-child(odd) img{animation:latido-flota 3.4s ease-in-out infinite}
+.mascota:nth-child(even) img{animation:latido-flota 3.4s ease-in-out 1.7s infinite}
+@keyframes latido-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mascota-nombre{margin-top:.55rem;font-family:Poppins,sans-serif;font-weight:600;font-size:1rem}
+.mascota-sigla{font-size:.78rem;font-weight:600;letter-spacing:.05em;color:var(--c);filter:brightness(.85)}
+.mascota-globo{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,8px) scale(.85);opacity:0;white-space:nowrap;pointer-events:none;
+  padding:.45rem .8rem;border-radius:14px;background:var(--marino);color:#fff;font-size:.85rem;font-weight:500;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.mascota-globo::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--marino)}
+.mascota-boton:hover,.mascota-boton:focus-visible{transform:translateY(-8px);box-shadow:var(--sombra-hover)}
+.mascota-boton:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.mascota-boton:hover img,.mascota-boton:focus-visible img{animation:latido-salto .7s cubic-bezier(.3,1.5,.5,1)}
+.mascota-boton:hover .mascota-aura,.mascota-boton:focus-visible .mascota-aura{transform:scale(1.18);opacity:.25}
+.mascota-boton:hover .mascota-globo,.mascota-boton:focus-visible .mascota-globo,.mascota.salta .mascota-globo{opacity:1;transform:translate(-50%,0) scale(1)}
+.mascota.salta img{animation:latido-salto .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes latido-salto{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-26px) rotate(-8deg)}60%{transform:translateY(0) rotate(4deg) scaleY(.92)}80%{transform:translateY(-6px) rotate(0)}100%{transform:none}}
+.desfile-pie{text-align:center}
+@media (max-width:560px){.mascota-boton{width:124px}.mascota img,.mascota-aura{width:78px;height:78px}}
+
+/* --- Quietud: botón ♿ «Detener animaciones» o reducir movimiento del sistema --- */
+@media (prefers-reduced-motion: reduce){
+  .portada h1,.portada h1 + p,.portada .envoltura > div > .boton,.portada .portada-acceso,.portada .logo-normal,.portada .logo-negativo,
+  .mascota img,.cuenta-regresiva::after,.cr-valor.tic{animation:none!important}
+  .pulso .pulso-chispa{display:none}
+  .con-latido .revelar{opacity:1;transform:none;transition:none}
+  .inclinada{transform:none!important}
+}
+html.a11y-quieto .pulso .pulso-chispa{display:none}
+html.a11y-quieto .revelar{opacity:1!important;transform:none!important}
+html.a11y-quieto .desfile-pista.en-marcha{width:auto;justify-content:center}
+html.a11y-quieto .desfile-pista.en-marcha .desfile-fila{flex-wrap:wrap;justify-content:center}
+html.a11y-quieto .desfile-pista.en-marcha .desfile-fila[aria-hidden="true"]{display:none}
+html.a11y-quieto .inclinada{transform:none!important}
