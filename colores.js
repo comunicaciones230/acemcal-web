@@ -51,7 +51,7 @@ window.ACEMCAL_CARGOS = {
     ['fiscalia',     ['fiscal'],                           AZUL_ASCEMCOL, '', 'Insignia', 'insignia'],
     ['npm',          ['npm'],                              AZUL_ASCEMCOL, '🐙', 'Doctopus', 'imagen:dpm'],
     ['scome',        ['lome', 'scome'],                    null, '🐼', 'Minshi'],
-    ['scoph',        ['lpo', 'scoph'],                     null, '🦫', 'Ivanaska'],   /* capibara (no hay emoji) */
+    ['scoph',        ['lpo', 'scoph'],                     null, '🦫', 'Ibanasca'],   /* capibara (no hay emoji) */
     ['scora',        ['lora', 'scora'],                    null, '🐰', 'Cora'],
     ['scorp',        ['lorp', 'scorp'],                    null, '🦜', 'Makuna'],      /* tucán (no hay emoji) */
     ['cpedec',       ['oledec', 'cpedec', 'cepedec'],      null, '🦁', 'Scio'],
