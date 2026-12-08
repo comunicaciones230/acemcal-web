@@ -56,7 +56,7 @@ window.ACEMCAL_CARGOS = {
     ['scorp',        ['lorp', 'scorp'],                    null, '🦜', 'Makuna'],      /* tucán (no hay emoji) */
     ['cpedec',       ['oledec', 'cpedec', 'cepedec'],      null, '🦁', 'Scio'],
     ['scope',        ['leo', 'scope'],                     null, '🐧', 'Pingüi'],
-    ['score',        ['lore', 'score'],                    null, '🦉', 'Búho'],
+    ['score',        ['lore', 'score'],                    null, '🦉', 'Vicsowa'],
     ['dpm',          ['lpm', 'dpm'],                       null, '🐙', 'Doctopus'],
     ['dsm',          ['lsm', 'dsm'],                       null, '🐨', 'Sam'],
     ['cbd',          ['locb', 'cbd'],                      null, '🐉', 'Heiko'],

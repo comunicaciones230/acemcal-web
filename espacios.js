@@ -45,7 +45,8 @@
     return {
       clave: clave, sigla: SIGLA[clave] || clave.toUpperCase(), tema: TEMA[clave] || '',
       color: r[2] || colores[clave] || '#292960', emoji: r[3] || '', mascota: r[4] || '',
-      imagen: (C.conImagen || []).indexOf(clave) > -1 ? '/imagenes/mascota-' + clave + '.png' : ''
+      imagen: (window.ACEMCAL_MASCOTAS && window.ACEMCAL_MASCOTAS.imagen(clave)) ||
+        ((C.conImagen || []).indexOf(clave) > -1 ? '/imagenes/mascota-' + clave + '.png' : '')
     };
   }
   function claveDe(texto) {
@@ -61,7 +62,7 @@
     f.style.setProperty('--c', i.color);
     if (i.imagen) {
       f.classList.add('con-img');
-      var im = el('img'); im.src = i.imagen; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      var im = el('img'); im.src = i.imagen; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.setAttribute('data-mascota', i.clave);
       im.onerror = function () { im.remove(); f.classList.remove('con-img'); f.appendChild(el('span', 'masc-emoji', i.emoji || i.sigla.slice(0, 2))); };
       f.appendChild(im);
     } else f.appendChild(el('span', 'masc-emoji', i.emoji || i.sigla.slice(0, 2)));

@@ -180,7 +180,8 @@
       var globo = el('span', 'mascota-globo', '¡Hola! Soy ' + r[4] + ', de ' + sigla + '.');
       globo.setAttribute('aria-hidden', 'true');
       var aura = el('span', 'mascota-aura'); aura.setAttribute('aria-hidden', 'true');
-      var img = el('img'); img.src = 'imagenes/mascota-' + r[0] + '.png'; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      var img = el('img'); img.src = (window.ACEMCAL_MASCOTAS && window.ACEMCAL_MASCOTAS.imagen(r[0])) || '/imagenes/mascota-' + r[0] + '.png';
+      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.setAttribute('data-mascota', r[0]);
       img.onerror = function () { li.remove(); };
       b.appendChild(globo); b.appendChild(aura); b.appendChild(img);
       b.appendChild(el('span', 'mascota-nombre', r[4]));

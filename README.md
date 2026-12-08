@@ -92,7 +92,7 @@ Las páginas viejas (`equipo`, `biblioteca`, `diccionario`, `conoce`, `preguntas
 ## Tarjetas del equipo con color y mascota por cargo · actualización 27
 - Cada integrante tiene una tarjeta **del mismo tamaño** (todas miden lo que la más alta; si alguien abre «Conóceme», solo esa crece), con una **franja del color de su cargo** con las figuritas de las páginas, la foto encima y su **mascota** flotando sobre la esquina superior derecha, saliéndose un poco de la tarjeta (al pasar el cursor, saluda inclinándose). Quien no tiene foto muestra sus iniciales.
 - Colores y mascotas se editan en **`colores.js`** (`ACEMCAL_CARGOS`). Toda la **junta directiva** usa el azul ASCEMCOL «Space Cadet» (`#292960`); cada cargo del **consejo** usa el color oficial de su comité o división (la misma lista que el calendario, tomada del manual de colores de ASCEMCOL).
-- **Mascotas oficiales** (en `colores.js`, con su nombre, que aparece al pasar el cursor): VPI Lobito 🐺 · VPE VPExplorer (astronauta) 🧑‍🚀 · SCOME Minshi (panda) 🐼 · SCOPH Ibanasca (capibara) · SCORA Cora 🐰 · SCORP Makuna (tucán) · CPEDEC Scio 🦁 · SCOPE Pingüi 🐧 · SCORE Búho 🦉 · DPM Doctopus 🐙 · DSM Sam (koala) 🐨 (con imagen) · CBD Heiko 🐉. Presidencia, Tesorería (local y nacional), Secretaría General y Fiscalía llevan su **insignia**; NPM lleva a Doctopus, como LPM. Un cargo nuevo sin imagen puede llevar el logo de ACEMCAL (`'logo'` en `colores.js`). DECOS: por definir.
+- **Mascotas oficiales** (en `colores.js`, con su nombre, que aparece al pasar el cursor): VPI Lobito 🐺 · VPE VPExplorer (astronauta) 🧑‍🚀 · SCOME Minshi (panda) 🐼 · SCOPH Ibanasca (capibara) · SCORA Cora 🐰 · SCORP Makuna (tucán) · CPEDEC Scio 🦁 · SCOPE Pingüi 🐧 · SCORE Vicsowa (búho) 🦉 · DPM Doctopus 🐙 · DSM Sam (koala) 🐨 (con imagen) · CBD Heiko 🐉. Presidencia, Tesorería (local y nacional), Secretaría General y Fiscalía llevan su **insignia**; NPM lleva a Doctopus, como LPM. Un cargo nuevo sin imagen puede llevar el logo de ACEMCAL (`'logo'` en `colores.js`). DECOS: por definir.
 - **Imágenes de las mascotas** (ya cargadas: VPI, VPE, SCOME, SCOPH, SCORA, SCORP, CPEDEC, SCOPE, SCORE, DPM, CBD y DSM: todas tienen imagen; `mascota-arepito.png`, de ASCEMCOL, está lista por si se usa para la junta): guarda cada dibujo en `imagenes/mascota-<clave>.png` (por ejemplo `mascota-score.png`, `mascota-cbd.png`), directamente en la carpeta `imagenes`, sin subcarpetas y agrega la clave a `conImagen` en `colores.js`. La imagen reemplaza al emoji.
 - En la pestaña **Equipo** del Sheets se pueden agregar dos columnas opcionales: **G = Mascota** (un emoji, o el nombre de una imagen de `imagenes/`, o un enlace de Drive) y **H = Color** (`#RRGGBB`). Si están vacías, se usan las de `colores.js`.
 ## Cargos completos en el equipo · actualización 27
@@ -220,3 +220,13 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 
 - **Cambiar un ícono:** se reemplaza su archivo con el mismo nombre. **Agregar uno:** se sube a la carpeta y se anota su emoji en `PROPIOS`, al inicio de `iconos.js` (`"código": "carpeta/nombre"`).
 - Los emojis sin ícono propio siguen en 3D (Fluent). En los textos por defecto: Representación estudiantil usa 👥, «Revisa tus puntos» 📈, «Postúlate» 📝 y la RCD 📋.
+## Mascotas de temporada · actualización 34
+- La mascota de SCORE se llama **Vicsowa** (antes figuraba como «Búho»).
+- **Archivo nuevo `mascotas.js`** (va justo después de `colores.js`): cambia la imagen, y si se quiere el nombre, de cualquier mascota entre dos fechas, **desde la pestaña «Tarjetas»**:
+  - Pagina = `mascotas`
+  - Seccion = clave de la mascota: `scome`, `scope`, `score`, `scora`, `scoph`, `scorp`, `cpedec`, `dpm`, `dsm`, `cbd`, `vpi`, `vpe`
+  - Imagen = la imagen de temporada (enlace de Drive o archivo en `imagenes/`), con fondo transparente
+  - Fecha = `01/12 - 06/01` (todos los años), `01/12/2026 - 06/01/2027` (solo esas fechas), `octubre` (todo el mes) o vacía (siempre)
+  - Titulo = otro nombre mientras dure (opcional) · Visible = `NO` para apagarla · si dos filas coinciden, gana la de Orden mayor
+- Cambia en el desfile de la portada, las tarjetas del equipo, «Elige tu comité» y el espacio de cada comité. La imagen solo reemplaza a la oficial si carga de verdad: una imagen mal enlazada no deja la mascota rota.
+- Respaldo ya incluido: **Vicsowa navideño** (`imagenes/mascota-score-navidad.webp`) del 1 de diciembre al 6 de enero, aunque el Sheets no tenga la fila. Si se agrega una fila para `score` en el Sheets, la del Sheets manda.
