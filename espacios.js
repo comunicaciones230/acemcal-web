@@ -116,7 +116,7 @@
      así el avión sigue exactamente el arco a cualquier tamaño de pantalla (animateMotion de SVG). */
   var RUTA = 'M26 108 C 66 34, 158 6, 214 58';
   function rutaAvion() {
-    var ic = '/imagenes/iconos/';
+    var ic = '/iconos/';
     return '<svg class="tile-ruta anim-smil" viewBox="0 0 240 132" preserveAspectRatio="xMidYMid meet">' +
       '<image class="nube n1" href="' + ic + '2601-fe0f.webp" x="150" y="78" width="46" height="46"/>' +
       '<image class="nube n2" href="' + ic + '2601-fe0f.webp" x="36" y="8" width="34" height="34"/>' +
@@ -780,13 +780,13 @@
   }
 
   /* ================== respaldo de imágenes dentro de los dibujos ==================
-     Si un ícono de /imagenes/iconos/ no está en el repositorio (p. ej. la carpeta no se subió),
+     Si un ícono de /iconos/ no está en el repositorio (p. ej. la carpeta no se subió),
      el avión, las nubes, el alfiler y el globo se cargan desde jsDelivr en vez de verse rotos. */
   var CDN3D = 'https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/';
   function respaldoDibujos(raiz) {
     Array.prototype.forEach.call((raiz || document).querySelectorAll('svg image'), function (im) {
       var h = im.getAttribute('href') || '';
-      var m = h.match(/^\/imagenes\/iconos\/([0-9a-f-]+)\.webp$/);
+      var m = h.match(/^\/iconos\/([0-9a-f-]+)\.webp$/);
       if (!m || im.dataset.revisada) return;
       im.dataset.revisada = '1';
       var prueba = new Image();
