@@ -42,7 +42,7 @@ window.ACEMCAL_CARGOS = {
        Junta: Presidencia, Tesorería (local y nacional), Secretaría General y Fiscalía llevan su insignia; NPM lleva
        a Doctopus, como LPM; Fiscalía, su insignia. El logo de ACEMCAL ('logo') queda para cargos nuevos sin imagen. */
     ['vpi',          ['asuntos internos', 'vpi'],          AZUL_ASCEMCOL, '🐺', 'Lobito'],
-    ['vpe',          ['asuntos externos', 'vpe'],          AZUL_ASCEMCOL, '🧑‍🚀', 'Astronauta'],
+    ['vpe',          ['asuntos externos', 'vpe'],          AZUL_ASCEMCOL, '🧑‍🚀', 'VPExplorer'],
     /* Presidencia va después de VPI y VPE: «vicepresidente» también contiene «presidente» */
     ['presidencia',  ['presiden'],                         AZUL_ASCEMCOL, '', 'Insignia', 'insignia'],
     ['secretaria',   ['secretar'],                         AZUL_ASCEMCOL, '', 'Insignia', 'insignia'],
@@ -50,15 +50,15 @@ window.ACEMCAL_CARGOS = {
     ['tesoreria',    ['tesorer'],                          AZUL_ASCEMCOL, '', 'Insignia', 'insignia'],
     ['fiscalia',     ['fiscal'],                           AZUL_ASCEMCOL, '', 'Insignia', 'insignia'],
     ['npm',          ['npm'],                              AZUL_ASCEMCOL, '🐙', 'Doctopus', 'imagen:dpm'],
-    ['scome',        ['lome', 'scome'],                    null, '🐼', 'Panda'],
+    ['scome',        ['lome', 'scome'],                    null, '🐼', 'Minshi'],
     ['scoph',        ['lpo', 'scoph'],                     null, '🦫', 'Ivanaska'],   /* capibara (no hay emoji) */
     ['scora',        ['lora', 'scora'],                    null, '🐰', 'Cora'],
-    ['scorp',        ['lorp', 'scorp'],                    null, '🦜', 'Tucán'],      /* tucán (no hay emoji) */
+    ['scorp',        ['lorp', 'scorp'],                    null, '🦜', 'Makuna'],      /* tucán (no hay emoji) */
     ['cpedec',       ['oledec', 'cpedec', 'cepedec'],      null, '🦁', 'Scio'],
     ['scope',        ['leo', 'scope'],                     null, '🐧', 'Pingüi'],
     ['score',        ['lore', 'score'],                    null, '🦉', 'Búho'],
     ['dpm',          ['lpm', 'dpm'],                       null, '🐙', 'Doctopus'],
-    ['dsm',          ['lsm', 'dsm'],                       null, '🐨', 'Koala'],
+    ['dsm',          ['lsm', 'dsm'],                       null, '🐨', 'Sam'],
     ['cbd',          ['locb', 'cbd'],                      null, '🐉', 'Heiko'],
     ['decos',        ['decos'],                            null, '', '']
   ],
