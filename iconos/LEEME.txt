@@ -1,0 +1,2 @@
+Íconos 3D: Microsoft Fluent Emoji (licencia MIT), tomados del paquete @lobehub/fluent-emoji-3d 1.1.0.
+Cada archivo se llama con el código del emoji (p. ej. 2708-fe0f.webp = ✈️). Los usa iconos.js.
