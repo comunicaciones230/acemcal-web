@@ -60,8 +60,9 @@
     var f = el('span', 'masc ' + (cls || ''));
     f.style.setProperty('--c', i.color);
     if (i.imagen) {
+      f.classList.add('con-img');
       var im = el('img'); im.src = i.imagen; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      im.onerror = function () { im.remove(); f.appendChild(el('span', 'masc-emoji', i.emoji || i.sigla.slice(0, 2))); };
+      im.onerror = function () { im.remove(); f.classList.remove('con-img'); f.appendChild(el('span', 'masc-emoji', i.emoji || i.sigla.slice(0, 2))); };
       f.appendChild(im);
     } else f.appendChild(el('span', 'masc-emoji', i.emoji || i.sigla.slice(0, 2)));
     f.setAttribute('aria-hidden', 'true');
