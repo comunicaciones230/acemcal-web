@@ -225,6 +225,19 @@
     });
   }
 
+  /* ---------- 6. Animaciones dentro de los dibujos (avión, órbita): se pausan con «Detener animaciones» ---------- */
+  function pausarDibujos() {
+    Array.prototype.forEach.call(document.querySelectorAll('svg.anim-smil'), function (s) {
+      if (!s.pauseAnimations) return;
+      if (quieto()) { s.pauseAnimations(); if (s.setCurrentTime) s.setCurrentTime(3.2); } else s.unpauseAnimations();
+    });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(pausarDibujos).observe(raiz, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(function (m) { if (quieto()) pausarDibujos(); }).observe(document.body, { childList: true, subtree: true });
+  }
+  window.addEventListener('load', pausarDibujos);
+
   /* ---------- Arranque ---------- */
   raiz.classList.add('con-latido');
   desfile();

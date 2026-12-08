@@ -2207,3 +2207,73 @@ html.a11y-quieto .tile-avion,html.a11y-quieto .globo-avion{display:none}
 .masc.con-img > img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;object-position:50% 100%}
 .elige .elige-masc.con-img{display:block;width:118px;height:118px;margin:-3rem auto 0}
 .descubre-tile .tile-masc.con-img{display:inline-block;width:96px;height:110px}
+
+/* ========================================
+   FOTOS REALES, RUTA DEL AVIÓN E ÍCONOS 3D · actualización 32d
+======================================== */
+/* --- Íconos 3D (iconos.js cambia cada emoji por su imagen) --- */
+img.e3d{display:inline-block;height:1.2em;width:auto;vertical-align:-.22em;margin:0 .04em;filter:drop-shadow(0 2px 2px rgba(6,6,79,.12))}
+img.e3d.bandera{height:.9em;border-radius:3px;vertical-align:-.08em;box-shadow:0 0 0 1px rgba(6,6,79,.12);filter:none}
+.bandera-texto{display:inline-block;padding:.05em .35em;border-radius:4px;background:var(--bruma);font:700 .75em Poppins,sans-serif;color:var(--marino)}
+.tarjeta-icono img.e3d,.eje-icono img.e3d,.pa-icono img.e3d,.prog-icono img.e3d,.paso-icono img.e3d,.dona-icono img.e3d{height:1.3em;vertical-align:middle}
+.eje-panel-icono img.e3d,.tile-icono img.e3d,.pasaporte-escudo img.e3d{height:1.25em}
+.pase-bandera img.e3d.bandera{height:1.4em;border-radius:5px;margin-bottom:.2rem}
+.viajero-ini img.e3d.bandera{height:3.6rem;border-radius:8px}
+.polaroid img.e3d{height:3.4rem}
+.globo-pin img.e3d{height:1.9rem}
+/* Los íconos se mueven cuando su tarjeta se toca o se pasa el cursor */
+@keyframes e3d-salto{0%{transform:none}30%{transform:translateY(-6px) rotate(-8deg) scale(1.12)}60%{transform:translateY(0) rotate(4deg)}100%{transform:none}}
+.tarjeta-contenido:hover .tarjeta-icono img.e3d,.acceso:hover .tarjeta-icono img.e3d,.portada-acceso:hover .pa-icono img.e3d,.eje-tab:hover .eje-icono img.e3d,
+.prog-giro:hover .prog-icono img.e3d,.paso:hover .paso-icono img.e3d,.dona-medio:hover .dona-icono img.e3d{animation:e3d-salto .65s cubic-bezier(.3,1.5,.5,1)}
+.pasaporte-escudo img.e3d{animation:globo-gira-icono 8s linear infinite}
+@keyframes globo-gira-icono{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+/* --- Descubre: fotos reales en los recuadros --- */
+.tile-visual.con-foto-real{background:linear-gradient(180deg,rgba(6,6,79,.05) 30%,rgba(6,6,79,.55)),var(--foto) center/cover;transition:background-size .6s}
+.descubre-tile .tile-visual.con-foto-real::after{content:"";position:absolute;inset:0;background:var(--foto) center/cover;transform:scale(1);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);z-index:0}
+.descubre-tile:hover .tile-visual.con-foto-real::after{transform:scale(1.07)}
+.tile-visual.con-foto-real::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,6,79,0) 25%,rgba(6,6,79,.6))}
+.tile-visual.con-foto-real > *{position:relative;z-index:2}
+.descubre-tile.tile-4 .tile-visual.con-foto-real{background:none}
+.tile-visual.con-foto-real .tile-anio{text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.tile-visual.con-foto-real .tile-sigla{background:rgba(255,255,255,.92)}
+.descubre-tile.tile-3 .tile-visual.con-foto-real{align-content:flex-end;padding-bottom:1.1rem}
+
+/* --- Ruta del avión (dentro de un solo dibujo) --- */
+.descubre-tile.tile-2 .tile-visual{background:linear-gradient(180deg,#d8f1fd 0%,#eef9e0 100%)}
+.tile-ruta{position:absolute;inset:0;width:100%;height:100%;inset:6% 4%;width:92%;height:88%;overflow:visible}
+.tile-ruta .ruta-base{fill:none;stroke:#06064F;stroke-opacity:.35;stroke-width:2;stroke-dasharray:5 7;stroke-linecap:round}
+.tile-ruta .ruta-estela{fill:none;stroke:#4BB9E8;stroke-width:3;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100}
+.tile-ruta .ruta-origen{fill:#06064F}
+.tile-ruta .ruta-origen-halo{fill:#4BB9E8}
+.tile-ruta .nube{opacity:.9;animation:nube 9s ease-in-out infinite}
+.tile-ruta .nube.n2{animation-duration:12s;animation-delay:-4s;opacity:.75}
+@keyframes nube{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+.tile-avion{display:none}
+
+/* --- Globo de Intercambios: el avión va dentro del dibujo --- */
+.globo-avion{display:none}
+.globo-avion-svg image{filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+
+/* --- Ejes con foto real --- */
+.eje-panel.con-foto{grid-template-columns:auto 1fr minmax(220px,38%)}
+.eje-foto{margin:0;align-self:stretch;min-height:230px;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px rgba(6,6,79,.18);position:relative}
+.eje-foto img{width:100%;height:100%;object-fit:cover;display:block;animation:eje-foto-zoom 9s ease-out both}
+@keyframes eje-foto-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.eje-foto::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent);border-radius:20px;pointer-events:none}
+@media (max-width:860px){.eje-panel.con-foto{grid-template-columns:1fr}.eje-foto{order:-1;min-height:200px;max-height:240px}}
+
+/* --- Quietud --- */
+@media (prefers-reduced-motion: reduce){
+  .tile-ruta .nube,.eje-foto img,.pasaporte-escudo img.e3d,img.e3d{animation:none!important}
+  .tile-ruta .ruta-estela{stroke-dashoffset:0}
+}
+html.a11y-quieto .tile-ruta .ruta-estela{stroke-dashoffset:0}
+.globo-svg{filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+.globo-3d{transform-origin:200px 200px;animation:globo-respira 7s ease-in-out infinite}
+@keyframes globo-respira{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.02)}}
+.globo-pin.p1{left:30%;top:30%}.globo-pin.p2{left:60%;top:22%}.globo-pin.p3{left:44%;top:60%}
+@media (prefers-reduced-motion: reduce){.globo-3d{animation:none}}
+/* Íconos propios de ACEMCAL (actualización 33): ya traen su sombra suave; un poco más grandes que los 3D */
+img.e3d.propio{filter:none;height:1.3em;vertical-align:-.28em}
+.tarjeta-icono img.e3d.propio,.eje-icono img.e3d.propio,.pa-icono img.e3d.propio,.prog-icono img.e3d.propio,.paso-icono img.e3d.propio,.dona-icono img.e3d.propio{height:1.6em}

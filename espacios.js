@@ -108,10 +108,26 @@
     { titulo: 'Rota en otro país', descripcion: 'Plazas de intercambio clínico y de investigación, y las historias de quienes ya se fueron.',
       enlace: '/intercambios', icono: '✈️', visual: 'avion', color: '#99CC0B' },
     { titulo: 'Programas y eventos', descripcion: 'Salud en tu Barrio, CAS, NERS, CUMIS, CAMPIS y todo lo que hacemos en comunidad.',
-      enlace: '/que-hacemos#programas', icono: '🩺', visual: 'siglas', color: '#F4D03A' },
+      enlace: '/que-hacemos#programas', icono: '🩺', visual: 'siglas', color: '#F4D03A', foto: 'stb2026.jpg' },
     { titulo: 'Nuestra historia', descripcion: 'Desde 1987 construyendo ciencia médica con calidad humana.',
-      enlace: '/quienes-somos#trayectoria', icono: '📜', visual: 'anio', color: '#292960' }
+      enlace: '/quienes-somos#trayectoria', icono: '📜', visual: 'anio', color: '#292960', foto: 'asambleageneralordinaria2024.jpg' }
   ];
+  /* Ruta del avión: la línea, la estela que se llena y el avión van en el MISMO dibujo,
+     así el avión sigue exactamente el arco a cualquier tamaño de pantalla (animateMotion de SVG). */
+  var RUTA = 'M26 108 C 66 34, 158 6, 214 58';
+  function rutaAvion() {
+    var ic = '/imagenes/iconos/';
+    return '<svg class="tile-ruta anim-smil" viewBox="0 0 240 132" preserveAspectRatio="xMidYMid meet">' +
+      '<image class="nube n1" href="' + ic + '2601-fe0f.webp" x="150" y="78" width="46" height="46"/>' +
+      '<image class="nube n2" href="' + ic + '2601-fe0f.webp" x="36" y="8" width="34" height="34"/>' +
+      '<path class="ruta-base" d="' + RUTA + '"/>' +
+      '<path class="ruta-estela" d="' + RUTA + '" pathLength="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.8;1" dur="5s" repeatCount="indefinite"/></path>' +
+      '<circle class="ruta-origen" cx="26" cy="108" r="5"/><circle class="ruta-origen-halo" cx="26" cy="108" r="5"><animate attributeName="r" values="5;14;5" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0;.5" dur="2.5s" repeatCount="indefinite"/></circle>' +
+      '<image href="' + ic + '1f4cd.webp" x="200" y="30" width="28" height="28"/>' +
+      '<g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear" path="' + RUTA + '"/>' +
+      '<image href="' + ic + '2708-fe0f.webp" x="-17" y="-17" width="34" height="34" transform="rotate(45)"/></g>' +
+      '</svg>';
+  }
   function zonaDescubre(target, rows) {
     var lista = rows.length ? orden(rows).map(function (r) {
       return { titulo: r.titulo, descripcion: r.descripcion, enlace: r.enlace, icono: r.icono, imagen: r.imagen };
@@ -124,10 +140,11 @@
       if (t.color) a.style.setProperty('--c', t.color);
       if (t.imagen) { a.classList.add('con-foto'); a.style.setProperty('--foto', 'url("' + img(t.imagen, 1000) + '")'); }
       var vis = el('div', 'tile-visual'); vis.setAttribute('aria-hidden', 'true');
+      if (t.foto) { vis.classList.add('con-foto-real'); vis.style.setProperty('--foto', 'url("' + img(t.foto, 1000) + '")'); }
       if (t.visual === 'mascotas') {
         ['scora', 'scope', 'cpedec', 'dsm', 'scoph'].forEach(function (k, j) { var m = figuraMascota(info(k), 'tile-masc'); m.style.setProperty('--i', j); vis.appendChild(m); });
       } else if (t.visual === 'avion') {
-        vis.innerHTML = '<svg viewBox="0 0 220 120" class="tile-ruta"><path d="M14 100 C70 10 150 10 206 60" /></svg><span class="tile-avion">✈️</span>';
+        vis.innerHTML = rutaAvion();
       } else if (t.visual === 'siglas') {
         ['STB', 'CAS', 'NERS', 'CUMIS', 'CAMPIS', 'CNA'].forEach(function (s, j) { var c = el('span', 'tile-sigla', s); c.style.setProperty('--i', j); vis.appendChild(c); });
       } else if (t.visual === 'anio') {
@@ -148,23 +165,24 @@
 
   /* ================== Qué hacemos: ejes en pestañas ================== */
   var EJES = [
-    { id: 'formacion', titulo: 'Formación', icono: '🎓', color: '#4BB9E8',
+    { id: 'formacion', titulo: 'Formación', icono: '🎓', color: '#4BB9E8', foto: 'suturas.jpg',
       descripcion: 'Impulsamos la formación científica, médica y humanística de los estudiantes de Medicina.' },
     { id: 'investigacion', titulo: 'Investigación', icono: '🔬', color: '#99CC0B',
       descripcion: 'Hacemos investigación y acompañamos a los estudiantes que quieren iniciar o participar en proyectos.' },
     { id: 'proyeccion', titulo: 'Proyección social', icono: '🤝', color: '#F4D03A',
       descripcion: 'Llevamos la Medicina a las comunidades mediante brigadas y actividades de proyección social.' },
-    { id: 'representacion', titulo: 'Representación estudiantil', icono: '🗳️', color: '#292960',
+    { id: 'representacion', titulo: 'Representación estudiantil', icono: '👥', color: '#292960',
       descripcion: 'Somos miembro fundador de ASCEMCOL y hacemos parte de IFMSA. Representamos a los estudiantes de Caldas en sus asambleas y eventos. [Conoce nuestras afiliaciones](/quienes-somos#afiliaciones)' }
   ];
-  var ICONO_EJE = { formacion: '🎓', investigacion: '🔬', proyeccion: '🤝', representacion: '🗳️' };
+  var FOTO_EJE = { formacion: 'suturas.jpg', investigacion: 'comiteorganizadorcecim2026.jpg', proyeccion: 'ayudahumanitaria.jpg', representacion: 'cna2026.jpg' };
+  var ICONO_EJE = { formacion: '🎓', investigacion: '🔬', proyeccion: '🤝', representacion: '👥' };
   var COLOR_EJE = ['#4BB9E8', '#99CC0B', '#F4D03A', '#292960'];
   var ENLACE_EJE = { formacion: '/instruyete', investigacion: '/instruyete#investiga', proyeccion: '#programas', representacion: '/quienes-somos#afiliaciones' };
   var TEXTO_ENLACE = { formacion: 'Recursos en Instrúyete →', investigacion: 'Investiga con ACEMCAL →', proyeccion: 'Ver programas y eventos ↓', representacion: '¿A qué pertenecemos? →' };
   function zonaEjes(target, rows) {
     var lista = rows.length ? orden(rows).map(function (r, i) {
       var id = norm(clean(r.titulo).split(/\s+/)[0]).replace(/[^a-z0-9]/g, '') || 'eje' + i;
-      return { id: id, titulo: r.titulo, descripcion: r.descripcion, icono: r.icono || ICONO_EJE[id] || '✦', color: COLOR_EJE[i % 4] };
+      return { id: id, titulo: r.titulo, descripcion: r.descripcion, icono: r.icono || ICONO_EJE[id] || '✦', color: COLOR_EJE[i % 4], foto: r.imagen || FOTO_EJE[id] };
     }) : EJES;
     target.className = 'ejes';
     target.replaceChildren();
@@ -196,6 +214,13 @@
       });
       if (ENLACE_EJE[e.id]) { var a = el('a', 'boton-pill eje-ir', TEXTO_ENLACE[e.id]); a.href = ENLACE_EJE[e.id]; c.appendChild(a); }
       p.appendChild(c);
+      var foto = e.foto || FOTO_EJE[e.id];
+      if (foto) {
+        p.classList.add('con-foto');
+        var fig = el('figure', 'eje-foto'); var fi = el('img'); fi.src = img(foto, 900); fi.alt = 'Foto de ACEMCAL: ' + plano(e.titulo); fi.loading = 'lazy';
+        fi.onerror = function () { fig.remove(); p.classList.remove('con-foto'); };
+        fig.appendChild(fi); p.appendChild(fig);
+      }
       paneles.appendChild(p);
     });
     function activar(i, foco) {
@@ -228,17 +253,17 @@
 
   /* ================== Qué hacemos: programas y eventos (tarjetas que se voltean) ================== */
   var PROGRAMAS = [
-    ['Programas propios', 'Salud en tu Barrio (STB)', '🏘️'],
+    ['Programas propios', 'Salud en tu Barrio (STB)', '🏘️', 'stb2026.jpg'],
     ['Programas propios', 'Campamento de Acción en Salud (CAS)', '⛺'],
     ['Programas propios', 'Navidad es Regalar Sonrisas (NERS)', '🎁'],
     ['Programas propios', 'Jornadas de Diagnóstico', '🩺'],
     ['Programas propios', 'Simposios científicos', '🎤'],
     ['Eventos nacionales', 'Campamento Multidisciplinar con Proyección en Investigación y Servicio (CAMPIS)', '🏕️'],
-    ['Eventos nacionales', 'Campamento Universitario Multidisciplinario de Investigación y Servicio (CUMIS)', '🧭'],
-    ['Eventos nacionales', 'Convención Nacional de ASCEMCOL (CNA)', '🇨🇴'],
-    ['Eventos nacionales', 'Reunión del Consejo Directivo de ASCEMCOL (RCD)', '🗂️'],
+    ['Eventos nacionales', 'Campamento Universitario Multidisciplinario de Investigación y Servicio (CUMIS)', '🧭', 'cumisbarichara2026.jpg'],
+    ['Eventos nacionales', 'Convención Nacional de ASCEMCOL (CNA)', '🇨🇴', 'cna2026.jpg'],
+    ['Eventos nacionales', 'Reunión del Consejo Directivo de ASCEMCOL (RCD)', '📋'],
     ['Eventos nacionales', 'Congreso Colombiano de Investigación en Enfermedades Raras (CCIER)', '🧬']
-  ].map(function (p, i) { return { seccion: p[0], titulo: p[1], icono: p[2], orden: i + 1, descripcion: '', enlace: '', imagen: '' }; });
+  ].map(function (p, i) { return { seccion: p[0], titulo: p[1], icono: p[2], orden: i + 1, descripcion: '', enlace: '', imagen: p[3] || '' }; });
   var cronograma = null;
   document.addEventListener('acemcal:cronograma', function (e) { cronograma = e.detail || []; repintarProximasProgramas(); });
   function proximaDe(clave) {
@@ -498,9 +523,9 @@
   }
   var PASOS = [
     ['Infórmate', 'Habla con el oficial local de intercambios profesionales (LEO, de SCOPE) o de investigación (LORE, de SCORE). Ellos te cuentan cómo va la convocatoria.', '💬'],
-    ['Revisa tus puntos', 'La participación en ACEMCAL suma puntos, y los puntos cuentan al postularte. Consulta cuántos tienes.', '⭐'],
+    ['Revisa tus puntos', 'La participación en ACEMCAL suma puntos, y los puntos cuentan al postularte. Consulta cuántos tienes.', '📈'],
     ['Prepara tus documentos', 'Los requisitos exactos (idioma, certificados, documentos) se publican con cada convocatoria. Empieza con tiempo.', '📑'],
-    ['Postúlate', 'Elige tus destinos entre las plazas disponibles y envía tu postulación dentro de las fechas.', '✍️'],
+    ['Postúlate', 'Elige tus destinos entre las plazas disponibles y envía tu postulación dentro de las fechas.', '📝'],
     ['¡Prepara la maleta!', 'Si te asignan una plaza, te acompañamos en los preparativos antes del viaje.', '🧳']
   ];
   var PREGUNTAS = [

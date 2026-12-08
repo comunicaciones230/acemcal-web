@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207g">
+<link rel="stylesheet" href="styles.css?v=20261207j">
 </head>
 <body>
 
@@ -47,24 +47,19 @@
         </div>
       </div>
       <div class="globo" aria-hidden="true">
-        <svg viewBox="0 0 400 400" class="globo-svg">
+        <svg viewBox="0 0 400 400" class="globo-svg anim-smil">
           <defs>
             <radialGradient id="g-mar" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7fd3f5"/><stop offset="1" stop-color="#1d6fa3"/></radialGradient>
             <clipPath id="g-clip"><circle cx="200" cy="200" r="150"/></clipPath>
           </defs>
-          <circle cx="200" cy="200" r="150" fill="url(#g-mar)"/>
-          <g clip-path="url(#g-clip)"><g class="globo-tierra" fill="#99CC0B" opacity=".9">
-            <path d="M60 120c30-20 70-10 90 10s10 50-20 60-40 40-30 70-30 30-50 0-20-110 10-140z"/>
-            <path d="M200 90c40-10 90 0 110 30s-10 40-40 40-30 30-60 20-40-30-30-60 10-25 20-30z"/>
-            <path d="M230 210c30 0 60 20 60 50s-30 60-60 50-40-40-30-70 10-30 30-30z"/>
-            <path d="M460 120c30-20 70-10 90 10s10 50-20 60-40 40-30 70-30 30-50 0-20-110 10-140z"/>
-            <path d="M600 90c40-10 90 0 110 30s-10 40-40 40-30 30-60 20-40-30-30-60 10-25 20-30z"/>
-            <path d="M630 210c30 0 60 20 60 50s-30 60-60 50-40-40-30-70 10-30 30-30z"/>
-          </g></g>
-          <circle cx="200" cy="200" r="150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+          <!-- Globo 3D (las Américas) · actualización 32d -->
+          <ellipse cx="200" cy="356" rx="104" ry="12" fill="#000" opacity=".22"/>
+          <g class="globo-3d"><image href="/imagenes/iconos/1f30e.webp" x="58" y="58" width="284" height="284"/></g>
           <ellipse cx="200" cy="200" rx="185" ry="70" fill="none" stroke="#F4D03A" stroke-width="2" stroke-dasharray="6 8" class="globo-orbita"/>
+          <!-- El avión va DENTRO del dibujo y sigue la órbita exacta (actualización 32d) -->
+          <g class="globo-avion-svg"><animateMotion dur="10s" repeatCount="indefinite" rotate="auto" path="M15 200 A185 70 0 1 0 385 200 A185 70 0 1 0 15 200"/>
+            <image href="/imagenes/iconos/2708-fe0f.webp" x="-22" y="-22" width="44" height="44" transform="rotate(45)"/></g>
         </svg>
-        <span class="globo-avion">✈️</span>
         <span class="globo-pin p1">📍</span><span class="globo-pin p2">📍</span><span class="globo-pin p3">📍</span>
       </div>
     </div>
@@ -124,8 +119,9 @@
 <script src="app.js?v=20261206y" defer></script>
 <script src="config.js?v=20261117b" defer></script>
 <script src="colores.js?v=20261207m" defer></script>
-<script src="espacios.js?v=20261207f" defer></script>
+<script src="espacios.js?v=20261207j" defer></script>
 <script src="tarjetas.js?v=20261207e" defer></script>
-<script src="latido.js?v=20261207e" defer></script>
+<script src="latido.js?v=20261207h" defer></script>
+<script src="iconos.js?v=20261207c" defer></script>
 </body>
 </html>

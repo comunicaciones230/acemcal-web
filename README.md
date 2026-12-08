@@ -168,3 +168,55 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 **Quiénes somos · Trayectoria**: línea de tiempo que se llena al bajar. Sigue saliendo de Pagina = `historia` (Fecha = año, Titulo, Descripcion, Icono, Imagen opcional, Enlace). Un título como «1987 · Fundación de ACEMCAL» se separa solo en año y título. Al final, una invitación a egresados y miembros a compartir recuerdos (correo con asunto «Historia de ACEMCAL»), para reconstruir la historia (fecha exacta de fundación, fundadores, eventos). **Cada hito nuevo es una fila más** (CNA, CUMIS, simposios, brigadas…).
 
 `sitemap.xml` incluye `/intercambios` y los 10 espacios de comité. `tarjetas.js` ahora deja que `espacios.js` dibuje estas zonas (`window.ACEMCAL_ZONAS`).
+## Fotos reales, íconos 3D y ruta del avión · actualización 32d
+- **Íconos 3D:** `iconos.js` (en todas las páginas) cambia cada emoji de la web por su versión en 3D (Microsoft Fluent Emoji, licencia MIT), también los que se escriben en el Sheets (columna Icono, títulos, textos). Los más usados están en `imagenes/iconos/` (150 archivos de unos 5 KB); cualquier otro emoji se carga de jsDelivr y, si no existe, se deja el emoji normal. **En el Sheets se sigue escribiendo un emoji común:** la web lo convierte sola.
+- **Banderas reales:** un emoji de bandera (🇧🇷) se muestra como la imagen de la bandera (flag-icons, MIT). En Windows los emojis de banderas salían como dos letras.
+- **Fotos reales** en los espacios grandes: mosaico «Descubre ACEMCAL» (Salud en tu Barrio, asamblea 2024), los cuatro ejes de Qué hacemos (suturas, comité CECIM, ayuda humanitaria, CNA) y las tarjetas de STB, CUMIS y CNA. Se cambian desde el Sheets con la columna Imagen (Pagina = `que-hacemos`, `programas` o `descubre`).
+- **Avión:** ahora va dentro del mismo dibujo que la línea y sigue el arco exacto, con estela, nubes y alfiler de destino (portada), y la órbita del globo 3D de las Américas (Intercambios). Se detiene con ♿ «Detener animaciones».
+- **Fotos más livianas:** las 11 fotos de más de 400 KB se redujeron a 1600 px y se les quitaron los metadatos (incluida la ubicación GPS del celular): de 29 MB a 4,6 MB, con el mismo nombre de archivo.
+- La web carga recursos de cdn.jsdelivr.net (íconos que no están en el repositorio y banderas). jsDelivr no usa cookies; si algún día se quiere evitar, basta copiar los íconos a `imagenes/iconos/`.
+## Íconos propios de ACEMCAL · actualización 33
+- **Set principal (realista): `imagenes/iconos/acemcal2/`**, 48 íconos (WebP de 256 px, fondo transparente, unos 14 KB cada uno). **Complemento: `imagenes/iconos/acemcal/`**, 9 íconos de la primera hoja que el set principal no tiene. Los dos mandan sobre los íconos 3D: `iconos.js` los usa en toda la web, también para los emojis escritos en el Sheets.
+- En el Sheets se sigue escribiendo el emoji; la web lo cambia por el ícono:
+
+| Archivo (acemcal2) | Emojis | Archivo (acemcal2) | Emojis |
+| --- | --- | --- | --- |
+| graduacion | 🎓 | megafono | 📣 📢 |
+| microscopio | 🔬 | nota | 🗒️ |
+| corazon-anatomico | 🫀 | conversacion | 💬 🗨️ |
+| libros | 📚 📖 | advertencia | ⚠️ ❗ |
+| estetoscopio | 🩺 | rompecabezas | 🧩 |
+| portatil | 💻 🖥️ | grafica | 📈 📊 |
+| regalo | 🎁 | diana | 🎯 |
+| trofeo | 🏆 | video | 🎬 🎥 📹 |
+| globo | 🌍 🌎 🌏 🌐 | carpeta | 📁 📂 🗂️ |
+| calendario | 📅 📆 🗓️ | documento | 📄 📃 📑 |
+| chinche | 📌 | correo | ✉️ 📧 📩 📨 |
+| portapapeles | 📋 📝 | descargar | 📥 |
+| idea | 💡 | subir | 📤 |
+| adn | 🧬 | camara | 📷 📸 |
+| capsula | 💊 | microfono | 🎤 🎙️ |
+| jeringa | 💉 | planta | 🌱 🪴 🌿 |
+| arbol | 🌳 🌲 | apreton | 🤝 |
+| corazon | ❤️ 💙 💚 💛 🧡 💜 🖤 🤍 | grupo | 👥 👪 |
+| persona | 👤 | ubicacion | 📍 |
+| mapa | 🗺️ | laboratorio | 🧪 ⚗️ |
+| atomo | ⚛️ | engranaje | ⚙️ |
+| pulmones | 🫁 | cerebro | 🧠 |
+| hospital | 🏥 | sirena | 🚨 |
+| botiquin | ⛑️ | avion-papel | (sin emoji: disponible para usar como imagen) |
+
+| Archivo (acemcal) | Emojis |
+| --- | --- |
+| maleta | 🧳 |
+| celebracion | 🎉 🎊 |
+| torta | 🎂 |
+| diploma | 📜 |
+| institucion | 🏛️ 🏫 |
+| medalla | 🏅 🥇 🎖️ |
+| estrella | ⭐ 🌟 |
+| en-construccion | 🚧 |
+| corazon-mano | 🫶 💝 |
+
+- **Cambiar un ícono:** se reemplaza su archivo con el mismo nombre. **Agregar uno:** se sube a la carpeta y se anota su emoji en `PROPIOS`, al inicio de `iconos.js` (`"código": "carpeta/nombre"`).
+- Los emojis sin ícono propio siguen en 3D (Fluent). En los textos por defecto: Representación estudiantil usa 👥, «Revisa tus puntos» 📈, «Postúlate» 📝 y la RCD 📋.
