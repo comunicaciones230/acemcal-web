@@ -123,7 +123,7 @@
       '<path class="ruta-base" d="' + RUTA + '"/>' +
       '<path class="ruta-estela" d="' + RUTA + '" pathLength="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.8;1" dur="5s" repeatCount="indefinite"/></path>' +
       '<circle class="ruta-origen" cx="26" cy="108" r="5"/><circle class="ruta-origen-halo" cx="26" cy="108" r="5"><animate attributeName="r" values="5;14;5" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0;.5" dur="2.5s" repeatCount="indefinite"/></circle>' +
-      '<image href="' + ic + '1f4cd.webp" x="200" y="30" width="28" height="28"/>' +
+      '<image href="' + ic + 'acemcal2/ubicacion.webp" x="199" y="28" width="30" height="30"/>' +
       '<g><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear" path="' + RUTA + '"/>' +
       '<image href="' + ic + '2708-fe0f.webp" x="-17" y="-17" width="34" height="34" transform="rotate(45)"/></g>' +
       '</svg>';
