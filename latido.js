@@ -83,6 +83,9 @@
     });
   }, { threshold: 0.4 }) : null;
   Array.prototype.forEach.call(cifras, function (n) {
+    /* Actualización 35: data-desde="1987" → años desde ese año, calculado con la fecha de hoy */
+    var desde = parseInt(n.getAttribute('data-desde'), 10);
+    if (desde > 1900) { n.setAttribute('data-hasta', new Date().getFullYear() - desde); escribir(n, new Date().getFullYear() - desde); }
     if (n.getAttribute('data-auto')) return;   /* espera al cronograma */
     if (obsCifras && !quieto()) { escribir(n, 0); obsCifras.observe(n); } else contar(n);
   });

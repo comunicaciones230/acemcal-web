@@ -1163,7 +1163,7 @@ nav.subnav a[aria-current="page"]{background:var(--marino);border-color:var(--ma
    PRÓXIMAS ACTIVIDADES (actividades.html · proximas.js)
    Tarjetas que salen de la pestaña «cronograma».
 ======================================== */
-.prox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:1rem;align-items:start}
+.prox-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem;align-items:start}
 .prox-card{
   display:flex;gap:.9rem;padding:.9rem;background:#fff;border:1.5px solid #dcebf5;
   border-left:6px solid var(--c,#4BB9E8);border-radius:16px;box-shadow:0 4px 14px rgba(6,6,79,.06);
@@ -1744,13 +1744,19 @@ html.a11y-contraste .cuerpo-pagina,html.a11y-contraste section{background-image:
 
 /* --- ACEMCAL en cifras --- */
 .cifras{padding:2.2rem 0 .6rem}
-.cifras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+/* Actualización 35: flex en vez de grid, para que una tarjeta sola nunca quede pegada a la izquierda */
+.cifras-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.cifras-grid > .cifra{flex:1 1 200px;max-width:330px}
 .cifra{background:#fff;border:1px solid var(--borde);border-radius:20px;padding:1.4rem 1.2rem 1.2rem;text-align:center;box-shadow:var(--sombra);overflow:hidden}
 .cifra::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
 .cifra[hidden]{display:none}
 .cifra-num{display:block;font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;color:var(--marino);font-variant-numeric:tabular-nums}
 .cifra-txt{display:block;margin-top:.35rem;color:var(--suave);font-size:.95rem}
-@media (max-width:560px){.cifras-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .cifras-grid{gap:.75rem}
+  .cifras-grid > .cifra{flex:1 1 calc(50% - .375rem);max-width:none;padding:1.15rem .8rem 1rem}
+  .cifra-txt{font-size:.86rem}
+}
 
 /* --- Cuenta regresiva (dentro de Agéndate) --- */
 .cuenta-regresiva{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin:0 0 1rem;padding:1rem 1.2rem;border-radius:16px;
@@ -2277,3 +2283,44 @@ html.a11y-quieto .tile-ruta .ruta-estela{stroke-dashoffset:0}
 /* Íconos propios de ACEMCAL (actualización 33): ya traen su sombra suave; un poco más grandes que los 3D */
 img.e3d.propio{filter:none;height:1.3em;vertical-align:-.28em}
 .tarjeta-icono img.e3d.propio,.eje-icono img.e3d.propio,.pa-icono img.e3d.propio,.prog-icono img.e3d.propio,.paso-icono img.e3d.propio,.dona-icono img.e3d.propio{height:1.6em}
+
+/* =========================================================================
+   Actualización 35 · Temporada decembrina y «Recap» del año (proximas.js)
+   ========================================================================= */
+/* Tarjetas de temporada: el mensaje se ve de una vez, sin botón «Ver detalle» */
+.prox-fiesta .prox-extra{display:block}
+.prox-fiesta .prox-mas{display:none}
+.prox-fiesta .prox-meta span:not(:first-child){display:none}
+.prox-fiesta{background:linear-gradient(135deg,#fff 60%,color-mix(in srgb,var(--c) 14%,#fff) 100%)}
+
+/* Recap del año */
+.recap{margin-top:1.2rem;padding:clamp(1rem,2.5vw,1.6rem);background:#fff;border:1px solid var(--borde);border-radius:22px;box-shadow:var(--sombra)}
+.prox-grid + .recap{margin-top:1.4rem}
+.recap-cab{text-align:center;max-width:640px;margin:0 auto 1rem}
+.recap-sello{display:inline-block;padding:.2rem .85rem;border-radius:999px;background:var(--marino);color:#fff;font:700 .75rem Poppins,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.recap-cab h3{font-family:Poppins,sans-serif;font-size:clamp(1.25rem,3vw,1.6rem);color:var(--marino);margin:.5rem 0 .3rem}
+.recap-cab p{margin:0;color:var(--suave)}
+.recap-cifras{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0 0 1.2rem;padding:0}
+.recap-cifras li{display:flex;align-items:baseline;gap:.4rem;padding:.45rem 1rem;border-radius:999px;background:var(--bruma)}
+.recap-cifras b{font:700 1.25rem Poppins,sans-serif;color:var(--marino)}
+.recap-cifras span{font-size:.88rem;color:var(--suave)}
+.recap-meses{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;align-items:flex-start}
+.recap-mes{flex:0 1 290px;padding:.9rem 1rem;border-radius:16px;background:#FAFDFF;border:1px solid var(--borde)}
+.recap-mes h4{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .55rem;font:700 1rem Poppins,sans-serif;color:var(--marino)}
+.recap-n{min-width:1.7rem;padding:.05rem .5rem;border-radius:999px;background:var(--sol);color:#1B1B3A;font-size:.78rem;text-align:center}
+.recap-mes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem}
+.recap-mes li{display:flex;align-items:flex-start;gap:.5rem;font-size:.9rem;line-height:1.35;color:var(--texto,#1B1B3A)}
+.recap-mes li[hidden]{display:none}
+.recap-mes li i{flex:0 0 10px;height:10px;margin-top:.32em;border-radius:50%}
+.recap-mes small{color:var(--suave);font-size:.78rem}
+.recap-mas{margin-top:.55rem;padding:0;border:0;background:none;color:var(--marino);font-weight:600;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.recap-mas:focus-visible{outline:3px solid rgba(75,185,232,.55);outline-offset:2px;border-radius:4px}
+.recap-ir{display:table;margin:1.1rem auto 0}
+/* En el celular los meses se deslizan de lado para que el recap no se vuelva eterno */
+@media (max-width:560px){
+  .recap-meses{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.6rem;margin:0 -.2rem;-webkit-overflow-scrolling:touch}
+  .recap-mes{flex:0 0 82%;scroll-snap-align:start}
+  .recap-cifras li{padding:.4rem .8rem}
+}
+/* Filtros del calendario centrados, para que el último no quede solo a la izquierda */
+.cal-leyenda{justify-content:center}

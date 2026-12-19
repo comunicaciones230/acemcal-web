@@ -199,38 +199,141 @@
     caja.hidden = false;
   }
 
+  /* ---- Actualización 35: FECHAS DE TEMPORADA ----
+     Navidad (25 dic), Año Viejo (31 dic) y Año Nuevo (1 ene) salen solas, sin tocar el Sheets.
+     Se muestran desde 40 días antes. Si el cronograma ya tiene una actividad ese mismo día con
+     «navidad», «año viejo» o «año nuevo» en el nombre, manda la del Sheets. */
+  var DIAS_ANTES = 40;
+  function temporada(todas, hoy) {
+    var y = new Date().getFullYear(), out = [];
+    var defs = [
+      { a: y - 1, m: 11, d: 25, t: 'Navidad', e: '🎄', bus: 'navidad', c: '#99CC0B', desc: '**Regalemos sonrisas.** Gracias por hacer parte de ACEMCAL: feliz Navidad para ti y tu familia.' },
+      { a: y - 1, m: 11, d: 31, t: 'Año Viejo', e: '✨', bus: 'ano viejo', c: '#F4D03A', desc: 'Despedimos un año lleno de ciencia, servicio y amistad. ¡Gracias por vivirlo con nosotros!' },
+      { a: y, m: 0, d: 1, t: 'Año Nuevo', e: '🎉', bus: 'ano nuevo', c: '#4BB9E8', desc: '¡Feliz año nuevo! Muy pronto publicaremos el cronograma de actividades.' },
+      { a: y, m: 11, d: 25, t: 'Navidad', e: '🎄', bus: 'navidad', c: '#99CC0B', desc: '**Regalemos sonrisas.** Gracias por hacer parte de ACEMCAL: feliz Navidad para ti y tu familia.' },
+      { a: y, m: 11, d: 31, t: 'Año Viejo', e: '✨', bus: 'ano viejo', c: '#F4D03A', desc: 'Despedimos un año lleno de ciencia, servicio y amistad. ¡Gracias por vivirlo con nosotros!' },
+      { a: y + 1, m: 0, d: 1, t: 'Año Nuevo', e: '🎉', bus: 'ano nuevo', c: '#4BB9E8', desc: '¡Feliz año nuevo! Muy pronto publicaremos el cronograma de ' + (y + 1) + '.' }
+    ];
+    var limite = new Date(); limite.setDate(limite.getDate() + DIAS_ANTES); limite = clave(limite);
+    defs.forEach(function (f, i) {
+      var d = new Date(f.a, f.m, f.d, 12), k = clave(d);
+      if (k < hoy || k > limite) return;
+      var yaEsta = todas.some(function (e) { return clave(e.ini) <= k && k <= clave(e.fin) && norm(e.actividad).indexOf(f.bus) > -1; });
+      if (yaEsta) return;
+      out.push({ id: 'fiesta' + i, ini: d, fin: d, hora: '', actividad: f.e + ' ' + f.t, comite: 'Temporada', k: 'temporada',
+                 lugar: '', descripcion: f.desc, imagen: '', color: f.c, inscripcion: '', fiesta: true });
+    });
+    return out;
+  }
+
+  /* ---- Actualización 35: RECAP DEL AÑO ----
+     Cuando no hay actividades próximas en el cronograma (vacaciones, empalme), en vez de un cuadro vacío
+     se muestra «Así fue nuestro AÑO» con todo lo que ya se hizo, mes por mes y con el color de cada comité.
+     En cuanto se cargue una actividad futura en el Sheets, el recap desaparece solo. */
+  function recap(todas, hoy) {
+    var pasadas = todas.filter(function (e) { return clave(e.fin) < hoy; });
+    if (!pasadas.length) return null;
+    var anio = pasadas[pasadas.length - 1].ini.getFullYear();
+    var delAnio = pasadas.filter(function (e) { return e.ini.getFullYear() === anio; });
+    if (!delAnio.length) return null;
+
+    var meses = {}, comites = {};
+    delAnio.forEach(function (e) {
+      (meses[e.ini.getMonth()] = meses[e.ini.getMonth()] || []).push(e);
+      if (e.k) comites[e.k] = 1;
+    });
+    var nMeses = Object.keys(meses).length, nComites = Object.keys(comites).length;
+
+    var caja = el('section', 'recap'); caja.id = 'recap'; caja.setAttribute('aria-labelledby', 'recap-titulo');
+    var cab = el('div', 'recap-cab');
+    cab.appendChild(el('span', 'recap-sello', 'Recap ' + anio));
+    var h = el('h3', '', 'Así fue nuestro ' + anio); h.id = 'recap-titulo'; cab.appendChild(h);
+    cab.appendChild(el('p', '', 'Estamos en empalme, preparando el cronograma de ' + (anio + 1) +
+      '. Mientras lo publicamos, mira todo lo que vivimos este año.'));
+    caja.appendChild(cab);
+
+    var cif = el('ul', 'recap-cifras');
+    [[delAnio.length, delAnio.length === 1 ? 'actividad' : 'actividades'],
+     [nComites, nComites === 1 ? 'comité activo' : 'comités activos'],
+     [nMeses, nMeses === 1 ? 'mes con actividades' : 'meses con actividades']].forEach(function (c) {
+      var li = el('li'); li.appendChild(el('b', '', String(c[0]))); li.appendChild(el('span', '', c[1])); cif.appendChild(li);
+    });
+    caja.appendChild(cif);
+
+    var TOPE = MAX ? 2 : 0;   /* en la portada, 2 por mes; en Actividades, todas */
+    var lista = el('ol', 'recap-meses');
+    Object.keys(meses).map(Number).sort(function (a, b) { return a - b; }).forEach(function (m) {
+      var evs = meses[m], li = el('li', 'recap-mes');
+      var t = el('h4'); t.appendChild(document.createTextNode(MESES[m].charAt(0).toUpperCase() + MESES[m].slice(1)));
+      t.appendChild(el('span', 'recap-n', String(evs.length))); li.appendChild(t);
+      var ul = el('ul');
+      evs.forEach(function (e, i) {
+        var it = el('li'); if (TOPE && i >= TOPE) it.hidden = true;
+        var p = el('i'); p.style.background = fondoDe(e); p.setAttribute('aria-hidden', 'true'); it.appendChild(p);
+        var tx = el('span'); tx.appendChild(document.createTextNode(e.actividad));
+        if (e.comite) tx.appendChild(el('small', '', ' · ' + e.comite));
+        it.appendChild(tx); ul.appendChild(it);
+      });
+      li.appendChild(ul);
+      if (TOPE && evs.length > TOPE) {
+        var b = el('button', 'recap-mas', '+ ' + (evs.length - TOPE) + ' más'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+        b.onclick = function () {
+          var abierto = b.getAttribute('aria-expanded') !== 'true';
+          Array.prototype.forEach.call(ul.children, function (c, i) { if (i >= TOPE) c.hidden = !abierto; });
+          b.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+          b.textContent = abierto ? 'Ver menos' : '+ ' + (evs.length - TOPE) + ' más';
+        };
+        li.appendChild(b);
+      }
+      lista.appendChild(li);
+    });
+    caja.appendChild(lista);
+    if (MAX) {
+      var ir = el('a', 'boton-pill recap-ir', 'Ver el calendario de ' + anio); ir.href = '/actividades#calendario';
+      caja.appendChild(ir);
+    }
+    return caja;
+  }
+
   /* ---- Pintado ---- */
   function pintar(todas) {
     /* Actualización 31: comparte el cronograma con latido.js (cuenta regresiva y cifras de la portada) */
     window.ACEMCAL_CRONOGRAMA = todas;
     try { document.dispatchEvent(new CustomEvent('acemcal:cronograma', { detail: todas })); } catch (e) {}
     var hoy = clave(new Date());
-    var lista = todas.filter(function (e) { return clave(e.fin) >= hoy; });
-    anuncio(lista);
+    var reales = todas.filter(function (e) { return clave(e.fin) >= hoy; });
+    anuncio(reales);
+    var lista = reales.concat(cont.hidden ? [] : temporada(todas, hoy))
+      .sort(function (a, b) { return clave(a.ini) - clave(b.ini); });
     if (MAX) lista = lista.slice(0, MAX);
     cont.textContent = '';
-    if (!lista.length) {
+    var resumen = (!reales.length && !cont.hidden) ? recap(todas, hoy) : null;
+    if (!lista.length && !resumen) {
       cont.appendChild(el('p', 'prox-vacio', 'Por ahora no hay actividades programadas. Pronto publicaremos nuevas.'));
       return;
     }
-    var grid = el('div', 'prox-grid');
-    lista.forEach(function (ev, i) {
-      var t = tarjeta(ev, hoy);
-      if (i >= VISIBLES) t.hidden = true;
-      grid.appendChild(t);
-    });
-    cont.appendChild(grid);
+    if (lista.length) {
+      var grid = el('div', 'prox-grid');
+      lista.forEach(function (ev, i) {
+        var t = tarjeta(ev, hoy);
+        if (ev.fiesta) t.classList.add('prox-fiesta');
+        if (i >= VISIBLES) t.hidden = true;
+        grid.appendChild(t);
+      });
+      cont.appendChild(grid);
 
-    if (!MAX && lista.length > VISIBLES) {
-      var resto = lista.length - VISIBLES, verTodas = false;
-      var b = el('button', 'prox-todas', 'Ver las ' + resto + ' restantes'); b.type = 'button';
-      b.onclick = function () {
-        verTodas = !verTodas;
-        Array.prototype.forEach.call(grid.children, function (c, i) { if (i >= VISIBLES) c.hidden = !verTodas; });
-        b.textContent = verTodas ? 'Ver menos' : 'Ver las ' + resto + ' restantes';
-      };
-      cont.appendChild(b);
+      if (!MAX && lista.length > VISIBLES) {
+        var resto = lista.length - VISIBLES, verTodas = false;
+        var b = el('button', 'prox-todas', 'Ver las ' + resto + ' restantes'); b.type = 'button';
+        b.onclick = function () {
+          verTodas = !verTodas;
+          Array.prototype.forEach.call(grid.children, function (c, i) { if (i >= VISIBLES) c.hidden = !verTodas; });
+          b.textContent = verTodas ? 'Ver menos' : 'Ver las ' + resto + ' restantes';
+        };
+        cont.appendChild(b);
+      }
     }
+    if (resumen) cont.appendChild(resumen);
   }
 
   fetch('datos.json', { cache: 'no-store' })

@@ -18,7 +18,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css?v=20261207j">
+<link rel="stylesheet" href="styles.css?v=20261219a">
 </head>
 
 <body data-tarjetas="inicio">
@@ -129,10 +129,16 @@
        Los números suben solos al aparecer en pantalla (latido.js).
        - data-hasta: el número final. CÁMBIALO AQUÍ cuando cambie.
        - data-auto="cronograma-anio": se calcula solo con las actividades del año en la pestaña «cronograma».
+       - data-desde="1987": años desde la fundación; cambia solo cada 1 de enero.
        Si una cifra no está confirmada, borra su <div class="cifra">…</div> completo. -->
   <section class="cifras" aria-label="ACEMCAL en cifras">
     <div class="envoltura">
       <div class="cifras-grid">
+        <!-- Actualización 35: años de historia. Se calcula solo con el año actual (data-desde = año de fundación). -->
+        <div class="cifra" style="--c:#06064F">
+          <span class="cifra-num" data-desde="1987">39</span>
+          <span class="cifra-txt">años construyendo salud, desde 1987</span>
+        </div>
         <div class="cifra" style="--c:#4BB9E8">
           <span class="cifra-num" data-hasta="196" data-sufijo="+">196+</span>
           <span class="cifra-txt">miembros en nuestra comunidad</span>
@@ -277,12 +283,12 @@
 <script src="config.js?v=20261117a" defer></script>
 <script src="colores.js?v=20261207v" defer></script>
 <script src="mascotas.js?v=20261207b" defer></script>
-<script src="proximas.js?v=20261207a" defer></script>
+<script src="proximas.js?v=20261219a" defer></script>
 <script src="instagram.js?v=20261204a" defer></script>
 <script src="app.js?v=20261206y" defer></script>
 <script src="espacios.js?v=20261208a" defer></script>
 <script src="tarjetas.js?v=20261207e" defer></script>
-<script src="latido.js?v=20261207n" defer></script>
+<script src="latido.js?v=20261219a" defer></script>
 
 <script src="iconos.js?v=20261207e" defer></script>
 </body>

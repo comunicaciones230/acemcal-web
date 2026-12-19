@@ -218,7 +218,7 @@
   function leyenda() {
     $ley.textContent = '';
     var claves = [], vistos = {};
-    eventos.forEach(function (e) { if (!vistos[e.k]) { vistos[e.k] = 1; claves.push(e); } });
+    eventos.forEach(function (e) { if (!e.fiesta && !vistos[e.k]) { vistos[e.k] = 1; claves.push(e); } });
     if (!claves.length) claves = Object.keys(COLORES).filter(function (k) { return k !== 'cpedec' && k !== 'cepedec'; }).map(function (k) { return { k: k, comite: k.toUpperCase() }; });
     claves.forEach(function (ev) {
       var b = el('button', 'cal-filtro'); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
@@ -266,9 +266,26 @@
     return out.sort(function (a, b) { return clave(a.ini) - clave(b.ini); });
   }
 
+  /* Actualización 35: Navidad, Año Viejo y Año Nuevo aparecen solos en el calendario (sin tocar el Sheets).
+     Si el Sheets ya trae una actividad ese día con ese nombre, manda la del Sheets. No salen en los filtros. */
+  function temporada(lista) {
+    var y = new Date().getFullYear(), out = [];
+    [y - 1, y, y + 1].forEach(function (a) {
+      [[11, 25, '🎄 Navidad', 'navidad', '#99CC0B', '**Regalemos sonrisas.** Feliz Navidad para ti y tu familia.'],
+       [11, 31, '✨ Año Viejo', 'ano viejo', '#F4D03A', 'Despedimos un año lleno de ciencia, servicio y amistad.'],
+       [0, 1, '🎉 Año Nuevo', 'ano nuevo', '#4BB9E8', '¡Feliz año nuevo de parte de toda la familia ACEMCAL!']].forEach(function (f, i) {
+        var d = new Date(a, f[0], f[1], 12), k = clave(d);
+        if (lista.some(function (e) { return clave(e.ini) <= k && k <= clave(e.fin) && norm(e.actividad).indexOf(f[3]) > -1; })) return;
+        out.push({ id: 'fiesta' + a + i, ini: d, fin: d, hora: '', actividad: f[2], comite: 'Temporada', k: 'temporada', lugar: '',
+                   descripcion: f[5], imagen: '', color: f[4], inscripcion: '', fiesta: true });
+      });
+    });
+    return out;
+  }
+
   function listo(lista) {
-    eventos = lista;
-    var h = clave(new Date()), prox = eventos.filter(function (e) { return clave(e.fin) >= h; })[0] || eventos[eventos.length - 1];
+    eventos = lista.concat(temporada(lista)).sort(function (a, b) { return clave(a.ini) - clave(b.ini); });
+    var h = clave(new Date()), prox = eventos.filter(function (e) { return !e.fiesta && clave(e.fin) >= h; })[0] || eventos.filter(function (e) { return !e.fiesta; }).pop();
     var hayEsteMes = eventos.some(function (e) { return e.ini.getFullYear() * 12 + e.ini.getMonth() <= vista.getFullYear() * 12 + vista.getMonth() && e.fin.getFullYear() * 12 + e.fin.getMonth() >= vista.getFullYear() * 12 + vista.getMonth(); });
     if (prox && !hayEsteMes) vista = new Date(prox.ini.getFullYear(), prox.ini.getMonth(), 1, 12);
     leyenda(); indexar(); dibujar();

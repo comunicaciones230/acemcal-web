@@ -230,3 +230,10 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
   - Titulo = otro nombre mientras dure (opcional) · Visible = `NO` para apagarla · si dos filas coinciden, gana la de Orden mayor
 - Cambia en el desfile de la portada, las tarjetas del equipo, «Elige tu comité» y el espacio de cada comité. La imagen solo reemplaza a la oficial si carga de verdad: una imagen mal enlazada no deja la mascota rota.
 - Respaldo ya incluido: **Vicsowa navideño** (`imagenes/mascota-score-navidad.webp`) del 1 de diciembre al 6 de enero, aunque el Sheets no tenga la fila. Si se agrega una fila para `score` en el Sheets, la del Sheets manda.
+
+## Cifras centradas, temporada decembrina y «Recap» del año · actualización 35
+- **ACEMCAL en cifras**: nueva tarjeta **«39 años construyendo salud, desde 1987»**. El número se calcula solo (`data-desde="1987"` en `index.html`, lo lee `latido.js`) y sube cada 1 de enero. La fila de cifras ahora es flexible: en el celular queda en 2 × 2 y, si alguna tarjeta se oculta, la que quede sola se ve centrada.
+- **Fechas de temporada** (sin tocar el Sheets): Navidad (25 dic, «Regalemos sonrisas»), Año Viejo (31 dic) y Año Nuevo (1 ene) salen solas en «Agéndate», en «Próximas actividades» y en el calendario, desde 40 días antes. Si el cronograma ya trae una actividad ese día con ese nombre, manda la del Sheets. No aparecen en los filtros del calendario.
+- **Recap del año** (`proximas.js`): cuando el cronograma no tiene actividades futuras (vacaciones, empalme), aparece «Así fue nuestro AÑO» con todas las actividades ya realizadas, mes por mes y con el color de cada comité. En la portada muestra 2 por mes con «+ N más»; en Actividades, todas. En el celular los meses se deslizan de lado. **En cuanto se cargue en el Sheets una actividad con fecha futura, el recap desaparece solo.**
+- Los filtros por comité del calendario quedan centrados.
+- Versiones de `styles.css`, `proximas.js`, `calendario.js` y `latido.js` cambiadas a `?v=20261219a` en todas las páginas, para que nadie vea la versión vieja guardada en caché.
