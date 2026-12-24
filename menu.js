@@ -375,8 +375,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 
-/* ACEMCAL | Pie de página completo · actualización 47
-   Ilustración de Manizales: imagenes/pie-manizales-oro.jpg (para cambiarla, reemplaza ese archivo).
+/* ACEMCAL | Pie de página completo · actualización 48
+   Ilustración: imagenes/pie-manizales-cafe.jpg. Su descripción: PIE_DIBUJO (para cambiarla, reemplaza ese archivo).
    Un solo lugar para todas las páginas. Para cambiar enlaces, edita COLUMNAS: ['Nombre', '/pagina']. */
 (function () {
   'use strict';
@@ -386,14 +386,15 @@
     [['Qué hacemos', [['Nuestros ejes', '/que-hacemos#ejes'], ['Programas y eventos', '/que-hacemos#programas'], ['Comités', '/que-hacemos#elige-comite'], ['Intercambios', '/intercambios']]],
      ['Miembros', [['Inscribirme', '/inscripcion'], ['Mi portal', '/portal'], ['Consultar puntos', '/miembros'], ['Instrúyete', '/instruyete']]]]
   ];
-  var DIBUJO = '<img src="/imagenes/pie-manizales-oro.jpg" alt="Ilustración en dorado y azul de Manizales: el nevado, los cóndores, el cable aéreo, la catedral y las matas de café" width="690" height="920" loading="lazy">';
+  var DIBUJO = '<img src="/imagenes/pie-manizales-cafe.jpg" alt="Ilustración en dorado y azul de Manizales: el nevado, los cóndores, el cable aéreo, la catedral y las matas de café, con un marco de rombos y granos de café" width="690" height="930" loading="lazy">';
+  var PIE_DIBUJO = 'Homenaje a Manizales: el nevado, la catedral, el cable aéreo y el café. Inspirado en el oro de los pueblos originarios de Colombia, como los quimbayas, que habitaron estas tierras.';
   var INSTAGRAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.5 6.5h.01"/></svg>';
   var CORREO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
 
   function armar() {
     var env = document.querySelector('footer .envoltura');
     if (!env || env.querySelector('.pie-grande')) return;
-    var h = '<div class="pie-dibujo">' + DIBUJO + '</div>';
+    var h = '<figure class="pie-dibujo">' + DIBUJO + '<figcaption>' + PIE_DIBUJO + '</figcaption></figure>';
     COLUMNAS.forEach(function (col) {
       h += '<div class="pie-col">' + col.map(function (g) {
         return '<div class="pie-grupo"><h2>' + g[0] + '</h2><ul>' + g[1].map(function (e) { return '<li><a href="' + e[1] + '">' + e[0] + '</a></li>'; }).join('') + '</ul></div>';

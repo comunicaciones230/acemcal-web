@@ -2505,3 +2505,7 @@ section > .envoltura > .tarjetas-zona h2,section > .envoltura > [data-tarjetas] 
 .pie-dibujo{border-radius:0}
 @media(min-width:1001px){.pie-grande{grid-template-columns:270px 1fr 1fr 1.1fr;column-gap:2.6rem}}
 @media(max-width:620px){.pie-dibujo{aspect-ratio:auto;width:min(270px,80%);margin:0 auto}}
+/* Actualización 48 · descripción de la ilustración */
+.pie-dibujo{margin:0}
+.pie-dibujo figcaption{margin-top:.8rem;color:#B9BFE3;font-size:.8rem;line-height:1.55}
+@media(max-width:620px){.pie-dibujo{margin:0 auto}.pie-dibujo figcaption{text-align:center}}

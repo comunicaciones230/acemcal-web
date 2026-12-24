@@ -289,3 +289,6 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 
 ## Ilustración dorada del pie · actualización 47
 - `imagenes/pie-manizales-oro.jpg` (690 × 920 px), con el fondo igualado al azul de la web. La anterior sigue en `imagenes/pie-manizales.jpg`.
+
+## Marco de café y descripción · actualización 48
+- `imagenes/pie-manizales-cafe.jpg` (690 × 930 px), con marco de rombos, granos y flores de café. La descripción se cambia en `menu.js` (`PIE_DIBUJO`).
