@@ -44,7 +44,7 @@
   function fuentesImagen(v) {
     v = String(v || '').trim(); if (!v) return [];
     var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
-    if (m) return ['https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800'];
+    if (m) return ['https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1080'];
     if (/^(https?:)?\/\//.test(v) || v.charAt(0) === '/') return [v];
     return ['imagenes/' + encodeURI(v), encodeURI(v)];   /* primero imagenes/, luego la raíz del sitio */
   }
@@ -99,6 +99,6 @@
       if (!d.hojaInstagram) throw new Error('sin hoja');
       return fetch(d.hojaInstagram, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('csv'); return r.text(); });
     })
-    .then(function (csv) { pintar(procesar(csv)); })
+    .then(function (csv) { pintar(procesar(csv).slice(0, 9));   /* las 9 más recientes; todas están en /publicaciones */ })
     .catch(function () { pintar([]); });
 })();

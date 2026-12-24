@@ -1,0 +1,27 @@
+/* ACEMCAL | Archivo de publicaciones · actualización 39 */
+.pub-controles{display:flex;flex-wrap:wrap;gap:.9rem;padding:1.1rem 1.2rem;background:#fff;border:1.5px solid #dcebf5;border-radius:18px;box-shadow:var(--sombra)}
+.pub-controles[hidden],.pub-controles label[hidden]{display:none}
+.pub-controles label{flex:1 1 140px;display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;font-weight:600;color:var(--suave)}
+.pub-controles .pub-buscar{flex:2 1 260px}
+.pub-controles input,.pub-controles select{width:100%;min-height:44px;padding:.5rem .8rem;border:1.5px solid #cfe0ec;border-radius:12px;background:#fff;color:var(--texto);font:500 1rem "Public Sans",sans-serif}
+.pub-controles input:focus-visible,.pub-controles select:focus-visible{outline:3px solid var(--cielo);outline-offset:1px}
+.pub-conteo{margin:1rem 0;color:var(--suave);font-weight:600}
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));justify-content:center;gap:1.2rem;align-items:start}
+.pub-card{--c:#292960;width:100%;max-width:400px;justify-self:center;overflow:hidden;background:#fff;border:1.5px solid #dcebf5;border-radius:18px;box-shadow:var(--sombra);transition:box-shadow .2s,transform .15s}
+.pub-card:hover{box-shadow:var(--sombra-hover);transform:translateY(-3px)}
+.pub-foto{position:relative;display:grid;place-items:center;aspect-ratio:1080/1350;background:var(--c);text-decoration:none}
+/* Tamaño oficial: 1080 × 1350 px. Se ve completa, sin recortes; si una foto tiene otra medida, queda con borde. */
+.pub-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--marino)}
+.pub-sinfoto{padding:1rem;color:#fff;font:700 1.6rem Poppins,sans-serif;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.pub-cuerpo{padding:1rem 1.1rem 1.1rem}
+.pub-etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.pub-etiquetas span{padding:.15rem .65rem;border-radius:999px;background:var(--bruma);color:var(--marino);font-size:.78rem;font-weight:700}
+.pub-etiquetas .pub-comite{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+.pub-texto{margin:0;font-size:.95rem;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.pub-texto.corto{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pub-mas{margin-top:.35rem;padding:.3rem 0;border:0;background:none;color:var(--marino);font:600 .9rem "Public Sans",sans-serif;text-decoration:underline;cursor:pointer}
+.pub-abajo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem .8rem;margin-top:.8rem;font-size:.84rem;color:var(--suave)}
+.pub-abajo a{color:var(--marino);font-weight:600}
+.pub-vacio{padding:1.4rem;background:#fff;border:1.5px dashed #cfe9f6;border-radius:14px;color:var(--suave);text-align:center}
+.pub-pie{margin-top:2rem;text-align:center}
+@media(prefers-reduced-motion:reduce){.pub-card,.pub-card:hover{transition:none;transform:none}}

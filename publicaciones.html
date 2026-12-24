@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicaciones | ACEMCAL</title>
+<link rel="canonical" href="https://acemcal.org/publicaciones">
+<meta name="description" content="Archivo de las publicaciones de ACEMCAL en Instagram: actividades, campañas y noticias por año y comité.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261224c">
+<link rel="stylesheet" href="publicaciones.css?v=20261224a">
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="/"><img src="logo.png" alt="Logo de ACEMCAL">ACEMCAL</a>
+    <nav aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/quienes-somos">Quiénes somos</a>
+      <a href="/que-hacemos">Qué hacemos</a>
+      <a href="/actividades" aria-current="page">Actividades</a>
+      <a href="/instruyete">Instrúyete</a>
+      <a href="/miembros">Miembros</a>
+      <a href="/contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script src="menu.js?v=20261224c"></script>
+
+<main>
+  <div class="titulo-pagina" data-fondo="participacion">
+    <div class="envoltura">
+      <h1>Publicaciones</h1>
+      <p>Todo lo que hacemos y compartimos en Instagram, reunido en un solo lugar.</p>
+      <nav class="subnav" aria-label="Secciones de Actividades"><a href="/actividades">Actividades</a><a href="/participacion">Participación y proyección</a><a href="/publicaciones" aria-current="page">Publicaciones</a></nav>
+    </div>
+  </div>
+
+  <div class="cuerpo-pagina">
+  <!-- ARCHIVO DE INSTAGRAM (publicaciones.js). Google Sheets, pestaña «Instagram»: Fecha | Enlace | Imagen | Texto | Activo | Comité | Tipo -->
+  <section>
+    <div class="envoltura">
+      <div class="pub-controles" id="pub-controles" hidden>
+        <label class="pub-buscar"><span>Buscar</span><input type="search" id="pub-q" placeholder="Ej.: suturas, brigada, CECIM…" autocomplete="off"></label>
+        <label><span>Año</span><select id="pub-anio"></select></label>
+        <label><span>Comité</span><select id="pub-comite"></select></label>
+        <label><span>Tipo</span><select id="pub-tipo"></select></label>
+      </div>
+      <p class="pub-conteo" id="pub-conteo" aria-live="polite"></p>
+      <div id="publicaciones"><p class="pub-vacio">Cargando publicaciones…</p></div>
+      <p class="pub-pie"><a class="boton-pill" id="pub-perfil" href="https://www.instagram.com/acemcal_/" target="_blank" rel="noopener noreferrer">Síguenos en Instagram ↗</a></p>
+    </div>
+  </section>
+  </div>
+  </main>
+
+<footer>
+  <div class="envoltura">
+    <p>© <span data-dato="anio">2026</span> ACEMCAL, Asociación Científica de Estudiantes de Medicina de la Universidad de Caldas. Ciencia médica con calidad humana.</p>
+    <div class="franja" aria-hidden="true"><span style="background:#4BB9E8"></span><span style="background:#99CC0B"></span><span style="background:#F4D03A"></span></div>
+  </div>
+</footer>
+
+<script src="app.js?v=20261206y" defer></script>
+<script src="config.js?v=20261116i" defer></script>
+<script src="colores.js?v=20261207v" defer></script>
+<script src="publicaciones.js?v=20261224a" defer></script>
+<script src="tarjetas.js?v=20261207e" defer></script>
+<script src="latido.js?v=20261219a" defer></script>
+<script src="iconos.js?v=20261207e" defer></script>
+</body>
+</html>

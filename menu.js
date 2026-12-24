@@ -20,7 +20,8 @@
     ]],
     ['Actividades', '/actividades', [
       ['Actividades', '/actividades'],
-      ['Participación y proyección', '/participacion']
+      ['Participación y proyección', '/participacion'],
+      ['Publicaciones', '/publicaciones']
     ]],
     ['Instrúyete', '/instruyete', [
       ['Biblioteca', '/instruyete#biblioteca'],

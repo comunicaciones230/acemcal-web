@@ -254,3 +254,10 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - La web leía la pestaña «Tarjetas» de una **copia vieja** de la hoja (la unida al Apps Script de `ACEMCAL_API`). Ahora lee la de «ACEMCAL - Hoja Maestra (Web)», publicada como CSV (`config.js` → `ACEMCAL_HOJA_TARJETAS`). La API queda solo de respaldo.
 - Los cambios pueden tardar unos 5 minutos en verse (demora de Google).
 - `/acemcal-40-aniversario`: página propia de un evento de Canva. Para otro evento, se copia el archivo y se cambian título, enlace e imagen.
+
+## Publicaciones, orden de Actividades y botones · actualización 39
+- **Botones de sección (subnav):** blanco = la página donde estás; azul = las demás.
+- **Actividades:** Próximas → Nuestros eventos → Calendario → ¿Cómo inscribirme?
+- **Página nueva `/publicaciones`:** archivo de Instagram con buscador y filtros por año, comité y tipo (`publicaciones.js`, `publicaciones.css`). Se llena desde la pestaña «Instagram»: Fecha | Enlace | Imagen | Texto | Activo | **Comité** | **Tipo** (las dos últimas son nuevas y opcionales). Solo salen las filas con Activo = Sí. Sin imagen, la tarjeta usa el color del comité. Los filtros aparecen solo cuando hay más de una opción.
+- La portada muestra las 9 más recientes y enlaza al archivo.
+- **Tamaño de las publicaciones: 1080 × 1350 px.** Con esa medida se ven completas en la portada y en `/publicaciones`; las de otra medida salen enteras, con borde azul.
