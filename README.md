@@ -286,3 +286,6 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 
 ## Ilustración del pie · actualización 46
 - `imagenes/pie-manizales.jpg` (724 × 965 px). Se le quitaron los adornos que repetían la gráfica de la asamblea de IFMSA en Kazajistán.
+
+## Ilustración dorada del pie · actualización 47
+- `imagenes/pie-manizales-oro.jpg` (690 × 920 px), con el fondo igualado al azul de la web. La anterior sigue en `imagenes/pie-manizales.jpg`.

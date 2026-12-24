@@ -2501,4 +2501,7 @@ section > .envoltura > .tarjetas-zona h2,section > .envoltura > [data-tarjetas] 
 @media(max-width:560px){.equipo-grid{gap:1.6rem .9rem}.equipo-grid > *{flex-basis:calc((100% - .9rem)/2)}.comites-grid > *{flex-basis:100%}}
 /* Actualización 46 · ilustración del pie como imagen */
 .pie-dibujo img{display:block;width:100%;height:auto}
-@media(max-width:620px){.pie-dibujo{aspect-ratio:1/1}.pie-dibujo img{transform:translateY(-21%)}}
+/* Actualización 47 · ilustración dorada con marco: se muestra completa */
+.pie-dibujo{border-radius:0}
+@media(min-width:1001px){.pie-grande{grid-template-columns:270px 1fr 1fr 1.1fr;column-gap:2.6rem}}
+@media(max-width:620px){.pie-dibujo{aspect-ratio:auto;width:min(270px,80%);margin:0 auto}}
