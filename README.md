@@ -244,3 +244,8 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - Enlace de un diseño (`https://www.canva.com/design/…/view`): se abre dentro de la página. Sitio publicado (`….my.canva.site`) o enlace corto (`canva.link`): se abre en otra pestaña.
 - **Sin filas, la sección no se ve.** Aparece sola con la primera.
 - **No conectar `acemcal.org` ni `www` a Canva:** cambia los registros DNS y tumba la página (pasó el 24 de diciembre de 2026). Para Canva, usar su dirección gratuita o un subdominio.
+
+## Perfil en ventana · actualización 37
+- En «Nuestro equipo», **Conóceme** abre una ventana: foto grande, nombre, cargo y mascota a un lado; biografía, contacto y agenda al otro. Estilos en `perfiles.css`; el color es el del cargo.
+- La pestaña `perfiles` admite dos columnas nuevas y opcionales, en este orden: **G = Biografía** (texto largo; `||` = salto de línea) y **H = Enlace** (página personal en Canva, LinkedIn…; botón «Mi página»).
+- La foto, el correo y la agenda siguen saliendo de la pestaña del equipo. Conviene una foto cuadrada de 800 px o más.

@@ -1,0 +1,29 @@
+/* ACEMCAL | Ventana de perfil del equipo (app.js → abrirPerfil) · actualización 37 */
+html.perfil-abierto{overflow:hidden}
+.ventana-perfil{--rol:#292960;width:min(900px,94vw);max-height:92vh;padding:0;overflow:auto;border:0;border-top:8px solid var(--rol);border-radius:26px;background:#fff;color:var(--texto);box-shadow:0 24px 70px rgba(6,6,79,.35)}
+.ventana-perfil::backdrop{background:rgba(6,6,79,.68)}
+.vp-caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;padding:2rem}
+.vp-lado{align-self:center}
+.vp-foto{position:relative}
+.ventana-perfil .persona-foto{width:100%;height:auto;aspect-ratio:1;margin:0;border:0;border-radius:24px;object-fit:cover;object-position:center 25%}
+.ventana-perfil .persona-inicial{display:flex;font-size:5rem;background:var(--bruma);color:var(--rol)}
+.vp-mascota{position:absolute;right:-12px;bottom:-14px;width:auto;height:96px;filter:drop-shadow(0 4px 8px rgba(6,6,79,.25))}
+.vp-lado h3{margin:1.3rem 0 .3rem;font-size:1.55rem;line-height:1.2;color:var(--marino);overflow-wrap:anywhere}
+.vp-cargo{margin:0;color:var(--suave);font-size:1.05rem;line-height:1.4}
+.vp-info{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ventana-perfil .persona-perfil{width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:left}
+.ventana-perfil .perfil-campo + .perfil-campo{margin-top:1rem}
+.ventana-perfil .perfil-campo p{font-size:1rem;line-height:1.65}
+.vp-botones{display:grid;gap:.65rem;margin-top:1.6rem}
+.vp-boton{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:46px;padding:.55rem 1.2rem;border:2px solid var(--marino);border-radius:999px;background:var(--marino);color:#fff;font:600 .98rem Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.vp-boton:hover{transform:translateY(-2px)}
+.vp-boton.claro{background:#fff;color:var(--marino)}
+.vp-boton.lima{background:var(--lima);border-color:var(--lima);color:var(--marino)}
+.vp-boton:focus-visible{outline:3px solid var(--cielo);outline-offset:2px}
+@media(max-width:700px){
+  .vp-caja{grid-template-columns:1fr;gap:1.3rem;padding:1.3rem}
+  .vp-foto{max-width:260px;margin:0 auto}
+  .vp-lado{text-align:center}
+  .vp-lado h3{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){.vp-boton,.vp-boton:hover{transition:none;transform:none}}

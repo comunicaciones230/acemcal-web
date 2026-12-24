@@ -397,7 +397,7 @@
   }
 
   /* PERFILES («Conóceme»): pestaña «perfiles» del Sheets.
-     Columnas, en este orden: Nombre | Apodo | Cómo me describiría | Cualidades | Hobbies | Dato curioso.
+     Columnas, en este orden: Nombre | Apodo | Cómo me describiría | Cualidades | Hobbies | Dato curioso | Biografía | Enlace.
      Se une con la pestaña del equipo por el NOMBRE (sin importar mayúsculas, tildes ni **negritas**). */
   function nombreClave(n) {
     return norm(String(n || '').replace(/\*/g, '')).replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -504,13 +504,59 @@
     return panel.childNodes.length ? panel : null;
   }
 
+  /* VENTANA DE PERFIL (actualización 37): foto, nombre y cargo a un lado; biografía y contacto al otro.
+     Estilos en perfiles.css. Se cierra con el botón, con Esc o tocando afuera. */
+  var ventanaPerfil = null;
+  function abrirPerfil(p, panel, color, mascota) {
+    var nuevo = function (t, cl, tx) { var e = document.createElement(t); if (cl) e.className = cl; if (tx) e.textContent = tx; return e; };
+    var v = ventanaPerfil;
+    if (!v) {
+      v = ventanaPerfil = nuevo('dialog', 'ventana-perfil');
+      v.setAttribute('aria-labelledby', 'ventana-perfil-nombre');
+      v.addEventListener('click', function (e) { if (e.target === v) v.close(); });
+      v.addEventListener('close', function () { document.documentElement.classList.remove('perfil-abierto'); });
+      document.body.appendChild(v);
+    }
+    v.textContent = '';
+    v.style.setProperty('--rol', color || '#292960');
+
+    var caja = nuevo('div', 'vp-caja'), lado = nuevo('div', 'vp-lado'), info = nuevo('div', 'vp-info');
+    var marco = nuevo('div', 'vp-foto');
+    var im = foto(p.foto, 'persona-foto', 'Foto de ' + String(p.nombre).replace(/\*/g, ''), p.nombre);
+    if (im) im.loading = 'eager';
+    marco.appendChild(im || nuevo('div', 'persona-foto persona-inicial', iniciales(p.nombre)));
+    if (mascota) { var mk = mascota.cloneNode(); mk.className = 'vp-mascota'; mk.alt = ''; marco.appendChild(mk); }
+    lado.appendChild(marco);
+    var n = nuevo('h3'); n.id = 'ventana-perfil-nombre'; enriquecido(n, p.nombre); lado.appendChild(n);
+    if (p.cargo) { var g = nuevo('p', 'vp-cargo'); enriquecido(g, p.cargo); lado.appendChild(g); }
+
+    info.appendChild(panel);
+    var pie = nuevo('div', 'vp-botones');
+    if (p.correo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.correo)) {
+      var co = nuevo('a', 'vp-boton claro', '✉️ Escríbeme'); co.href = 'mailto:' + p.correo; pie.appendChild(co);
+    }
+    if (p.agenda && /^https?:\/\//i.test(p.agenda)) {
+      var ag = nuevo('a', 'vp-boton lima', '📅 Agenda una reunión'); ag.href = p.agenda; ag.target = '_blank'; ag.rel = 'noopener noreferrer'; pie.appendChild(ag);
+    }
+    var x = nuevo('button', 'vp-boton', 'Cerrar'); x.type = 'button';
+    x.addEventListener('click', function () { v.close(); });
+    pie.appendChild(x);
+    info.appendChild(pie);
+    caja.appendChild(lado); caja.appendChild(info); v.appendChild(caja);
+    document.documentElement.classList.add('perfil-abierto');
+    v.showModal();
+    v.scrollTop = 0;
+  }
+
   function fichaPerfil(perfil) {
     return panelCampos([
+      { etiqueta: 'Sobre mí', valor: perfil.biografia },
       { etiqueta: 'Apodo', valor: perfil.apodo },
       { etiqueta: '¿Cómo me describiría?', valor: perfil.descripcion },
       { etiqueta: 'Cualidades', valor: perfil.cualidades, tipo: 'etiquetas' },
       { etiqueta: 'Hobbies', valor: perfil.hobbies, tipo: 'etiquetas' },
-      { etiqueta: 'Dato curioso', valor: perfil.dato }
+      { etiqueta: 'Dato curioso', valor: perfil.dato },
+      { etiqueta: 'Mi página', valor: perfil.enlace, tipo: 'enlace', texto: 'Mi página →' }
     ]);
   }
 
@@ -682,8 +728,14 @@
         c.appendChild(acciones);
         var quien = String(p.nombre || '').replace(/\*/g, '');
         if (panel) {
-          botonConoceme(acciones, panel, null, c);
-          c.appendChild(panel);               /* el perfil se abre debajo de los botones, a todo el ancho */
+          /* Actualización 37: el perfil se abre en una ventana (foto grande + biografía) */
+          var bc = document.createElement('button');
+          bc.type = 'button'; bc.className = 'persona-conoce';
+          bc.setAttribute('aria-haspopup', 'dialog');
+          bc.setAttribute('aria-label', 'Conóceme: ' + quien);
+          bc.textContent = 'Conóceme';
+          bc.addEventListener('click', function () { abrirPerfil(p, panel, color, c.querySelector('.persona-mascota img')); });
+          acciones.appendChild(bc);
         } else {
           var cn = document.createElement('button');
           cn.type = 'button'; cn.className = 'persona-conoce inactivo'; cn.disabled = true;
@@ -962,7 +1014,7 @@
       if (document.getElementById('equipo-lista')) {
         Promise.all([
           obtenerLista(d.hojaEquipo, d.equipo, ['grupo', 'nombre', 'cargo', 'foto', 'correo', 'agenda', 'mascota', 'color', 'audio']),
-          obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato'])
+          obtenerLista(d.hojaPerfiles, d.perfiles, ['nombre', 'apodo', 'descripcion', 'cualidades', 'hobbies', 'dato', 'biografia', 'enlace'])
         ]).then(function (r) { pintarEquipo(r[0], r[1]); });
       }
 
