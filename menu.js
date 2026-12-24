@@ -374,3 +374,36 @@
   function iniciar() { saltar(); crearPanel(); pie(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+/* ACEMCAL | Pie de página completo · actualización 44
+   Un solo lugar para todas las páginas. Para cambiar enlaces, edita COLUMNAS: ['Nombre', '/pagina']. */
+(function () {
+  'use strict';
+  var COLUMNAS = [
+    [['Quiénes somos', [['Equipo', '/quienes-somos#equipo'], ['Identidad y trayectoria', '/quienes-somos#identidad'], ['¿Qué nos rige?', '/quienes-somos#normativa'], ['¿A qué pertenecemos?', '/quienes-somos#afiliaciones']]],
+     ['Actividades', [['Próximas actividades', '/actividades'], ['Participación y proyección', '/participacion'], ['Publicaciones', '/publicaciones']]]],
+    [['Qué hacemos', [['Nuestros ejes', '/que-hacemos#ejes'], ['Programas y eventos', '/que-hacemos#programas'], ['Comités', '/que-hacemos#elige-comite'], ['Intercambios', '/intercambios']]],
+     ['Miembros', [['Inscribirme', '/inscripcion'], ['Mi portal', '/portal'], ['Consultar puntos', '/miembros'], ['Instrúyete', '/instruyete']]]]
+  ];
+  var DIBUJO = '<svg viewBox="0 0 300 470" aria-hidden="true" focusable="false"><defs><clipPath id="pie-a"><rect width="300" height="150" rx="16"/></clipPath><clipPath id="pie-b"><rect y="162" width="300" height="308" rx="16"/></clipPath></defs><g clip-path="url(#pie-a)"><rect width="300" height="150" fill="#4BB9E8"/><path fill="#fff" d="M200 79L409 66L409 98L200 85ZM199 92L405 133L396 165L197 98ZM195 104L383 198L367 226L192 110ZM188 115L345 254L322 277L183 120ZM178 124L294 299L266 315L172 127ZM166 129L233 328L201 337L160 131ZM153 132L166 341L134 341L147 132ZM140 131L99 337L67 328L134 129ZM128 127L34 315L6 299L122 124ZM117 120L-22 277L-45 254L112 115ZM108 110L-67 226L-83 198L105 104ZM103 98L-96 165L-105 133L101 92ZM100 85L-109 98L-109 66L100 79ZM101 72L-105 31L-96 -1L103 66ZM105 60L-83 -34L-67 -62L108 54ZM112 49L-45 -90L-22 -113L117 44ZM122 40L6 -135L34 -151L128 37ZM134 35L67 -164L99 -173L140 33ZM147 32L134 -177L166 -177L153 32ZM160 33L201 -173L233 -164L166 35ZM172 37L266 -151L294 -135L178 40ZM183 44L322 -113L345 -90L188 49ZM192 54L367 -62L383 -34L195 60ZM197 66L396 -1L405 31L199 72Z"/><circle cx="150" cy="82" r="42" fill="#F4D03A" stroke="#06064F" stroke-width="7"/><path d="M118 82h16l8-18 14 36 8-18h18" fill="none" stroke="#06064F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#pie-b)"><rect y="162" width="300" height="308" fill="#15156B"/><path fill="#4BB9E8" d="M-10 312L62 214L104 262L150 184L196 262L238 214L310 312Z"/><path fill="#fff" d="M150 184L179 233L164 226L150 242L136 226L121 233ZM62 214L83 238L70 236L61 246L52 236L45 237ZM238 214L255 237L248 236L239 246L230 236L217 238Z"/><path d="M150 462V322" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g transform="translate(153 440) rotate(-28)"><path fill="#99CC0B" d="M0 0C28 -38 81 -38 112 0C81 38 28 38 0 0Z"/><path d="M16 0H90" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(147 440) rotate(-152)"><path fill="#99CC0B" d="M0 0C28 -38 81 -38 112 0C81 38 28 38 0 0Z"/><path d="M16 0H90" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(153 400) rotate(-28)"><path fill="#fff" d="M0 0C24 -33 69 -33 96 0C69 33 24 33 0 0Z"/><path d="M13 0H77" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(147 400) rotate(-152)"><path fill="#fff" d="M0 0C24 -33 69 -33 96 0C69 33 24 33 0 0Z"/><path d="M13 0H77" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(153 362) rotate(-28)"><path fill="#99CC0B" d="M0 0C18 -25 53 -25 74 0C53 25 18 25 0 0Z"/><path d="M10 0H59" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(147 362) rotate(-152)"><path fill="#99CC0B" d="M0 0C18 -25 53 -25 74 0C53 25 18 25 0 0Z"/><path d="M10 0H59" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(150 326) rotate(-90)"><path fill="#fff" d="M0 0C10 -14 30 -14 42 0C30 14 10 14 0 0Z"/><path d="M6 0H34" stroke="#06064F" stroke-width="2.5" stroke-linecap="round"/></g><circle cx="137" cy="418" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/><circle cx="163" cy="418" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/><circle cx="137" cy="380" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/><circle cx="163" cy="380" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/><circle cx="137" cy="344" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/><circle cx="163" cy="344" r="9" fill="#F4D03A" stroke="#06064F" stroke-width="3"/></g></svg>';
+  var INSTAGRAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.5 6.5h.01"/></svg>';
+  var CORREO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
+
+  function armar() {
+    var env = document.querySelector('footer .envoltura');
+    if (!env || env.querySelector('.pie-grande')) return;
+    var h = '<div class="pie-dibujo">' + DIBUJO + '</div>';
+    COLUMNAS.forEach(function (col) {
+      h += '<div class="pie-col">' + col.map(function (g) {
+        return '<div class="pie-grupo"><h2>' + g[0] + '</h2><ul>' + g[1].map(function (e) { return '<li><a href="' + e[1] + '">' + e[0] + '</a></li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div>';
+    });
+    h += '<div class="pie-col pie-marca"><img src="/logo-negativo.png" alt="ACEMCAL" width="170" height="170" loading="lazy">' +
+      '<div class="pie-grupo"><h2>Contacto</h2><p><a href="mailto:acemcal@ucaldas.edu.co">acemcal@ucaldas.edu.co</a><br>Facultad de Ciencias para la Salud, Universidad de Caldas, Manizales</p></div>' +
+      '<div class="pie-grupo"><h2>Síguenos</h2><div class="pie-redes"><a href="https://www.instagram.com/acemcal_/" target="_blank" rel="noopener" aria-label="Instagram de ACEMCAL (se abre en otra pestaña)">' + INSTAGRAM + '</a>' +
+      '<a href="mailto:acemcal@ucaldas.edu.co" aria-label="Escribir un correo a ACEMCAL">' + CORREO + '</a></div></div></div>';
+    var n = document.createElement('div'); n.className = 'pie-grande'; n.innerHTML = h;
+    env.insertBefore(n, env.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', armar); else armar();
+})();

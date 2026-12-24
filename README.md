@@ -275,3 +275,7 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - **Íconos:** `iconos.js` cambia cada emoji (también los del Sheets) por un ícono de línea del mismo juego. Se sigue escribiendo el emoji como siempre; la lista está en `MAPA`.
 - **Portada:** el recap muestra solo el resumen; el detalle por meses sigue en Actividades. Las tarjetas de «¿Qué quieres hacer hoy?» llevan foto (se cambia en `styles.css`, bloque «Actualización 43»).
 - **Para volver al estilo anterior:** borrar el bloque «Actualización 43» al final de `styles.css`.
+
+## Pie de página completo y toques de color · actualización 44
+- **Pie:** se arma una sola vez en `menu.js` (lista `COLUMNAS`) y sale en todas las páginas. El dibujo (sol, nevado y rama de café) es propio.
+- **Color:** celeste, verde y amarillo de la marca en pequeños detalles (iconos, cifras, fechas). Están al final de `styles.css`, en «Toques de color de la marca».
