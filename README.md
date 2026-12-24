@@ -283,3 +283,6 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 ## Todo en su lugar · actualización 45
 - Encabezados centrados en todas las páginas, espacio entre líneas y textos, y últimas filas de tarjetas al centro.
 - **Dibujo del pie:** paisaje propio de Manizales (nevado, catedral, cafetales y cable aéreo). No se usa la gráfica de las asambleas de IFMSA, que es propia de cada evento.
+
+## Ilustración del pie · actualización 46
+- `imagenes/pie-manizales.jpg` (724 × 965 px). Se le quitaron los adornos que repetían la gráfica de la asamblea de IFMSA en Kazajistán.

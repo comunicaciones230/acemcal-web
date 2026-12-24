@@ -2499,3 +2499,6 @@ section > .envoltura > .tarjetas-zona h2,section > .envoltura > [data-tarjetas] 
 .comites-grid > *{flex:0 0 calc((100% - 2.8rem)/3);min-width:0}
 @media(max-width:1000px){.equipo-grid > *,.comites-grid > *{flex-basis:calc((100% - 1.4rem)/2)}}
 @media(max-width:560px){.equipo-grid{gap:1.6rem .9rem}.equipo-grid > *{flex-basis:calc((100% - .9rem)/2)}.comites-grid > *{flex-basis:100%}}
+/* Actualización 46 · ilustración del pie como imagen */
+.pie-dibujo img{display:block;width:100%;height:auto}
+@media(max-width:620px){.pie-dibujo{aspect-ratio:1/1}.pie-dibujo img{transform:translateY(-21%)}}

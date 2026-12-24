@@ -375,8 +375,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 
-/* ACEMCAL | Pie de página completo · actualización 45
-   Dibujo propio de Manizales: nevado, catedral, cafetales y cable aéreo.
+/* ACEMCAL | Pie de página completo · actualización 46
+   Ilustración de Manizales: imagenes/pie-manizales.jpg (para cambiarla, reemplaza ese archivo).
    Un solo lugar para todas las páginas. Para cambiar enlaces, edita COLUMNAS: ['Nombre', '/pagina']. */
 (function () {
   'use strict';
@@ -386,7 +386,7 @@
     [['Qué hacemos', [['Nuestros ejes', '/que-hacemos#ejes'], ['Programas y eventos', '/que-hacemos#programas'], ['Comités', '/que-hacemos#elige-comite'], ['Intercambios', '/intercambios']]],
      ['Miembros', [['Inscribirme', '/inscripcion'], ['Mi portal', '/portal'], ['Consultar puntos', '/miembros'], ['Instrúyete', '/instruyete']]]]
   ];
-  var DIBUJO = '<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="300" height="400" fill="#D6EFFB"/><g fill="#fff"><path d="M28 74a15 15 0 0 1 28-8 12 12 0 0 1 20 9 9 9 0 0 1 0 17H32a9 9 0 0 1-4-18zM206 48a12 12 0 0 1 23-6 10 10 0 0 1 16 7 7 7 0 0 1 0 14h-36a7 7 0 0 1-3-15z"/></g><path fill="#4BB9E8" d="M-10 290L58 176Q78 150 100 158L122 148Q146 142 164 168L200 214 236 196 310 290Z"/><path fill="#fff" d="M58 176Q78 150 100 158L122 148Q146 142 164 168L183 192 166 188 154 202 138 186 122 204 104 186 88 202 72 188 46 197Z"/><path fill="#2D9280" d="M-10 268C50 232 110 262 160 270S260 244 310 262V410H-10Z"/><g fill="#06064F"><path d="M205 300V226l9-34 9 34v74zM184 300v-46l7-24 7 24v46zM230 300v-46l7-24 7 24v46zM176 300v-26h76v26z"/><path d="M214 178v16M208 184h12" stroke="#06064F" stroke-width="3.5" stroke-linecap="round"/></g><g fill="#F4D03A"><circle cx="214" cy="238" r="5.5"/><path d="M209 300v-20a5 5 0 0 1 10 0v20zM188 268h6v12h-6zM234 268h6v12h-6z"/></g><path fill="#99CC0B" d="M-10 312C70 270 150 322 310 280V410H-10Z"/><path d="M-10 340C70 300 150 348 310 306" fill="none" stroke="#5E8A00" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M-10 360C70 320 150 368 310 326" fill="none" stroke="#5E8A00" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M-10 380C70 340 150 388 310 346" fill="none" stroke="#5E8A00" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M-10 400C70 360 150 408 310 366" fill="none" stroke="#5E8A00" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/><path d="M-5 92L305 142" stroke="#06064F" stroke-width="3.5"/><g transform="translate(92 107)"><circle r="6" fill="#06064F" cy="1"/><path d="M0 0V20" stroke="#06064F" stroke-width="4"/><rect x="-33" y="19" width="66" height="50" rx="13" fill="#F4D03A" stroke="#06064F" stroke-width="4"/><rect x="-24" y="28" width="48" height="22" rx="6" fill="#fff"/><path d="M-19 40h9l5-8 8 14 5-6h11" fill="none" stroke="#06064F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+  var DIBUJO = '<img src="/imagenes/pie-manizales.jpg" alt="Ilustración de Manizales: la catedral, el cable aéreo, el nevado y los cafetales" width="724" height="965" loading="lazy">';
   var INSTAGRAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.5 6.5h.01"/></svg>';
   var CORREO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
 
