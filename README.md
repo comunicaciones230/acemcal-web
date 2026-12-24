@@ -237,3 +237,10 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - **Recap del año** (`proximas.js`): cuando el cronograma no tiene actividades futuras (vacaciones, empalme), aparece «Así fue nuestro AÑO» con todas las actividades ya realizadas, mes por mes y con el color de cada comité. En la portada muestra 2 por mes con «+ N más»; en Actividades, todas. En el celular los meses se deslizan de lado. **En cuanto se cargue en el Sheets una actividad con fecha futura, el recap desaparece solo.**
 - Los filtros por comité del calendario quedan centrados.
 - Versiones de `styles.css`, `proximas.js`, `calendario.js` y `latido.js` cambiadas a `?v=20261219a` en todas las páginas, para que nadie vea la versión vieja guardada en caché.
+
+## Eventos hechos en Canva · actualización 36
+- **Sección nueva «Nuestros eventos»** en Actividades (`/actividades#eventos`; archivos `eventos.js` y `eventos.css`). Reúne lo que se diseña en Canva, con las tarjetas y los colores del sitio.
+- Se administra en la pestaña «Tarjetas»: Pagina = `eventos`, y luego Titulo, Descripcion, Fecha, Imagen (portada), Enlace (el de Canva), Orden y Visible.
+- Enlace de un diseño (`https://www.canva.com/design/…/view`): se abre dentro de la página. Sitio publicado (`….my.canva.site`) o enlace corto (`canva.link`): se abre en otra pestaña.
+- **Sin filas, la sección no se ve.** Aparece sola con la primera.
+- **No conectar `acemcal.org` ni `www` a Canva:** cambia los registros DNS y tumba la página (pasó el 24 de diciembre de 2026). Para Canva, usar su dirección gratuita o un subdominio.

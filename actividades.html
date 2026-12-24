@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261219a">
 <link rel="stylesheet" href="calendario.css?v=20261117a">
+<link rel="stylesheet" href="eventos.css?v=20261224a">
 </head>
 <body>
 
@@ -78,6 +79,16 @@
     </div>
   </section>
 
+  <!-- EVENTOS HECHOS EN CANVA (Google Sheets, pestaña «Tarjetas»: Pagina = eventos · eventos.js).
+       Oculta mientras no haya filas; aparece sola al agregar la primera. -->
+  <section id="eventos" class="seccion-eventos" hidden>
+    <div class="envoltura">
+      <h2>Nuestros eventos</h2>
+      <p class="texto">Invitaciones, programación y toda la información de cada evento.</p>
+      <div data-tarjetas="eventos"></div>
+    </div>
+  </section>
+
   <!-- 2) CALENDARIO: misma pestaña «cronograma», dibujada mes por mes (calendario.js) -->
   <section id="calendario" class="seccion-calendario">
     <div class="envoltura">
@@ -118,6 +129,7 @@
 <script src="mascotas.js?v=20261207b" defer></script>
 <script src="proximas.js?v=20261219a" defer></script>
 <script src="calendario.js?v=20261219a" defer></script>
+<script src="eventos.js?v=20261224a" defer></script>
 <script src="tarjetas.js?v=20261207e" defer></script>
 <script src="latido.js?v=20261219a" defer></script>
 <script src="iconos.js?v=20261207e" defer></script>
