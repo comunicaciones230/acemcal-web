@@ -249,3 +249,8 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - En «Nuestro equipo», **Conóceme** abre una ventana: foto grande, nombre, cargo y mascota a un lado; biografía, contacto y agenda al otro. Estilos en `perfiles.css`; el color es el del cargo.
 - La pestaña `perfiles` admite dos columnas nuevas y opcionales, en este orden: **G = Biografía** (texto largo; `||` = salto de línea) y **H = Enlace** (página personal en Canva, LinkedIn…; botón «Mi página»).
 - La foto, el correo y la agenda siguen saliendo de la pestaña del equipo. Conviene una foto cuadrada de 800 px o más.
+
+## Tarjetas desde la Hoja Maestra · actualización 38
+- La web leía la pestaña «Tarjetas» de una **copia vieja** de la hoja (la unida al Apps Script de `ACEMCAL_API`). Ahora lee la de «ACEMCAL - Hoja Maestra (Web)», publicada como CSV (`config.js` → `ACEMCAL_HOJA_TARJETAS`). La API queda solo de respaldo.
+- Los cambios pueden tardar unos 5 minutos en verse (demora de Google).
+- `/acemcal-40-aniversario`: página propia de un evento de Canva. Para otro evento, se copia el archivo y se cambian título, enlace e imagen.

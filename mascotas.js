@@ -156,6 +156,9 @@
 
   /* 2) Luego: el Sheets (o el respaldo), verificado, y se actualiza la página */
   function desdeSheets() {
+    if (window.ACEMCAL_TARJETAS) return window.ACEMCAL_TARJETAS().then(function (f) {   /* Hoja Maestra (config.js) */
+      return f && f.filter(function (r) { return norm(r.pagina) === 'mascotas'; });
+    });
     var api = window.ACEMCAL_API || '';
     if (!api || api.indexOf('PEGA_AQUI') > -1) return Promise.resolve(null);
     return fetch(api + '?hoja=Tarjetas&v=' + Date.now())

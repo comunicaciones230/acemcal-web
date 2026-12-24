@@ -395,7 +395,9 @@
     /* 2) Consultar Google Sheets (máx. 10 s) y actualizar */
     let todas = null;
     const api = window.ACEMCAL_API || '';
-    if (api && !api.includes('PEGA_AQUI')) {
+    if (window.ACEMCAL_TARJETAS) {
+      todas = await window.ACEMCAL_TARJETAS();   /* Hoja Maestra (config.js) */
+    } else if (api && !api.includes('PEGA_AQUI')) {
       const ctl = new AbortController();
       const timer = setTimeout(() => ctl.abort(), 10000);
       try {
