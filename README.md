@@ -277,5 +277,9 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - **Para volver al estilo anterior:** borrar el bloque «Actualización 43» al final de `styles.css`.
 
 ## Pie de página completo y toques de color · actualización 44
-- **Pie:** se arma una sola vez en `menu.js` (lista `COLUMNAS`) y sale en todas las páginas. El dibujo (sol, nevado y rama de café) es propio.
+- **Pie:** se arma una sola vez en `menu.js` (lista `COLUMNAS`) y sale en todas las páginas. El dibujo es propio (ver actualización 45).
 - **Color:** celeste, verde y amarillo de la marca en pequeños detalles (iconos, cifras, fechas). Están al final de `styles.css`, en «Toques de color de la marca».
+
+## Todo en su lugar · actualización 45
+- Encabezados centrados en todas las páginas, espacio entre líneas y textos, y últimas filas de tarjetas al centro.
+- **Dibujo del pie:** paisaje propio de Manizales (nevado, catedral, cafetales y cable aéreo). No se usa la gráfica de las asambleas de IFMSA, que es propia de cada evento.

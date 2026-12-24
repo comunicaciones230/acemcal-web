@@ -2441,3 +2441,61 @@ footer .franja{margin-bottom:1.2rem}
 .prox-card.prox-fiesta:nth-child(3n+1){border-left-color:var(--cielo)}
 .prox-card.prox-fiesta:nth-child(3n+2){border-left-color:var(--lima)}
 .prox-card.prox-fiesta:nth-child(3n+3){border-left-color:var(--sol)}
+
+/* =========================================================================
+   Actualización 45 · TODO EN SU LUGAR
+   Encabezados centrados, aire entre líneas y textos, y últimas filas de tarjetas al centro.
+   ========================================================================= */
+/* Cabecera de cada página, centrada */
+.titulo-pagina .envoltura,.hero-institucional .envoltura{text-align:center}
+.titulo-pagina h1,.titulo-pagina p,.hero-institucional h1,.hero-institucional p{margin-left:auto;margin-right:auto}
+.titulo-pagina nav.subnav,.hero-institucional nav.subnav,.titulo-pagina .subnav,.hero-institucional .subnav{justify-content:center}
+/* Encabezado de cada sección, centrado (los textos largos siguen a la izquierda) */
+section > .envoltura:not(.accesibilidad-texto):not(.comite-dos) > :is(h2,.texto,.lema,.temas-pronto,.dic-nota,.instructivo-intro,.pub-conteo){text-align:center;margin-left:auto;margin-right:auto}
+section > .envoltura:not(.accesibilidad-texto):not(.comite-dos) > .etiqueta{display:block;width:fit-content;margin-left:auto;margin-right:auto}
+section > .envoltura > .lema{width:fit-content;max-width:100%;padding:.4rem 0;border-left:0;border-bottom:5px solid var(--cielo)}
+section > .envoltura > .temas,section > .envoltura > .filtros,#programas .filtros{justify-content:center}
+/* Aire: ninguna sección empieza pegada a la línea de la cabecera */
+#ejes.seccion-tarjetas{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,4vw,3rem)}
+.seccion-calendario{padding-top:clamp(2rem,4vw,3rem)}
+.prox-fecha{padding-top:.6rem;padding-bottom:.6rem}
+section > .envoltura > .elige-grid,.elige-seccion .elige-grid{margin-top:2.6rem}
+.termino{padding-left:1rem;padding-right:1rem}
+.titulo-pagina .etiqueta + h1{margin-top:.3rem}
+/* Cuadrículas: si la última fila queda incompleta, va al centro */
+.elige-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.elige-grid > *{flex:0 0 calc((100% - 4rem)/5);min-width:0}
+.prog-grid{display:flex;flex-wrap:wrap;justify-content:center}
+.prog-grid > *{flex:0 0 calc((100% - 3.3rem)/4);min-width:0}
+.accesos-miembros{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem}
+.accesos-miembros > *{flex:0 0 calc((100% - 2.2rem)/3);min-width:0}
+@media(max-width:900px){.elige-grid > *{flex-basis:calc((100% - 2rem)/3)}.prog-grid > *{flex-basis:calc((100% - 1.1rem)/2)}.accesos-miembros > *{flex-basis:calc((100% - 1.1rem)/2)}}
+@media(max-width:560px){.elige-grid > *{flex-basis:calc((100% - 1rem)/2)}.prog-grid > *{flex-basis:calc((100% - .7rem)/2)}.accesos-miembros > *{flex-basis:100%}}
+/* Pie */
+.pie-dibujo{border-radius:20px;overflow:hidden}
+@media(max-width:620px){.pie-dibujo svg{height:100%}}
+@media(min-width:901px) and (max-width:1230px){.barra .envoltura{justify-content:center !important}}
+/* Remates */
+section > .envoltura > .tarjetas-zona h2,section > .envoltura > [data-tarjetas] h2{text-align:center}
+#equipo-lista > .texto,#comites > .texto,#galeria > .texto{text-align:center;margin-left:auto;margin-right:auto}
+#aplicar > .envoltura > h2{margin-bottom:2.2rem}
+#aplicar > .envoltura > h3{margin:2.6rem 0 1.2rem;text-align:center;font-size:1.35rem}
+.inter-hero .boton.claro{box-shadow:none;border:2px solid rgba(255,255,255,.75)}
+@media(max-width:620px){
+  .pie-dibujo{aspect-ratio:3/2}.pie-dibujo svg{height:auto;transform:translateY(-19%)}
+  .portada .envoltura > div:first-child{text-align:center}
+  .portada .envoltura > div:first-child p{margin-left:auto;margin-right:auto}
+  .caja-proximas-cab{justify-content:center;text-align:center}.caja-proximas-botones{justify-content:center}
+}
+@media(max-width:620px){.portada .envoltura > div:first-child h1{margin-left:auto;margin-right:auto}.portada .envoltura > div:first-child .boton{margin-left:.3rem;margin-right:.3rem}}
+#aplicar :is(h2,h3):has(+ .faq),#aplicar .faq-titulo{margin:2.8rem 0 1.2rem;text-align:center;font-size:1.35rem}
+/* Subtítulos de grupo (Junta Directiva, Consejo Directivo, Comité, División, Participación…) */
+.grupo-titulo{width:fit-content;max-width:100%;margin:2.6rem auto 1.4rem;padding:0 0 .35rem;border-left:0;border-bottom:4px solid var(--cielo);text-align:center}
+.grupo-titulo:first-child{margin-top:1.6rem}
+/* Equipo y comités: última fila al centro */
+.equipo-grid,.comites-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem 1.4rem}
+.equipo-grid{padding-right:0}
+.equipo-grid > *{flex:0 0 calc((100% - 4.2rem)/4);min-width:0}
+.comites-grid > *{flex:0 0 calc((100% - 2.8rem)/3);min-width:0}
+@media(max-width:1000px){.equipo-grid > *,.comites-grid > *{flex-basis:calc((100% - 1.4rem)/2)}}
+@media(max-width:560px){.equipo-grid{gap:1.6rem .9rem}.equipo-grid > *{flex-basis:calc((100% - .9rem)/2)}.comites-grid > *{flex-basis:100%}}
