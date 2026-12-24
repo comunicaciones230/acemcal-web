@@ -1,6 +1,7 @@
 /* ACEMCAL | Archivo de publicaciones de Instagram (/publicaciones) · actualización 39
-   Lee la pestaña «Instagram» de la Hoja Maestra (datos.json → "hojaInstagram"), la misma de la portada.
-   Columnas (se reconocen por el encabezado): Fecha | Enlace | Imagen | Texto | Activo | Comité | Tipo */
+   Lee SOLO la pestaña «Publicaciones IG» de la Hoja Maestra (datos.json → "hojaPublicaciones").
+   La pestaña «Instagram» es aparte: alimenta el celular de la portada (instagram.js).
+   Columnas (se reconocen por el encabezado): Fecha | Enlace | Imagen | Texto | Comité | Tipo | Activo */
 (function () {
   'use strict';
   var cont = document.getElementById('publicaciones');
@@ -109,7 +110,7 @@
   }
 
   fetch('/datos.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
-    .then(function (d) { return fetch(d.hojaInstagram, { cache: 'no-store' }); })
+    .then(function (d) { return fetch(d.hojaPublicaciones, { cache: 'no-store' }); })
     .then(function (r) { if (!r.ok) throw Error('hoja'); return r.text(); })
     .then(function (csv) {
       todas = procesar(csv);
