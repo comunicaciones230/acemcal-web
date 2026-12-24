@@ -269,3 +269,9 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 
 ## Material de enseñanza en Instrúyete · actualización 42
 - En «Publicaciones IG», las filas con **Tipo = Enseñanza** salen en **Instrúyete → Biblioteca** y no en `/publicaciones`. El «Próximamente» de esa sección se quita solo cuando hay al menos una fila activa.
+
+## Estilo limpio · actualización 43
+- **Colores:** azul marino y blanco como base, celeste de acento. El verde queda para «Dona» y los colores de comité solo identifican comités.
+- **Íconos:** `iconos.js` cambia cada emoji (también los del Sheets) por un ícono de línea del mismo juego. Se sigue escribiendo el emoji como siempre; la lista está en `MAPA`.
+- **Portada:** el recap muestra solo el resumen; el detalle por meses sigue en Actividades. Las tarjetas de «¿Qué quieres hacer hoy?» llevan foto (se cambia en `styles.css`, bloque «Actualización 43»).
+- **Para volver al estilo anterior:** borrar el bloque «Actualización 43» al final de `styles.css`.

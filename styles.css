@@ -2334,3 +2334,68 @@ header.barra .marca::after{content:"Asociación Científica\A de Estudiantes de 
 /* Instagram en la portada: tamaño oficial 1080 × 1350 px, sin recortes (actualización 39) */
 .ig-foto{aspect-ratio:1080/1350;height:auto}
 .ig-foto img{width:100%;height:100%;aspect-ratio:1080/1350;max-height:none;object-fit:contain;background:var(--marino)}
+
+/* =========================================================================
+   Actualización 43 · ESTILO LIMPIO
+   Reglas: 1) azul marino manda y el celeste acompaña; 2) el verde queda para «Dona»;
+   3) los colores de comité solo identifican comités; 4) fondo blanco, sin figuras;
+   5) íconos de línea dentro de un círculo; 6) todos los botones redondos.
+   Para volver atrás, se borra este bloque completo.
+   ========================================================================= */
+/* Fondo blanco, sin figuras */
+.cuerpo-pagina,.titulo-pagina:not(.con-foto),.hero-institucional:not(.con-foto),.persona-banda::before{background-image:none}
+.lema{border-left-color:var(--cielo)}
+/* Sin franjas ni degradados de tres colores en las tarjetas */
+.caja-proximas::before,.ig-grid::before,.caja-miembros::before,.portal-caja::before,.dona-medio::before,.dona-pronto::before,
+.inscripcion-centro .marco-form::before,.submenu::after,.cifra::before,.prog-frente::before,.eje-tab::after{display:none}
+.caja-proximas{background:#F5F8FC;border:0;border-radius:28px;box-shadow:none}
+.contacto-tarjeta,.contacto-tarjeta.inclusion,.evento-tarjeta,.eje-panel,.linea-tiempo .tarjeta-contenido{border-top:1px solid var(--borde)}
+.portada .portada-acceso,.portada .portada-acceso.inscribirse,.portada .portada-acceso.puntos{border-bottom:1px solid #dcebf5}
+.prog-frente{border-bottom:1px solid var(--borde)}
+.anuncio-caja{border-left:1px solid var(--borde)}
+.panel-info{border-left:4px solid var(--cielo);border-radius:14px}
+.hito-fecha{background:none;color:var(--marino)}
+.linea-progreso{background:var(--cielo)}
+.acceso-ir{text-decoration-color:var(--cielo)}
+.eje-foto::after{display:none}
+.descubre-tile.tile-2 .tile-visual{background:#EAF4FB}
+.contacto-tarjeta:nth-child(n){border-top:1px solid var(--borde)}
+.contacto-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contacto-tarjeta:nth-child(3){grid-column:auto}
+.viajero blockquote{border-left-color:var(--cielo)}
+/* Cifras: solo números, sin cajas */
+.cifras{padding:2.6rem 0 1rem}
+.cifra{background:none;border:0;border-radius:0;box-shadow:none}
+.cifras-grid{gap:0}
+.cifras-grid > .cifra + .cifra{border-left:1px solid var(--borde)}
+/* Fechas especiales y contadores: azul, no de colores */
+.prox-card.prox-fiesta{background:#fff;border-left-color:var(--marino)}
+.prox-fiesta .prox-fecha,.prox-fiesta .prox-etiqueta{background:#E8EEF7!important;color:var(--marino)!important}
+.prox-card{border-width:1px;border-left-width:4px;box-shadow:none}
+.recap{border:0;box-shadow:none}
+.recap-n{background:#E8EEF7;color:var(--marino)}
+.agendate .recap-meses{display:none}   /* en la portada solo el resumen; el detalle está en Actividades */
+/* Íconos: círculo claro, trazo azul */
+.tarjeta-icono,.pa-icono,.acceso-icono,.eje-icono,.eje-panel-icono,.contacto-icono,.dona-icono,.paso-icono{color:var(--marino)}
+.pa-icono,.eje-icono,.eje-panel-icono,.acceso-icono,.acceso-icono.c1,.acceso-icono.c2,.acceso-icono.c3,.acceso-icono.c4{border-radius:50%;background:#EEF3FA}
+.eje-tab[aria-selected="true"]{border-color:var(--marino);background:#fff}
+.eje-panel-icono{animation:none;font-size:2.6rem}
+.tarjeta-icono{border-radius:50%;background:#EEF3FA}
+.pasos-fila li:nth-child(n)::before{background:var(--marino);color:#fff}
+.instructivo-pasos li:nth-child(n){border-top-color:var(--cielo)}
+/* Un solo tipo de botón */
+.boton{border-radius:999px;font-weight:600}
+/* «¿Qué quieres hacer hoy?»: tarjetas con foto */
+.accesos .acceso.tarjeta-contenido{--f:url(/imagenes/bannerprincipal.jpg);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:360px;padding:1.5rem;border:0;border-radius:28px;overflow:hidden;color:#fff;text-align:left;
+  background:linear-gradient(180deg,rgba(6,6,60,.38) 0%,rgba(6,6,60,.86) 78%),var(--f) center/cover}
+.accesos .acceso[href*="actividades"]{--f:url(/imagenes/suturas.jpg)}
+.accesos .acceso[href*="quienes-somos"]{--f:url(/imagenes/asambleageneralordinaria2025.jpg)}
+.accesos .acceso[href*="participacion"]{--f:url(/imagenes/stb2026.jpg)}
+.accesos .acceso[href*="contacto"]{--f:url(/imagenes/lazosdeamoryamistad2026.jpg)}
+.accesos .acceso .tarjeta-icono{display:grid;place-items:center;width:62px;height:62px;margin:0 0 auto;border-radius:50%;background:#fff;color:var(--marino);font-size:1.6rem}
+.accesos .acceso h3{margin:1.4rem 0 .4rem;color:#fff;font-size:1.35rem}
+.accesos .acceso p{margin:0;color:#fff;opacity:.95}
+.accesos .acceso .tarjeta-ir{display:inline-block;margin-top:1rem;padding:.55rem 1.2rem;border-radius:999px;background:#fff;color:var(--marino);font-weight:600;text-decoration:none}
+@media(max-width:620px){.contacto-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.accesos .acceso.tarjeta-contenido{min-height:270px}.cifras-grid > .cifra:nth-child(odd){border-left:0}}
+html.a11y-contraste .accesos .acceso.tarjeta-contenido{background:#06064F}
