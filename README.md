@@ -256,8 +256,13 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - `/acemcal-40-aniversario`: página propia de un evento de Canva. Para otro evento, se copia el archivo y se cambian título, enlace e imagen.
 
 ## Publicaciones, orden de Actividades y botones · actualización 39
-- **Botones de sección (subnav):** blanco = la página donde estás; azul = las demás.
 - **Actividades:** Próximas → Nuestros eventos → Calendario → ¿Cómo inscribirme?
 - **Página nueva `/publicaciones`:** archivo de Instagram con buscador y filtros por año, comité y tipo (`publicaciones.js`, `publicaciones.css`). Se llena **solo** desde la pestaña «Publicaciones IG»: Fecha | Enlace | Imagen | Texto | Comité | Tipo | Activo. La pestaña «Instagram» es aparte y alimenta el celular de la portada. Solo salen las filas con Activo = Sí. Sin imagen, la tarjeta usa el color del comité. Los filtros aparecen solo cuando hay más de una opción.
 - La portada muestra las 9 más recientes de la pestaña «Instagram» y enlaza al archivo.
 - **Tamaño de las publicaciones: 1080 × 1350 px.** Con esa medida se ven completas en la portada y en `/publicaciones`; las de otra medida salen enteras, con borde azul.
+
+## Publicaciones con Canva y color de los botones · actualización 41
+- **Botones de sección (subnav):** azul = la página donde estás; blanco = las demás.
+- **Publicaciones IG → columna Enlace:** además de Instagram, admite el **enlace público de Canva** (Compartir → Enlace público → `…/view` o `…/watch`). La tarjeta muestra la portada que entrega Canva y, al tocarla, se abre el diseño completo; no se suben imágenes. Debe ser la dirección completa `canva.com/design/…`; los cortos `canva.link/…` no se pueden insertar.
+- Un enlace de **edición** (`…/edit`) no se muestra nunca, para que nadie llegue al original.
+- Si la fila tiene Imagen, se usa la imagen.

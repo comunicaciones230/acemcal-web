@@ -1,4 +1,4 @@
-/* ACEMCAL | Archivo de publicaciones · actualización 39 */
+/* ACEMCAL | Archivo de publicaciones · actualización 41 */
 .pub-controles{display:flex;flex-wrap:wrap;gap:.9rem;padding:1.1rem 1.2rem;background:#fff;border:1.5px solid #dcebf5;border-radius:18px;box-shadow:var(--sombra)}
 .pub-controles[hidden],.pub-controles label[hidden]{display:none}
 .pub-controles label{flex:1 1 140px;display:flex;flex-direction:column;gap:.3rem;font-size:.82rem;font-weight:600;color:var(--suave)}
@@ -12,6 +12,16 @@
 .pub-foto{position:relative;display:grid;place-items:center;aspect-ratio:1080/1350;background:var(--c);text-decoration:none}
 /* Tamaño oficial: 1080 × 1350 px. Se ve completa, sin recortes; si una foto tiene otra medida, queda con borde. */
 .pub-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--marino)}
+/* Publicación de Canva: portada + visor (enlace público) */
+button.pub-foto{width:100%;padding:0;border:0;cursor:pointer;font:inherit}
+button.pub-foto:focus-visible{outline:4px solid var(--cielo);outline-offset:-4px}
+.pub-abajo .pub-ver{margin:0;padding:0;font-size:.84rem}
+.pub-visor{width:fit-content;height:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.pub-visor::backdrop{background:rgba(6,6,40,.82)}
+.pub-visor-caja{position:relative;display:grid;place-items:center;width:min(94vw,calc(84vh*.8));aspect-ratio:1080/1350;background:var(--marino);border-radius:14px;overflow:hidden;color:#fff}
+.pub-visor-caja iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pub-visor-x{position:absolute;z-index:1;top:-3rem;right:0;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--marino);font:700 1.6rem/1 Poppins,sans-serif;cursor:pointer}
+.pub-visor-x:focus-visible{outline:3px solid var(--cielo);outline-offset:2px}
 .pub-sinfoto{padding:1rem;color:#fff;font:700 1.6rem Poppins,sans-serif;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .pub-cuerpo{padding:1rem 1.1rem 1.1rem}
 .pub-etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}

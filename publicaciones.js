@@ -1,7 +1,9 @@
-/* ACEMCAL | Archivo de publicaciones de Instagram (/publicaciones) · actualización 39
+/* ACEMCAL | Archivo de publicaciones (/publicaciones) · actualización 41
    Lee SOLO la pestaña «Publicaciones IG» de la Hoja Maestra (datos.json → "hojaPublicaciones").
    La pestaña «Instagram» es aparte: alimenta el celular de la portada (instagram.js).
-   Columnas (se reconocen por el encabezado): Fecha | Enlace | Imagen | Texto | Comité | Tipo | Activo */
+   Columnas (se reconocen por el encabezado): Fecha | Enlace | Imagen | Texto | Comité | Tipo | Activo
+   Enlace admite: Instagram, o el ENLACE PÚBLICO de Canva (…/view o …/watch), que muestra su portada y abre el diseño aquí mismo, sin subir imágenes.
+   Un enlace de EDICIÓN de Canva (…/edit) nunca se publica. */
 (function () {
   'use strict';
   var cont = document.getElementById('publicaciones');
@@ -33,6 +35,7 @@
     return d && !isNaN(d) ? d : null;
   }
   function enlaceIG(v) { v = String(v || '').trim(); return /^https:\/\/(www\.)?instagram\.com\/\S+$/i.test(v) ? v.split('?')[0] : ''; }
+  function canva(v) { var m = String(v || '').trim().match(/^https:\/\/(?:www\.)?canva\.com\/design\/([\w-]+)\/([\w-]+)\/(?:view|watch)(?:[?#]\S*)?$/i); return m ? 'https://www.canva.com/design/' + m[1] + '/' + m[2] + '/view' : ''; }
   function fuentes(v) {
     v = String(v || '').trim(); if (!v) return [];
     var m = v.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || v.match(/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/);
@@ -48,16 +51,34 @@
     return filas.slice(1).map(function (f, i) {
       var t = g(f, 'texto'), d = fecha(g(f, 'fecha')), com = g(f, 'comite'), tipo = g(f, 'tipo');
       return { id: i, ok: ['si', 's', 'x', 'yes', 'true', '1'].indexOf(norm(g(f, 'activo'))) > -1, fecha: d, anio: d ? String(d.getFullYear()) : '',
-               enlace: enlaceIG(g(f, 'enlace')), imgs: fuentes(g(f, 'imagen')), texto: t, comite: com, tipo: tipo, busca: norm([t, com, tipo].join(' ')) };
-    }).filter(function (p) { return p.ok && (p.texto || p.enlace || p.imgs.length); })
+               enlace: enlaceIG(g(f, 'enlace')), canva: canva(g(f, 'enlace')), imgs: fuentes(g(f, 'imagen')), texto: t, comite: com, tipo: tipo, busca: norm([t, com, tipo].join(' ')) };
+    }).filter(function (p) { return p.ok && (p.texto || p.enlace || p.canva || p.imgs.length); })
       .sort(function (a, b) { return (b.fecha ? +b.fecha : 0) - (a.fecha ? +a.fecha : 0) || a.id - b.id; });
+  }
+
+  /* Visor: abre el diseño de Canva (todas las láminas) encima de la página. Solo se carga al tocar la tarjeta. */
+  function abrir(p) {
+    var d = el('dialog', 'pub-visor'), caja = el('div', 'pub-visor-caja'), x = el('button', 'pub-visor-x', '×'), f = el('iframe');
+    x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
+    d.setAttribute('aria-label', p.texto || 'Publicación');
+    f.title = p.texto || 'Publicación de ACEMCAL'; f.allowFullscreen = true; f.setAttribute('allow', 'fullscreen'); f.src = p.canva + '?embed';
+    caja.appendChild(el('span', 'pub-visor-carga', 'Cargando el diseño…')); caja.appendChild(f);
+    d.appendChild(x); d.appendChild(caja); document.body.appendChild(d);
+    x.onclick = function () { d.close(); };
+    d.onclick = function (e) { if (e.target === d) d.close(); };
+    d.onclose = function () { d.remove(); };
+    d.showModal();
   }
 
   function tarjeta(p) {
     var card = el('article', 'pub-card'); card.style.setProperty('--c', color(p.comite));
-    var m = el(p.enlace ? 'a' : 'div', 'pub-foto');
+    var m = el(p.enlace ? 'a' : p.canva ? 'button' : 'div', 'pub-foto');
     if (p.enlace) { m.href = p.enlace; m.target = '_blank'; m.rel = 'noopener noreferrer'; m.setAttribute('aria-label', 'Ver en Instagram: ' + (p.texto.slice(0, 80) || 'publicación')); }
     m.appendChild(el('span', 'pub-sinfoto', p.comite || 'ACEMCAL'));
+    if (p.canva) {
+      m.type = 'button'; m.setAttribute('aria-label', 'Abrir publicación: ' + (p.texto.slice(0, 100) || 'ACEMCAL')); m.onclick = function () { abrir(p); };
+      if (!p.imgs.length) p.imgs = [p.canva.replace(/view$/, 'screen')]; // portada que entrega Canva: no ocupa espacio en la web
+    }
     if (p.imgs.length) {
       var im = el('img'), n = 0; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
       im.onerror = function () { n++; if (n < p.imgs.length) im.src = p.imgs[n]; else im.remove(); };
@@ -83,6 +104,7 @@
     var pie = el('div', 'pub-abajo');
     if (p.fecha) pie.appendChild(el('span', '', p.fecha.getDate() + ' de ' + MESES[p.fecha.getMonth()] + ' de ' + p.fecha.getFullYear()));
     if (p.enlace) { var a = el('a', '', 'Ver en Instagram ↗'); a.href = p.enlace; a.target = '_blank'; a.rel = 'noopener noreferrer'; pie.appendChild(a); }
+    if (p.canva) { var v = el('button', 'pub-mas pub-ver', 'Ver publicación'); v.type = 'button'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.onclick = function () { abrir(p); }; pie.appendChild(v); }
     if (pie.childNodes.length) c.appendChild(pie);
     card.appendChild(c);
     return card;
