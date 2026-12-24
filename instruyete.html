@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=20261224d">
+<link rel="stylesheet" href="publicaciones.css?v=20261224c">
 
 </head>
 
@@ -69,6 +70,12 @@
       <h2>Biblioteca académica</h2>
       <p class="texto">Materiales de consulta para acompañar tu formación, organizados por tipo y por área.</p>
       <div data-tarjetas="biblioteca"></div>
+      <!-- Publicaciones de enseñanza: pestaña «Publicaciones IG», filas con Tipo = Enseñanza (publicaciones.js) -->
+      <div class="pub-ensena" hidden>
+        <h3>Material para estudiar</h3>
+        <p class="texto">Toca una portada y pasa las láminas con las flechas.</p>
+        <div id="publicaciones" data-tipo="ensenanza"></div>
+      </div>
       <ul class="temas" aria-label="Lo que tendrá la biblioteca">
         <li>Libros y textos de referencia</li>
         <li>Apuntes y resúmenes</li>
@@ -215,6 +222,8 @@
 
 <script src="config.js?v=20261116i" defer></script>
 <script src="app.js?v=20261206y" defer></script>
+<script src="colores.js?v=20261207v" defer></script>
+<script src="publicaciones.js?v=20261224d" defer></script>
 <script src="tarjetas.js?v=20261207e" defer></script>
 
 <script src="latido.js?v=20261219a" defer></script>

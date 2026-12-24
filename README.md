@@ -266,3 +266,6 @@ Todo lo nuevo se administra en la pestaña **«Tarjetas»** del Sheets, con nuev
 - **Publicaciones IG → columna Enlace:** además de Instagram, admite el **enlace público de Canva** (Compartir → Enlace público → `…/view` o `…/watch`). La tarjeta muestra la portada que entrega Canva y, al tocarla, se abre el diseño completo; no se suben imágenes. Debe ser la dirección completa `canva.com/design/…`; los cortos `canva.link/…` no se pueden insertar.
 - Un enlace de **edición** (`…/edit`) no se muestra nunca, para que nadie llegue al original.
 - Si la fila tiene Imagen, se usa la imagen.
+
+## Material de enseñanza en Instrúyete · actualización 42
+- En «Publicaciones IG», las filas con **Tipo = Enseñanza** salen en **Instrúyete → Biblioteca** y no en `/publicaciones`. El «Próximamente» de esa sección se quita solo cuando hay al menos una fila activa.

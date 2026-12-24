@@ -1,9 +1,10 @@
-/* ACEMCAL | Archivo de publicaciones (/publicaciones) · actualización 41
+/* ACEMCAL | Archivo de publicaciones (/publicaciones) · actualización 42
    Lee SOLO la pestaña «Publicaciones IG» de la Hoja Maestra (datos.json → "hojaPublicaciones").
    La pestaña «Instagram» es aparte: alimenta el celular de la portada (instagram.js).
    Columnas (se reconocen por el encabezado): Fecha | Enlace | Imagen | Texto | Comité | Tipo | Activo
    Enlace admite: Instagram, o el ENLACE PÚBLICO de Canva (…/view o …/watch), que muestra su portada y abre el diseño aquí mismo, sin subir imágenes.
-   Un enlace de EDICIÓN de Canva (…/edit) nunca se publica. */
+   Un enlace de EDICIÓN de Canva (…/edit) nunca se publica.
+   Tipo = «Enseñanza»: la fila sale en Instrúyete (Biblioteca), no en /publicaciones. */
 (function () {
   'use strict';
   var cont = document.getElementById('publicaciones');
@@ -11,6 +12,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var CC = window.ACEMCAL_COMITES || { colores: {}, alias: {}, base: '#292960' };
+  var ENSENA = cont.getAttribute('data-tipo') === 'ensenanza';
+  var val = function (id) { return $(id) ? $(id).value : ''; };
   var PASO = 24, visibles = PASO, todas = [];
 
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
@@ -52,7 +55,7 @@
       var t = g(f, 'texto'), d = fecha(g(f, 'fecha')), com = g(f, 'comite'), tipo = g(f, 'tipo');
       return { id: i, ok: ['si', 's', 'x', 'yes', 'true', '1'].indexOf(norm(g(f, 'activo'))) > -1, fecha: d, anio: d ? String(d.getFullYear()) : '',
                enlace: enlaceIG(g(f, 'enlace')), canva: canva(g(f, 'enlace')), imgs: fuentes(g(f, 'imagen')), texto: t, comite: com, tipo: tipo, busca: norm([t, com, tipo].join(' ')) };
-    }).filter(function (p) { return p.ok && (p.texto || p.enlace || p.canva || p.imgs.length); })
+    }).filter(function (p) { return p.ok && (norm(p.tipo) === 'ensenanza') === ENSENA && (p.texto || p.enlace || p.canva || p.imgs.length); })
       .sort(function (a, b) { return (b.fecha ? +b.fecha : 0) - (a.fecha ? +a.fecha : 0) || a.id - b.id; });
   }
 
@@ -117,11 +120,11 @@
     s.parentNode.hidden = u.length < 2;
   }
   function pintar() {
-    var q = norm($('pub-q').value).split(/\s+/).filter(Boolean), an = $('pub-anio').value, co = $('pub-comite').value, ti = $('pub-tipo').value;
+    var q = norm(val('pub-q')).split(/\s+/).filter(Boolean), an = val('pub-anio'), co = val('pub-comite'), ti = val('pub-tipo');
     var l = todas.filter(function (p) {
       return (!an || p.anio === an) && (!co || norm(p.comite) === co) && (!ti || norm(p.tipo) === ti) && q.every(function (w) { return p.busca.indexOf(w) > -1; });
     });
-    $('pub-conteo').textContent = todas.length > 1 ? l.length + (l.length === 1 ? ' publicación' : ' publicaciones') : '';
+    if ($('pub-conteo')) $('pub-conteo').textContent = todas.length > 1 ? l.length + (l.length === 1 ? ' publicación' : ' publicaciones') : '';
     cont.replaceChildren();
     if (!l.length) { cont.appendChild(el('p', 'pub-vacio', todas.length ? 'No encontramos publicaciones con esa búsqueda.' : 'Pronto compartiremos aquí nuestras publicaciones.')); return; }
     var g = el('div', 'pub-grid'); l.slice(0, visibles).forEach(function (p) { g.appendChild(tarjeta(p)); }); cont.appendChild(g);
@@ -136,6 +139,12 @@
     .then(function (r) { if (!r.ok) throw Error('hoja'); return r.text(); })
     .then(function (csv) {
       todas = procesar(csv);
+      if (ENSENA) {
+        // Instrúyete: si aún no hay material, queda el «Próximamente» de siempre
+        if (!todas.length) return;
+        cont.closest('section').querySelectorAll('.temas, .temas-pronto').forEach(function (e) { e.hidden = true; });
+        cont.parentNode.hidden = false; pintar(); return;
+      }
       opciones('pub-anio', todas.map(function (p) { return p.anio; }), 'Todos');
       opciones('pub-comite', todas.map(function (p) { return p.comite; }).sort(), 'Todos');
       opciones('pub-tipo', todas.map(function (p) { return p.tipo; }).sort(), 'Todos');
@@ -143,5 +152,5 @@
       ['pub-q', 'pub-anio', 'pub-comite', 'pub-tipo'].forEach(function (id) { $(id).addEventListener('input', function () { visibles = PASO; pintar(); }); });
       pintar();
     })
-    .catch(function (e) { console.error('Publicaciones:', e); cont.replaceChildren(el('p', 'pub-vacio', 'No pudimos cargar las publicaciones. Míralas en nuestro Instagram.')); });
+    .catch(function (e) { console.error('Publicaciones:', e); if (ENSENA) return; cont.replaceChildren(el('p', 'pub-vacio', 'No pudimos cargar las publicaciones. Míralas en nuestro Instagram.')); });
 })();

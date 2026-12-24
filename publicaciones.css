@@ -35,3 +35,5 @@ button.pub-foto:focus-visible{outline:4px solid var(--cielo);outline-offset:-4px
 .pub-vacio{padding:1.4rem;background:#fff;border:1.5px dashed #cfe9f6;border-radius:14px;color:var(--suave);text-align:center}
 .pub-pie{margin-top:2rem;text-align:center}
 @media(prefers-reduced-motion:reduce){.pub-card,.pub-card:hover{transition:none;transform:none}}
+.temas[hidden],.temas-pronto[hidden],.pub-ensena[hidden]{display:none!important}
+.pub-ensena{margin-top:1.4rem}.pub-ensena h3{margin:0 0 .2rem}.pub-ensena .texto{margin-bottom:1rem}
